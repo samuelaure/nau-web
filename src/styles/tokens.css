@@ -1,0 +1,125 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   9naŭ — Sistema de diseño
+   ───────────────────────────────────────────────────────────────────────────
+   Sobrio y editorial. Papel cálido, tinta casi negra, verde pino como color
+   de marca y ocre como acento puntual (índices, marcas, estados activos).
+   Sin degradados decorativos, sin sombras difusas, sin bordes redondeados
+   de cápsula. La jerarquía la construyen la tipografía y las líneas.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Superficies ─────────────────────────────────────────────────────── */
+  --paper:        #fbfaf7;  /* fondo general, blanco cálido */
+  --paper-sunk:   #f4f1ea;  /* secciones alternas */
+  --paper-card:   #ffffff;  /* tarjetas */
+  --paper-deep:   #14181a;  /* bloques oscuros (hero invertido, footer) */
+
+  /* ── Tinta ───────────────────────────────────────────────────────────── */
+  --ink:          #16161a;  /* titulares */
+  --ink-2:        #3a3a42;  /* cuerpo */
+  --ink-3:        #6b6b76;  /* secundario */
+  --ink-4:        #9a9aa4;  /* terciario, metadatos */
+  --ink-on-deep:  #f2f0eb;
+  --ink-on-deep-2:#a8aeb0;
+
+  /* ── Líneas ──────────────────────────────────────────────────────────── */
+  --line:         #e2ded4;
+  --line-soft:    #edeae2;
+  --line-strong:  #cdc7b9;
+  --line-on-deep: rgba(242, 240, 235, 0.14);
+
+  /* ── Marca ───────────────────────────────────────────────────────────── */
+  --pine:         #1b4d42;
+  --pine-deep:    #123830;
+  --pine-soft:    #2e6a5c;
+  --pine-tint:    #e7efec;
+  --pine-line:    #c3d8d1;
+
+  --ochre:        #a66a28;
+  --ochre-soft:   #c08843;
+  --ochre-tint:   #f7efe3;
+  --ochre-line:   #e6d3b6;
+
+  /* ── Estado ──────────────────────────────────────────────────────────── */
+  --danger:       #a33a2a;
+  --danger-tint:  #f9ece9;
+  --ok:           #2c6b4f;
+
+  /* ── Tipografía ──────────────────────────────────────────────────────── */
+  --font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
+  --font-sans:    'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont,
+                  'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono:    ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  /* Escala fluida — el titular respira en desktop sin romper el móvil */
+  --t-display:  clamp(2.5rem, 1.35rem + 4.9vw, 5.1rem);
+  --t-h1:       clamp(2.1rem, 1.25rem + 3.6vw, 4rem);
+  --t-h2:       clamp(1.75rem, 1.2rem + 2.3vw, 2.9rem);
+  --t-h3:       clamp(1.2rem, 1.05rem + 0.65vw, 1.55rem);
+  --t-lead:     clamp(1.06rem, 0.99rem + 0.34vw, 1.28rem);
+  --t-body:     1rem;
+  --t-sm:       0.9125rem;
+  --t-xs:       0.8125rem;
+  --t-micro:    0.6875rem;
+
+  --lh-tight:   1.06;
+  --lh-snug:    1.24;
+  --lh-body:    1.62;
+
+  --ls-display: -0.022em;
+  --ls-tight:   -0.014em;
+  --ls-caps:     0.13em;
+
+  /* ── Espaciado ───────────────────────────────────────────────────────── */
+  --s-1:  0.25rem;
+  --s-2:  0.5rem;
+  --s-3:  0.75rem;
+  --s-4:  1rem;
+  --s-5:  1.5rem;
+  --s-6:  2rem;
+  --s-7:  2.75rem;
+  --s-8:  4rem;
+  --s-9:  6rem;
+  --s-10: 8.5rem;
+
+  --section-y:  clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  --gutter:     clamp(1.25rem, 0.6rem + 2.6vw, 2.75rem);
+  --measure:    68ch;   /* ancho de lectura cómodo */
+  --container:  1200px;
+  --container-narrow: 860px;
+
+  /* ── Formas ──────────────────────────────────────────────────────────── */
+  --r-sm: 3px;
+  --r-md: 6px;
+  --r-lg: 10px;
+
+  /* Sombras discretas: elevación por línea, no por difuminado */
+  --shadow-sm: 0 1px 2px rgba(22, 22, 26, 0.04);
+  --shadow-md: 0 2px 6px rgba(22, 22, 26, 0.05), 0 12px 28px -18px rgba(22, 22, 26, 0.22);
+  --shadow-lg: 0 4px 12px rgba(22, 22, 26, 0.06), 0 28px 60px -32px rgba(22, 22, 26, 0.28);
+
+  /* ── Movimiento ──────────────────────────────────────────────────────── */
+  --dur-fast:   140ms;
+  --dur-base:   240ms;
+  --dur-slide:  460ms;   /* transición entre pasos del formulario */
+  --ease-out:   cubic-bezier(0.22, 0.72, 0.24, 1);
+  --ease-in:    cubic-bezier(0.6, 0.02, 0.86, 0.3);
+  --ease-soft:  cubic-bezier(0.4, 0.02, 0.2, 1);
+
+  --z-header: 60;
+  --z-banner: 80;
+  --z-modal:  100;
+}
+
+/* Papel con grano fino. Data-URI: sin peticiones externas, sin CDN. */
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.42'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+    --dur-slide: 1ms;
+  }
+}
