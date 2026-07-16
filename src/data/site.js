@@ -1,0 +1,242 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   CONTENIDO GLOBAL — idéntico para todos los nichos y objetivos
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/**
+ * Versión del esquema de estado guardado en el navegador.
+ * ⚠️ SÚBELA cada vez que cambies un id de nicho, objetivo u oferta en
+ * catalog.js. Al subirla, los estados guardados de los visitantes se
+ * invalidan solos y vuelven a ver el formulario. Sin esto, un usuario que
+ * guardó un nicho que ya no existe vería una página rota.
+ */
+export const SCHEMA_VERSION = 1;
+
+/** Días que persiste la selección antes de caducar. */
+export const STATE_TTL_DAYS = 30;
+
+export const brand = {
+  name: '9naŭ',
+  legalName: '9naŭ',
+  domain: '9nau.com',
+  url: 'https://9nau.com',
+  email: 'hola@9nau.com',
+  telegram: 'https://t.me/samuelaure',
+  telegramHandle: '@samuelaure',
+  tagline: 'Lean systems. Elite quality. No excess.',
+  descriptor: 'Consultoría IA y tecnología',
+};
+
+export const seo = {
+  defaultTitle: '9naŭ — Consultoría IA para empresas que quieren usar lo que compran',
+  defaultDescription:
+    'Auditamos tu operación, te decimos qué tecnología te conviene de verdad (y qué puedes ignorar) y nos quedamos hasta que el sistema esté en uso.',
+};
+
+/* ─────────────────────────────── SECCIÓN 1 — HERO ───────────────────────── */
+export const hero = {
+  eyebrow: 'Consultoría IA · Tecnología · Comunicación',
+  headline:
+    'Consultoría IA para empresas que ya se cansaron de comprar tecnología que terminan no usando',
+  subhead:
+    '9 de cada 10 negocios que compran una automatización, un software o una integración suelta terminan sin usarla. No suele fallar la herramienta. Falla que nadie diagnosticó el negocio antes, y que nadie acompañó después.',
+  body: 'Auditamos tu operación, te decimos qué tecnologías te conviene de verdad (y qué puedes ignorar) y nos quedamos hasta que el sistema esté en uso.',
+  cta: {
+    label: 'Reserva tu llamada de introducción',
+    href: '#contacto',
+  },
+  ctaNote:
+    'Es una conversación breve para conocernos y entender tu negocio antes de hablar sobre cualquier compromiso.',
+};
+
+/* ─────────────────── SECCIÓN 2 — REFUERZO + DIFERENCIAL ─────────────────── */
+export const manifesto = {
+  blocks: [
+    {
+      id: 'al-dia',
+      index: '01',
+      title: 'La tecnología avanza más rápido de lo que tu agenda te permite seguir.',
+      paragraphs: [
+        'Cada semana aparece una herramienta nueva, una función nueva, un «esto ya lo debería estar usando todo el mundo».',
+        'Mantenerte competente no significa perseguir cada novedad, significa tener a alguien que la traduzca por ti: qué existe, qué le sirve a tu negocio concreto, y qué puedes ignorar sin culpa.',
+      ],
+    },
+    {
+      id: 'orden',
+      index: '02',
+      title: 'Lo que nos diferencia es el orden.',
+      paragraphs: [
+        'Antes de sugerir cualquier implementación, diagnosticamos y comprendemos las verdaderas oportunidades de desarrollo de tu negocio.',
+        'No llegamos con una solución bajo el brazo buscando dónde encajarla, seleccionamos y diseñamos lo que de verdad sirve a los objetivos de tu operación, aunque eso signifique recomendarte menos de lo que esperabas.',
+      ],
+    },
+  ],
+  cta: {
+    label: 'Reserva tu llamada de introducción',
+    href: '#contacto',
+  },
+};
+
+/* ───────────────────────── SECCIÓN 3 — FORMULARIO ───────────────────────── */
+export const qualifier = {
+  eyebrow: 'Un momento antes de seguir',
+  intro:
+    'Dos preguntas y el resto del sitio se ajusta a tu caso. Sin registro, sin email.',
+  q1: {
+    id: 'niche',
+    label: '¿Cuál describe mejor tu situación?',
+    help: 'Elige la opción más cercana. Podrás cambiarla en cualquier momento.',
+  },
+  q2: {
+    id: 'goal',
+    label: '¿Qué es lo que más te importa ahora mismo?',
+    help: 'Esto define qué te mostramos primero.',
+  },
+  back: 'Volver',
+  skip: {
+    label: 'Prefiero ver todas las ofertas',
+    note: 'Verás el catálogo completo, sin ordenar por tu caso.',
+  },
+};
+
+/* ──────────────────────── CONTENIDO POST-RESPUESTA ──────────────────────── */
+export const offersSection = {
+  eyebrow: 'Tu selección',
+  title: 'Lo que te recomendamos, en este orden',
+  subtitleTemplate: 'Para {niche} con el objetivo de {goal}.',
+  primaryBadge: 'Empieza por aquí',
+  secondaryTitle: 'Y después, según cómo avance',
+  priceLocked: 'Ver precio',
+  priceLockedHint: 'Precio disponible tras una presentación breve',
+};
+
+/* ⚠️ COPY PROVISIONAL — método y FAQ pendientes de redacción definitiva */
+export const method = {
+  eyebrow: 'Cómo trabajamos',
+  title: 'Tres fases, en este orden y sin saltarse ninguna',
+  steps: [
+    {
+      index: '01',
+      title: 'Diagnóstico',
+      body: 'Auditamos tu operación antes de proponer nada. Salimos con un mapa de oportunidades priorizado, no con un presupuesto.',
+    },
+    {
+      index: '02',
+      title: 'Implementación',
+      body: 'Construimos solo lo que el diagnóstico justificó. Con alcance cerrado, plazos concretos y sin sorpresas en la factura.',
+    },
+    {
+      index: '03',
+      title: 'Acompañamiento',
+      body: 'Nos quedamos hasta que el sistema está en uso de verdad. Aquí es donde se cae la mayoría de proyectos y donde nosotros no nos vamos.',
+    },
+  ],
+};
+
+export const faq = {
+  eyebrow: 'Preguntas',
+  title: 'Lo que suelen preguntarnos antes de empezar',
+  items: [
+    {
+      q: '¿La llamada de introducción tiene coste o compromiso?',
+      a: 'Ninguno de los dos. Es una conversación breve para entender tu negocio y ver si tiene sentido trabajar juntos. Si no lo tiene, te lo decimos ahí mismo.',
+    },
+    {
+      q: '¿Por qué no muestran los precios directamente?',
+      a: 'Porque el precio sin contexto no dice nada. La misma oferta cambia de alcance según el tamaño de tu operación. Te los mostramos completos tras una presentación breve, sin compromiso.',
+    },
+    {
+      q: '¿Puedo contratar solo el diagnóstico?',
+      a: 'Sí, y es lo que recomendamos si no tienes claro por dónde empezar. El coste del diagnóstico se descuenta de la implementación si decides seguir.',
+    },
+    {
+      q: '¿Qué pasa si el diagnóstico concluye que no necesito nada?',
+      a: 'Te lo decimos y te quedas con el informe. Preferimos perder un proyecto a venderte algo que vas a abandonar en tres meses.',
+    },
+    {
+      q: '¿Trabajan con negocios fuera de Chile?',
+      a: 'Sí. Todo el trabajo es remoto y facturamos en USD o CLP según te convenga.',
+    },
+  ],
+};
+
+export const contact = {
+  eyebrow: 'Siguiente paso',
+  title: 'Reserva tu llamada de introducción',
+  body: 'Una conversación breve para conocernos y entender tu negocio antes de hablar sobre cualquier compromiso.',
+  form: {
+    submit: 'Reservar mi llamada',
+    sending: 'Enviando…',
+    success: 'Recibido. Te escribimos en menos de 24 horas laborables.',
+    error: 'No pudimos enviar tu mensaje. Escríbenos a hola@9nau.com y lo resolvemos.',
+  },
+};
+
+/* ──────────────────────── CANDADO DE PRECIOS (LEAD) ─────────────────────── */
+export const priceGate = {
+  title: 'Te mostramos los precios completos',
+  body: 'Déjanos cómo contactarte y desbloqueas los precios de todas las ofertas del sitio. Sin llamadas automáticas ni listas de correo.',
+  fields: {
+    name: { label: 'Nombre', placeholder: 'Tu nombre', required: true },
+    email: { label: 'Email', placeholder: 'tu@email.com', required: true },
+    business: { label: 'Nombre del negocio', placeholder: 'Opcional', required: false },
+    note: {
+      label: 'Qué estás buscando',
+      placeholder: 'Opcional — una línea nos basta',
+      required: false,
+    },
+  },
+  marketingOptIn:
+    'Quiero recibir ocasionalmente análisis y novedades de 9naŭ por email. (Opcional)',
+  privacyNote:
+    'Usamos tus datos únicamente para responderte y mostrarte los precios. Consulta la {privacidad}.',
+  submit: 'Ver los precios',
+  sending: 'Desbloqueando…',
+  success: 'Listo. Los precios ya están visibles en todo el sitio.',
+  error: 'No pudimos completar la solicitud. Inténtalo de nuevo o escríbenos a hola@9nau.com.',
+};
+
+/* ──────────────────────────────── FOOTER ────────────────────────────────── */
+export const footer = {
+  tagline: brand.tagline,
+  blurb:
+    'Consultoría de tecnología e IA. Diagnosticamos antes de implementar y acompañamos hasta que el sistema está en uso.',
+  columns: [
+    {
+      title: 'Empresa',
+      links: [
+        { label: 'Cómo trabajamos', href: '#metodo' },
+        { label: 'Preguntas frecuentes', href: '#faq' },
+        { label: 'Reservar llamada', href: '#contacto' },
+      ],
+    },
+    {
+      title: 'Contacto',
+      links: [
+        { label: brand.email, href: `mailto:${brand.email}` },
+        { label: `Telegram ${brand.telegramHandle}`, href: brand.telegram, external: true },
+      ],
+    },
+  ],
+  resetLabel: 'Reiniciar mi selección',
+  resetHint: 'Vuelve a mostrar las dos preguntas y borra tu elección guardada.',
+};
+
+export const legalBar = {
+  links: [
+    { label: 'Privacidad', href: '/legal/privacidad' },
+    { label: 'Términos', href: '/legal/terminos' },
+    { label: 'Cookies', href: '/legal/cookies' },
+  ],
+  copyright: `© ${new Date().getFullYear()} ${brand.legalName}. Todos los derechos reservados.`,
+};
+
+/* ─────────────────────────── BANNER DE COOKIES ──────────────────────────── */
+export const cookies = {
+  title: 'Cookies y medición',
+  body: 'Medimos el uso del sitio de forma anónima y sin cookies, siempre. Con tu permiso activamos además mapas de calor y grabaciones anónimas de sesión, que nos ayudan a entender qué falla en la página.',
+  accept: 'Aceptar todo',
+  reject: 'Solo lo necesario',
+  more: 'Más información',
+  necessaryNote:
+    'Recordar tu nicho y objetivo es almacenamiento funcional necesario para el servicio que pediste, y no requiere consentimiento.',
+};
