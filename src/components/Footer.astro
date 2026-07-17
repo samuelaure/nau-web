@@ -1,0 +1,145 @@
+---
+/* Footer completo — sólo aparece cuando el visitante ya respondió.
+   Antes de eso, lo único que hay al final del documento es la barra legal. */
+import Logo from './Logo.astro';
+import { footer, brand } from '../data/site.js';
+
+const { niche = null, goal = null } = Astro.props;
+---
+
+<footer class="ft" aria-label="Pie de página">
+  <div class="container ft__inner">
+    <div class="ft__brand">
+      <div class="on-deep"><Logo href="/" size="lg" /></div>
+      <p class="ft__blurb">{footer.blurb}</p>
+      <p class="ft__tagline">{footer.tagline}</p>
+    </div>
+
+    <nav class="ft__nav" aria-label="Enlaces del pie">
+      {footer.columns.map((col) => (
+        <div class="ft__col">
+          <h2 class="ft__col-title">{col.title}</h2>
+          <ul>
+            {col.links.map((l) => (
+              <li>
+                <a
+                  class="ft__link"
+                  href={l.href}
+                  {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                >{l.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </nav>
+  </div>
+
+  {/* Reinicio manual de la selección: la vía de escape para quien se
+      equivocó de nicho o simplemente quiere volver a empezar. */}
+  <div class="container">
+    <div class="ft__reset">
+      <div class="ft__reset-text">
+        <p class="ft__reset-now">
+          Estás viendo el sitio para
+          <strong data-niche-label>{niche?.label ?? ''}</strong>
+          <span aria-hidden="true">·</span>
+          <strong data-goal-label>{goal?.short ?? goal?.label ?? ''}</strong>
+        </p>
+        <p class="ft__reset-hint">{footer.resetHint}</p>
+      </div>
+      <button type="button" class="ft__reset-btn" data-reset>{footer.resetLabel}</button>
+    </div>
+  </div>
+</footer>
+
+<style>
+  html:not([data-resolved]) .ft { display: none; }
+
+  .ft {
+    background: var(--paper-deep);
+    color: var(--ink-on-deep-2);
+    padding-block: clamp(3.5rem, 2rem + 5vw, 6rem) var(--s-6);
+  }
+
+  .ft__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 1.5rem + 4vw, 5rem);
+    padding-bottom: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+    border-bottom: 1px solid var(--line-on-deep);
+  }
+
+  .ft__blurb {
+    margin-top: var(--s-5);
+    font-size: var(--t-sm);
+    line-height: 1.6;
+    max-width: 42ch;
+  }
+
+  .ft__tagline {
+    margin-top: var(--s-4);
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    color: var(--ink-on-deep);
+    letter-spacing: var(--ls-display);
+  }
+
+  .ft__nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: var(--s-6);
+  }
+
+  .ft__col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
+
+  .ft__col-title {
+    font-family: var(--font-sans);
+    font-size: var(--t-micro);
+    font-weight: 600;
+    letter-spacing: var(--ls-caps);
+    text-transform: uppercase;
+    color: var(--ink-on-deep);
+    margin-bottom: var(--s-4);
+  }
+
+  .ft__link {
+    font-size: var(--t-sm);
+    color: var(--ink-on-deep-2);
+    text-decoration: none;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .ft__link:hover { color: var(--ink-on-deep); }
+
+  .ft__reset {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-5);
+    flex-wrap: wrap;
+    padding-top: var(--s-6);
+  }
+
+  .ft__reset-now { font-size: var(--t-sm); color: var(--ink-on-deep); }
+  .ft__reset-now strong { color: var(--ink-on-deep); font-weight: 600; }
+  .ft__reset-hint { font-size: var(--t-xs); color: var(--ink-on-deep-2); margin-top: 0.2rem; }
+
+  .ft__reset-btn {
+    font-size: var(--t-xs);
+    color: var(--ink-on-deep);
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--line-on-deep);
+    border-radius: var(--r-md);
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      background var(--dur-fast) var(--ease-out);
+  }
+  .ft__reset-btn:hover {
+    border-color: var(--ink-on-deep-2);
+    background: rgba(242, 240, 235, 0.06);
+  }
+
+  @media (max-width: 780px) {
+    .ft__inner { grid-template-columns: 1fr; }
+  }
+</style>

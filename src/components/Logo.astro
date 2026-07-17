@@ -1,0 +1,42 @@
+---
+const { href = '/', size = 'md' } = Astro.props;
+---
+
+<a class={`logo logo--${size}`} href={href} aria-label="9naŭ — inicio">
+  <span class="logo__mark" aria-hidden="true">9</span>
+  <span class="logo__word">naŭ</span>
+</a>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.06em;
+    text-decoration: none;
+    color: var(--ink);
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .logo__mark {
+    font-family: var(--font-display);
+    font-size: 1.42em;
+    color: var(--ochre);
+    letter-spacing: -0.04em;
+  }
+
+  .logo__word {
+    font-family: var(--font-display);
+    font-size: 1.24em;
+    letter-spacing: -0.028em;
+  }
+
+  .logo--md { font-size: 1.05rem; }
+  .logo--lg { font-size: 1.35rem; }
+
+  .logo:hover .logo__mark { color: var(--ochre-soft); }
+  .logo__mark, .logo__word { transition: color var(--dur-fast) var(--ease-out); }
+
+  /* Sobre fondo oscuro */
+  :global(.on-deep) .logo { color: var(--ink-on-deep); }
+</style>

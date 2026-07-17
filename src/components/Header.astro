@@ -1,0 +1,164 @@
+---
+/* Header — sólo aparece cuando el visitante ya respondió las dos preguntas.
+   El menú es propio de cada nicho: en las páginas pre-generadas se imprime
+   desde el servidor; en «/» lo rellena qualifier.js al resolver. */
+import Logo from './Logo.astro';
+import { hero } from '../data/site.js';
+
+const { niche = null } = Astro.props;
+const items = niche?.menu ?? [];
+---
+
+<header class="hdr" data-header>
+  <div class="container hdr__inner">
+    <Logo href="/" />
+
+    <nav class="hdr__nav" data-header-nav aria-label="Navegación principal">
+      <ul class="hdr__list" data-header-menu>
+        {items.map((item) => (
+          <li><a class="hdr__link" href={item.href}>{item.label}</a></li>
+        ))}
+      </ul>
+      <a class="btn hdr__cta" href={hero.cta.href} data-cta="header">
+        Reservar llamada
+      </a>
+    </nav>
+
+    <button
+      class="hdr__burger"
+      data-burger
+      type="button"
+      aria-label="Abrir menú"
+      aria-expanded="false"
+    >
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<style>
+  /* Antes de responder no existe visualmente. `display:none` y no sólo
+     opacidad: así tampoco es tabulable ni lo lee un lector de pantalla. */
+  html:not([data-resolved]) .hdr { display: none; }
+
+  .hdr {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(12px);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--dur-base) var(--ease-out),
+                background var(--dur-base) var(--ease-out);
+    animation: hdr-in 520ms var(--ease-out) both;
+  }
+
+  @keyframes hdr-in {
+    from { opacity: 0; transform: translateY(-100%); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .hdr.is-stuck {
+    border-bottom-color: var(--line);
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+  }
+
+  .hdr__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-5);
+    min-height: 4.4rem;
+  }
+
+  .hdr__nav {
+    display: flex;
+    align-items: center;
+    gap: var(--s-6);
+  }
+
+  .hdr__list {
+    display: flex;
+    align-items: center;
+    gap: var(--s-6);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .hdr__link {
+    font-size: var(--t-sm);
+    color: var(--ink-2);
+    text-decoration: none;
+    position: relative;
+    padding-block: 0.35rem;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+
+  .hdr__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--pine);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .hdr__link:hover { color: var(--ink); }
+  .hdr__link:hover::after { transform: scaleX(1); }
+
+  .hdr__cta { padding: 0.6rem 1.1rem; font-size: var(--t-xs); }
+
+  .hdr__burger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 2.6rem;
+    height: 2.6rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    padding: 0 0.65rem;
+  }
+  .hdr__burger span {
+    display: block;
+    height: 1.5px;
+    background: var(--ink);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .hdr__burger[aria-expanded='true'] span:first-child { transform: translateY(3.25px) rotate(45deg); }
+  .hdr__burger[aria-expanded='true'] span:last-child  { transform: translateY(-3.25px) rotate(-45deg); }
+
+  @media (max-width: 780px) {
+    .hdr__burger { display: flex; }
+
+    .hdr__nav {
+      position: absolute;
+      inset: 100% 0 auto 0;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--s-4);
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: var(--s-5) var(--gutter) var(--s-6);
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity var(--dur-base) var(--ease-out),
+                  transform var(--dur-base) var(--ease-out),
+                  visibility var(--dur-base);
+    }
+
+    .hdr__nav.is-open { opacity: 1; visibility: visible; transform: none; }
+
+    .hdr__list { flex-direction: column; align-items: stretch; gap: 0; }
+    .hdr__link { display: block; padding-block: 0.8rem; border-bottom: 1px solid var(--line-soft); }
+    .hdr__link::after { display: none; }
+    .hdr__cta { justify-content: center; margin-top: var(--s-2); }
+  }
+</style>
