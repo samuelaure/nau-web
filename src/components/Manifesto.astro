@@ -1,0 +1,77 @@
+---
+/* Sección 2 — refuerzo + diferencial. Idéntica para todos los nichos. */
+import { manifesto } from '../data/site.js';
+---
+
+<section class="mf section section--sunk section--line" aria-label="Por qué trabajar con 9naŭ">
+  <div class="container">
+    <div class="mf__grid">
+      {manifesto.blocks.map((block) => (
+        <article class="mf__block reveal" id={block.id}>
+          <span class="index mf__index">{block.index}</span>
+          <h2 class="mf__title">{block.title}</h2>
+          <div class="mf__text">
+            {block.paragraphs.map((p) => <p>{p}</p>)}
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="mf__foot reveal">
+      <div class="mf__foot-rule" aria-hidden="true"></div>
+      <a class="btn" href={manifesto.cta.href} data-cta="manifiesto">{manifesto.cta.label}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .mf__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: clamp(2.5rem, 1rem + 5vw, 5.5rem);
+  }
+
+  .mf__block {
+    position: relative;
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .mf__index { display: block; margin-bottom: var(--s-5); }
+
+  .mf__title {
+    font-size: clamp(1.55rem, 1.2rem + 1.5vw, 2.2rem);
+    line-height: 1.2;
+    margin-bottom: var(--s-5);
+    max-width: 22ch;
+  }
+
+  .mf__text {
+    display: grid;
+    gap: var(--s-4);
+    color: var(--ink-2);
+    max-width: 46ch;
+  }
+
+  /* La última frase del diferencial es la que más pesa: se marca en tinta. */
+  .mf__block#orden .mf__text p:last-child { color: var(--ink); }
+
+  .mf__foot {
+    margin-top: clamp(3rem, 1.5rem + 5vw, 5rem);
+    display: flex;
+    align-items: center;
+    gap: var(--s-6);
+    flex-wrap: wrap;
+  }
+
+  .mf__foot-rule {
+    flex: 1 1 8rem;
+    height: 1px;
+    background: var(--line-strong);
+  }
+
+  @media (max-width: 640px) {
+    .mf__foot-rule { display: none; }
+    .mf__foot .btn { width: 100%; }
+  }
+</style>

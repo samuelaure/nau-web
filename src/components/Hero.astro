@@ -1,0 +1,120 @@
+---
+import { hero } from '../data/site.js';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__field" aria-hidden="true">
+    <div class="hero__rules"></div>
+    <div class="hero__glow"></div>
+  </div>
+
+  <div class="container hero__inner">
+    <p class="eyebrow hero__eyebrow">{hero.eyebrow}</p>
+
+    <h1 class="hero__title" id="hero-title">{hero.headline}</h1>
+
+    <p class="hero__subhead">{hero.subhead}</p>
+
+    <div class="hero__rule" aria-hidden="true"></div>
+
+    <p class="hero__body">{hero.body}</p>
+
+    <div class="hero__actions">
+      <a class="btn btn--lg" href={hero.cta.href} data-cta="hero">{hero.cta.label}</a>
+    </div>
+
+    <p class="hero__note">{hero.ctaNote}</p>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: clamp(4rem, 2rem + 8vw, 8.5rem) clamp(3.5rem, 2rem + 6vw, 7rem);
+    overflow: hidden;
+  }
+
+  /* Retícula tenue + halo cálido. Visual, no decorativo: da profundidad
+     al bloque sin añadir una sola imagen ni una petición. */
+  .hero__field {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .hero__rules {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, var(--line-soft) 1px, transparent 1px);
+    background-size: clamp(64px, 8vw, 108px) 100%;
+    mask-image: linear-gradient(to bottom, transparent, #000 22%, #000 62%, transparent);
+    opacity: 0.85;
+  }
+
+  .hero__glow {
+    position: absolute;
+    top: -18%;
+    right: -12%;
+    width: min(58vw, 620px);
+    aspect-ratio: 1;
+    background: radial-gradient(
+      circle at 50% 50%,
+      color-mix(in srgb, var(--ochre) 12%, transparent),
+      transparent 66%
+    );
+  }
+
+  .hero__inner {
+    position: relative;
+    z-index: 1;
+    max-width: 940px;
+  }
+
+  .hero__title {
+    font-size: var(--t-display);
+    line-height: 1.03;
+    letter-spacing: -0.028em;
+    max-width: 21ch;
+    margin-bottom: var(--s-6);
+  }
+
+  .hero__subhead {
+    font-size: var(--t-lead);
+    line-height: 1.55;
+    color: var(--ink-2);
+    max-width: 62ch;
+  }
+
+  .hero__rule {
+    width: 3.5rem;
+    height: 1px;
+    background: var(--line-strong);
+    margin-block: var(--s-6);
+  }
+
+  .hero__body {
+    font-size: 1.02rem;
+    color: var(--ink-2);
+    max-width: 58ch;
+  }
+
+  .hero__actions {
+    margin-top: var(--s-7);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-4);
+  }
+
+  .hero__note {
+    margin-top: var(--s-4);
+    font-size: var(--t-sm);
+    color: var(--ink-3);
+    max-width: 52ch;
+  }
+
+  @media (max-width: 640px) {
+    .hero__title { max-width: none; }
+  }
+</style>
