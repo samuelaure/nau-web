@@ -1,0 +1,314 @@
+---
+/* ═══════════════════════════════════════════════════════════════════════════
+   Sección 3 — las dos preguntas
+   ───────────────────────────────────────────────────────────────────────────
+   Un paso visible a la vez. El saliente sube y se va por arriba mientras el
+   entrante sube desde abajo, a la vez. Al volver, la dirección se invierte.
+   La lógica está en src/scripts/qualifier.js; aquí sólo el markup y la
+   coreografía CSS.
+
+   Sin JavaScript el bloque <noscript> ofrece las 12 combinaciones como
+   enlaces reales: el sitio sigue siendo navegable y los rastreadores
+   descubren todas las páginas desde la portada.
+   ═══════════════════════════════════════════════════════════════════════════ */
+import { niches } from '../data/catalog.js';
+import { qualifier } from '../data/site.js';
+import { icon } from '../lib/icons.js';
+---
+
+<section class="qz" id="preguntas" data-qualifier aria-labelledby="qz-intro">
+  <div class="container container--narrow">
+    <header class="qz__head">
+      <p class="eyebrow">{qualifier.eyebrow}</p>
+      <p class="qz__intro" id="qz-intro">{qualifier.intro}</p>
+    </header>
+
+    <div class="qz__stage" data-stage>
+      {/* ── Paso 1 · nicho ─────────────────────────────────────────────── */}
+      <div class="qstep" data-step="niche">
+        <p class="qstep__meta">
+          <span class="index">01</span>
+          <span class="qstep__of">de 02</span>
+        </p>
+
+        <h2 class="qstep__label">{qualifier.q1.label}</h2>
+        <p class="qstep__help">{qualifier.q1.help}</p>
+
+        <div class="qstep__options" data-options>
+          {niches.map((n) => (
+            <button type="button" class="opt" data-value={n.id}>
+              <span class="opt__icon" set:html={icon(n.icon, 20)} />
+              <span class="opt__body">
+                <span class="opt__label">{n.option}</span>
+                <span class="opt__hint">{n.hint}</span>
+              </span>
+              <span class="opt__arrow" set:html={icon('arrow', 18)} />
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* ── Paso 2 · objetivo (opciones inyectadas según el nicho) ──────── */}
+      <div class="qstep" data-step="goal" hidden>
+        <p class="qstep__meta">
+          <span class="index">02</span>
+          <span class="qstep__of">de 02</span>
+          <span class="qstep__ctx" data-context></span>
+        </p>
+
+        <h2 class="qstep__label">{qualifier.q2.label}</h2>
+        <p class="qstep__help">{qualifier.q2.help}</p>
+
+        <div class="qstep__options" data-options></div>
+
+        <button type="button" class="qstep__back" data-back>
+          <span aria-hidden="true">←</span> {qualifier.back}
+        </button>
+      </div>
+    </div>
+
+    <noscript>
+      <div class="qz__noscript">
+        <p>Elige tu caso para ver las ofertas que te corresponden:</p>
+        {niches.map((n) => (
+          <div class="qz__ns-group">
+            <h3>{n.label}</h3>
+            <ul>
+              {n.goals.map((g) => (
+                <li><a href={`/${n.id}/${g.id}/`}>{g.label}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <p><a href="/ofertas/">Ver todas las ofertas</a></p>
+      </div>
+    </noscript>
+  </div>
+</section>
+
+<style>
+  .qz {
+    padding-block: clamp(4rem, 2.5rem + 6vw, 7.5rem);
+    position: relative;
+  }
+
+  /* Salida del bloque completo cuando se responde la segunda pregunta:
+     el contenido ocupará exactamente este sitio. */
+  .qz {
+    transition: opacity var(--dur-slide) var(--ease-in),
+                transform var(--dur-slide) var(--ease-in);
+  }
+  .qz.is-exiting {
+    opacity: 0;
+    transform: translateY(-34px);
+  }
+
+  .qz__head { margin-bottom: clamp(2rem, 1rem + 3vw, 3.25rem); }
+
+  .qz__intro {
+    font-size: var(--t-lead);
+    color: var(--ink-2);
+    max-width: 46ch;
+  }
+
+  /* ── Escenario ──────────────────────────────────────────────────────── */
+
+  .qz__stage {
+    position: relative;
+    transition: height var(--dur-slide) var(--ease-soft);
+  }
+
+  .qz__stage.is-busy { pointer-events: none; }
+
+  .qstep {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    transition:
+      opacity var(--dur-slide) var(--ease-soft),
+      transform var(--dur-slide) var(--ease-soft);
+    will-change: transform, opacity;
+  }
+
+  /* Antes de que arranque el JS el primer paso ya está visible y en flujo:
+     no hay ni un fotograma en blanco. */
+  .qz__stage:not([data-ready]) .qstep[data-step='niche'] {
+    position: relative;
+    opacity: 1;
+    transform: none;
+  }
+
+  .qstep.is-settled { position: relative; }
+  .qstep.is-active  { opacity: 1; transform: none; }
+
+  /* Posiciones de partida — sin transición, se aplican en seco. */
+  .qstep.from-below { transform: translateY(var(--slide)); opacity: 0; transition: none; }
+  .qstep.from-above { transform: translateY(calc(var(--slide) * -1)); opacity: 0; transition: none; }
+
+  /* Posiciones de salida — sí animan. */
+  .qstep.to-above { transform: translateY(calc(var(--slide) * -1)); opacity: 0; }
+  .qstep.to-below { transform: translateY(var(--slide)); opacity: 0; }
+
+  .qstep { --slide: 52px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* Sin desplazamiento: sólo el relevo de opacidad. */
+    .qstep { --slide: 0px; }
+  }
+
+  /* ── Contenido del paso ─────────────────────────────────────────────── */
+
+  .qstep__meta {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: var(--s-4);
+  }
+
+  .qstep__of {
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    color: var(--ink-4);
+  }
+
+  .qstep__ctx {
+    margin-left: auto;
+    font-size: var(--t-xs);
+    color: var(--pine);
+    background: var(--pine-tint);
+    border: 1px solid var(--pine-line);
+    border-radius: 100px;
+    padding: 0.2rem 0.7rem;
+  }
+
+  .qstep__label {
+    font-size: clamp(1.7rem, 1.25rem + 2vw, 2.7rem);
+    line-height: 1.15;
+    margin-bottom: var(--s-3);
+  }
+
+  .qstep__help {
+    font-size: var(--t-sm);
+    color: var(--ink-3);
+    margin-bottom: var(--s-6);
+  }
+
+  .qstep__options {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .qstep__back {
+    margin-top: var(--s-5);
+    font-size: var(--t-sm);
+    color: var(--ink-3);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0;
+    transition: color var(--dur-fast) var(--ease-out);
+  }
+  .qstep__back:hover { color: var(--ink); }
+
+  /* ── Opción ─────────────────────────────────────────────────────────── */
+
+  :global(.opt) {
+    display: flex;
+    align-items: center;
+    gap: var(--s-4);
+    width: 100%;
+    text-align: left;
+    padding: 1.05rem 1.15rem;
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    color: var(--ink);
+    transition:
+      border-color var(--dur-fast) var(--ease-out),
+      background var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out),
+      box-shadow var(--dur-fast) var(--ease-out);
+  }
+
+  :global(.opt:hover) {
+    border-color: var(--pine);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+
+  :global(.opt:active) { transform: translateY(0); }
+
+  :global(.opt__icon) {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--r-md);
+    background: var(--pine-tint);
+    color: var(--pine);
+    transition: background var(--dur-fast) var(--ease-out);
+  }
+
+  :global(.opt:hover .opt__icon) { background: var(--pine); color: #fff; }
+
+  :global(.opt__body) {
+    display: grid;
+    gap: 0.2rem;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  :global(.opt__label) {
+    font-size: 1.03rem;
+    font-weight: 500;
+    line-height: 1.35;
+    letter-spacing: -0.008em;
+  }
+
+  :global(.opt__hint) {
+    font-size: var(--t-xs);
+    color: var(--ink-3);
+    line-height: 1.45;
+  }
+
+  :global(.opt__arrow) {
+    flex: 0 0 auto;
+    color: var(--ink-4);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition:
+      opacity var(--dur-fast) var(--ease-out),
+      transform var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+  }
+
+  :global(.opt:hover .opt__arrow),
+  :global(.opt:focus-visible .opt__arrow) {
+    opacity: 1;
+    transform: none;
+    color: var(--pine);
+  }
+
+  @media (max-width: 560px) {
+    :global(.opt) { padding: 0.95rem 1rem; gap: 0.85rem; }
+    :global(.opt__icon) { width: 2.15rem; height: 2.15rem; }
+    :global(.opt__arrow) { display: none; }
+  }
+
+  /* ── Sin JavaScript ─────────────────────────────────────────────────── */
+
+  .qz__noscript {
+    display: grid;
+    gap: var(--s-5);
+    padding: var(--s-6);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background: var(--paper-card);
+  }
+  .qz__noscript h3 { font-size: 1rem; margin-bottom: var(--s-2); }
+  .qz__noscript ul { margin: 0; padding-left: 1.1rem; }
+  .qz__noscript li { margin-bottom: 0.3rem; }
+</style>
