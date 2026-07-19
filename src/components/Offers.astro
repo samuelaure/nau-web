@@ -1,0 +1,43 @@
+---
+/* Bloque de ofertas. En las páginas pre-generadas llega ya resuelto desde el
+   servidor; en «/» queda vacío y lo rellena qualifier.js con EXACTAMENTE la
+   misma plantilla (src/lib/cards.js). */
+import { offersSection } from '../data/site.js';
+import { offerGridHTML } from '../lib/cards.js';
+import { resolveOffers } from '../lib/resolve.js';
+
+const { niche = null, goal = null } = Astro.props;
+
+const offers = niche && goal ? resolveOffers(niche, goal.id) : [];
+const gridHTML = offers.length ? offerGridHTML(niche.id, offers, offersSection) : '';
+
+const subtitle =
+  niche && goal
+    ? offersSection.subtitleTemplate
+        .replace('{niche}', niche.label.toLowerCase())
+        .replace('{goal}', (goal.short || goal.label).toLowerCase())
+    : '';
+---
+
+<section class="of section" id="ofertas" aria-labelledby="of-title">
+  <div class="container">
+    <header class="of__head reveal">
+      <p class="eyebrow">{offersSection.eyebrow}</p>
+      <h2 id="of-title">{offersSection.title}</h2>
+      <p class="of__sub" data-offers-subtitle>{subtitle}</p>
+    </header>
+
+    <div class="of__grid reveal" data-offer-grid set:html={gridHTML}></div>
+  </div>
+</section>
+
+<style>
+  .of__head { margin-bottom: clamp(2.25rem, 1.25rem + 3vw, 3.5rem); }
+
+  .of__sub {
+    margin-top: var(--s-3);
+    font-size: var(--t-lead);
+    color: var(--ink-3);
+    max-width: 48ch;
+  }
+</style>

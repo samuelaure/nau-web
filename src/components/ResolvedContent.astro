@@ -1,0 +1,35 @@
+---
+/* Contenido posterior a las preguntas.
+   En «/» se imprime oculto y qualifier.js lo trae desde abajo cuando el
+   visitante responde. En las 12 páginas pre-generadas nace visible y ya
+   resuelto desde el servidor. */
+import Offers from './Offers.astro';
+import Method from './Method.astro';
+import Faq from './Faq.astro';
+import Contact from './Contact.astro';
+
+const { niche = null, goal = null, hidden = false } = Astro.props;
+---
+
+<div class="rc" data-resolved-content hidden={hidden}>
+  <Offers niche={niche} goal={goal} />
+  <Method />
+  <Faq />
+  <Contact />
+</div>
+
+<style>
+  .rc {
+    transition:
+      opacity var(--dur-slide) var(--ease-out),
+      transform var(--dur-slide) var(--ease-out);
+  }
+
+  /* Entra desde abajo, igual que entró cada pregunta. */
+  .rc.is-entering { opacity: 0; transform: translateY(40px); }
+  .rc.is-entering.is-in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rc.is-entering { transform: none; }
+  }
+</style>
