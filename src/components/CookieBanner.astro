@@ -1,0 +1,127 @@
+---
+/* Banner de cookies — HTML propio, sin scripts de terceros.
+   «Aceptar» y «Rechazar» tienen el mismo peso visual y el mismo coste en
+   clics: es requisito del RGPD y además es lo decente. */
+import { cookies } from '../data/site.js';
+---
+
+<div
+  class="cb"
+  id="cookie-banner"
+  role="dialog"
+  aria-labelledby="cb-title"
+  aria-describedby="cb-body"
+  hidden
+>
+  <div class="cb__panel">
+    <h2 class="cb__title" id="cb-title">{cookies.title}</h2>
+    <p class="cb__body" id="cb-body">{cookies.body}</p>
+    <p class="cb__note">{cookies.necessaryNote}</p>
+
+    <div class="cb__actions">
+      <button type="button" class="btn cb__btn" data-consent="accept">{cookies.accept}</button>
+      <button type="button" class="btn btn--ghost cb__btn" data-consent="reject">{cookies.reject}</button>
+      <a class="cb__more" href="/legal/cookies">{cookies.more}</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .cb {
+    position: fixed;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: var(--gutter);
+    z-index: var(--z-banner);
+    display: flex;
+    justify-content: flex-start;
+    pointer-events: none;
+  }
+
+  .cb[hidden] { display: none; }
+
+  .cb__panel {
+    pointer-events: auto;
+    width: min(100%, 27rem);
+    padding: var(--s-5);
+    background: var(--paper-card);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-lg);
+    animation: cb-in 420ms var(--ease-out) both;
+  }
+
+  @keyframes cb-in {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .cb.is-out .cb__panel {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity var(--dur-base) var(--ease-in), transform var(--dur-base) var(--ease-in);
+  }
+
+  .cb__title {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: var(--ls-tight);
+    margin-bottom: var(--s-3);
+  }
+
+  .cb__body {
+    font-size: var(--t-xs);
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+
+  .cb__note {
+    margin-top: var(--s-3);
+    padding-top: var(--s-3);
+    border-top: 1px solid var(--line-soft);
+    font-size: var(--t-micro);
+    line-height: 1.55;
+    color: var(--ink-3);
+  }
+
+  .cb__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    flex-wrap: wrap;
+    margin-top: var(--s-5);
+  }
+
+  /* Mismo tamaño para aceptar y rechazar: sin patrones oscuros. */
+  .cb__btn { flex: 1 1 auto; padding: 0.62rem 0.9rem; font-size: var(--t-xs); }
+
+  .cb__more {
+    flex: 0 0 auto;
+    font-size: var(--t-xs);
+    color: var(--ink-3);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    padding: 0.4rem 0.5rem;
+  }
+  .cb__more:hover { color: var(--ink); }
+
+  /* En móvil ocupaba casi toda la pantalla: se compacta sin perder claridad
+     ni igualdad entre las dos opciones. */
+  @media (max-width: 560px) {
+    .cb { left: 0.75rem; right: 0.75rem; bottom: 0.75rem; }
+
+    .cb__panel { padding: var(--s-4); }
+    .cb__title { font-size: 0.9rem; margin-bottom: var(--s-2); }
+    .cb__body { font-size: var(--t-micro); line-height: 1.5; }
+    .cb__note {
+      margin-top: var(--s-2);
+      padding-top: var(--s-2);
+      font-size: 0.625rem;
+      line-height: 1.45;
+    }
+    .cb__actions { margin-top: var(--s-4); gap: 0.4rem; }
+    .cb__btn { flex: 1 1 0; padding: 0.6rem 0.5rem; }
+    .cb__more { width: 100%; text-align: center; padding-top: 0.2rem; }
+  }
+</style>
