@@ -1,0 +1,24 @@
+---
+/* «Ver todas las ofertas» — la vía de escape.
+   Equivale exactamente a nicho «Otro» + el objetivo sintético `catalogo`,
+   que muestra las 7 ofertas generales en el orden del catálogo. */
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Manifesto from '../components/Manifesto.astro';
+import ResolvedContent from '../components/ResolvedContent.astro';
+import { getNiche, SYNTHETIC_GOAL } from '../lib/resolve.js';
+import { brand } from '../data/site.js';
+
+const niche = getNiche('general');
+const goal = SYNTHETIC_GOAL;
+
+const title = `Todas nuestras ofertas — ${brand.name}`;
+const description =
+  'El catálogo completo de servicios de 9naŭ: consultoría IA, automatización, sitios web, SEO local, presencia en redes, migración de plataforma y soporte continuo.';
+---
+
+<Base title={title} description={description} niche={niche} goal={goal} resolved>
+  <Hero />
+  <Manifesto />
+  <ResolvedContent niche={niche} goal={goal} />
+</Base>

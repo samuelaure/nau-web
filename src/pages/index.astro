@@ -1,0 +1,24 @@
+---
+/* Portada — estado sin responder.
+   Contiene el formulario y, oculto, todo el contenido posterior. Al responder
+   no se recarga: el contenido ocupa el sitio del formulario y la URL pasa a
+   /nicho/objetivo/ mediante pushState. Esa ruta existe además como página
+   estática real, así que un enlace compartido o un rastreador reciben el
+   HTML completo sin ejecutar JavaScript. */
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Manifesto from '../components/Manifesto.astro';
+import Qualifier from '../components/Qualifier.astro';
+import ResolvedContent from '../components/ResolvedContent.astro';
+import EscapeHatch from '../components/EscapeHatch.astro';
+import CatalogData from '../components/CatalogData.astro';
+---
+
+<Base>
+  <Hero />
+  <Manifesto />
+  <Qualifier />
+  <ResolvedContent hidden />
+  <EscapeHatch />
+  <CatalogData />
+</Base>

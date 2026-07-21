@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Las páginas legales son informativas, no aportan valor de búsqueda.
+Disallow: /legal/
+
+Sitemap: https://9nau.com/sitemap.xml

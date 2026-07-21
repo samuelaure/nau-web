@@ -1,0 +1,38 @@
+---
+/* Las 12 combinaciones, pre-generadas como HTML completo.
+   Sirven a tres públicos a la vez:
+     · Google — contenido real e indexable, con título y meta propios.
+     · Enlaces compartidos y campañas — llegan al contenido ya resuelto.
+     · Visitas repetidas — el script de arranque redirige aquí antes de pintar.
+   Nadie las «navega» durante el uso normal: al responder en «/» el contenido
+   se pinta en sitio y sólo cambia la URL. */
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Manifesto from '../../components/Manifesto.astro';
+import ResolvedContent from '../../components/ResolvedContent.astro';
+import { allCombos, resolveOffers } from '../../lib/resolve.js';
+import { brand } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return allCombos().map(({ niche, goal }) => ({
+    params: { niche: niche.id, goal: goal.id },
+    props: { niche, goal },
+  }));
+}
+
+const { niche, goal } = Astro.props;
+
+const offers = resolveOffers(niche, goal.id);
+const primary = offers[0];
+
+const title = `${niche.label} · ${goal.short} — ${brand.name}`;
+const description = primary
+  ? `${primary.primary.headline}. ${primary.secondary.body}`
+  : `Consultoría de tecnología e IA para ${niche.label.toLowerCase()}.`;
+---
+
+<Base title={title} description={description} niche={niche} goal={goal} resolved>
+  <Hero />
+  <Manifesto />
+  <ResolvedContent niche={niche} goal={goal} />
+</Base>
