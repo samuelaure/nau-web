@@ -1,0 +1,126 @@
+---
+/* ═══════════════════════════════════════════════════════════════════════════
+   Layout base
+   ═══════════════════════════════════════════════════════════════════════════ */
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource/instrument-serif/latin-400.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/components.css';
+
+import { SCHEMA_VERSION, STATE_TTL_DAYS, brand, seo } from '../data/site.js';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import LegalBar from '../components/LegalBar.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import PriceDialog from '../components/PriceDialog.astro';
+
+const {
+  title = seo.defaultTitle,
+  description = seo.defaultDescription,
+  niche = null,        // objeto nicho, si la página ya está resuelta
+  goal = null,         // objeto objetivo, idem
+  resolved = false,    // pinta header/footer y contenido desde el servidor
+  bare = false,        // páginas legales: sin lógica de nicho
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? brand.url).href;
+
+// Claves de analítica. Sin ellas el sitio funciona igual y los eventos se
+// vuelcan a la consola, así que el desarrollo local no envía nada a nadie.
+const analyticsConfig = {
+  posthogKey: import.meta.env.PUBLIC_POSTHOG_KEY || '',
+  posthogHost: import.meta.env.PUBLIC_POSTHOG_HOST || 'https://eu.i.posthog.com',
+  clarityId: import.meta.env.PUBLIC_CLARITY_ID || '',
+  debug: import.meta.env.DEV,
+};
+
+// Sobre las páginas ya resueltas el <html> nace con los atributos puestos:
+// no hay parpadeo ni «salto» al hidratar, y quien no ejecute JS ve lo mismo.
+const htmlAttrs = resolved
+  ? { 'data-niche': niche.id, 'data-goal': goal.id, 'data-resolved': '' }
+  : {};
+---
+
+<html lang="es" {...htmlAttrs}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    {/*
+      ARRANQUE — bloqueante y deliberadamente lo primero del documento.
+      En una visita repetida a «/» redirige a la página ya generada de la
+      combinación guardada ANTES del primer pintado, así que el visitante
+      nunca ve el formulario que ya respondió. Como esa página es HTML
+      estático completo, no hay renderizado en cliente ni hueco vacío.
+      Es lectura tolerante a fallos: cualquier estado corrupto, caducado o de
+      un esquema viejo se descarta en silencio y se ven las preguntas.
+    */}
+    <script is:inline define:vars={{ V: SCHEMA_VERSION, TTL_DAYS: STATE_TTL_DAYS }}>
+      (function () {
+        if (location.pathname !== '/') return;
+        var raw;
+        try { raw = localStorage.getItem('nau.sel'); } catch (e) { return; }
+        if (!raw) return;
+        var s;
+        try { s = JSON.parse(raw); } catch (e) {
+          try { localStorage.removeItem('nau.sel'); } catch (e2) {}
+          return;
+        }
+        var fresh = s && s.v === V && s.n && s.g && s.ts &&
+                    (Date.now() - s.ts) < TTL_DAYS * 864e5;
+        if (!fresh) {
+          try { localStorage.removeItem('nau.sel'); } catch (e) {}
+          return;
+        }
+        var target = s.g === 'catalogo' ? '/ofertas/' : '/' + s.n + '/' + s.g + '/';
+        if (target !== location.pathname) location.replace(target);
+      })();
+    </script>
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={brand.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="es_ES" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script
+      is:inline
+      define:vars={{ cfg: analyticsConfig }}
+    >window.NAU_CONFIG = cfg;</script>
+
+    <meta name="theme-color" content="#fbfaf7" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/xml" href="/sitemap.xml" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+
+    {!bare && <Header niche={niche} />}
+
+    <main id="main">
+      <slot />
+    </main>
+
+    {!bare && <Footer niche={niche} goal={goal} />}
+    <LegalBar />
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <CookieBanner />
+    <PriceDialog />
+
+    <script>
+      import '../scripts/main.js';
+    </script>
+  </body>
+</html>
