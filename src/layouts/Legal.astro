@@ -1,0 +1,132 @@
+---
+import Base from './Base.astro';
+import Logo from '../components/Logo.astro';
+
+const { title, description, updated } = Astro.props;
+---
+
+<Base title={title} description={description} bare noindex>
+  <div class="lg">
+    <div class="container container--narrow">
+      <div class="lg__top">
+        <Logo href="/" />
+        <a class="lg__back" href="/">← Volver al inicio</a>
+      </div>
+
+      <header class="lg__head">
+        <h1 class="lg__title">{title}</h1>
+        <p class="lg__updated">Última actualización: {updated}</p>
+      </header>
+
+      <div class="lg__prose">
+        <slot />
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .lg { padding-block: var(--s-7) var(--section-y); }
+
+  .lg__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding-bottom: var(--s-6);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .lg__back {
+    font-size: var(--t-sm);
+    color: var(--ink-3);
+    text-decoration: none;
+  }
+  .lg__back:hover { color: var(--ink); }
+
+  .lg__head { padding-block: clamp(2.5rem, 1.5rem + 3vw, 4rem) var(--s-6); }
+
+  .lg__title { font-size: var(--t-h2); max-width: 20ch; }
+
+  .lg__updated {
+    margin-top: var(--s-3);
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    color: var(--ink-4);
+  }
+</style>
+
+<style is:global>
+  .lg__prose { max-width: 70ch; }
+
+  .lg__prose h2 {
+    font-family: var(--font-sans);
+    font-size: 1.18rem;
+    font-weight: 600;
+    letter-spacing: var(--ls-tight);
+    margin-top: var(--s-8);
+    margin-bottom: var(--s-4);
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--line-soft);
+  }
+
+  .lg__prose h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-top: var(--s-6);
+    margin-bottom: var(--s-3);
+  }
+
+  .lg__prose p,
+  .lg__prose li {
+    font-size: var(--t-sm);
+    line-height: 1.72;
+    color: var(--ink-2);
+  }
+
+  .lg__prose p { margin-bottom: var(--s-4); }
+
+  .lg__prose ul,
+  .lg__prose ol { margin: 0 0 var(--s-5); padding-left: 1.35rem; }
+  .lg__prose li { margin-bottom: 0.5rem; }
+
+  .lg__prose a { color: var(--pine); text-underline-offset: 3px; }
+
+  .lg__prose table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: var(--s-5);
+    font-size: var(--t-xs);
+  }
+  .lg__prose th,
+  .lg__prose td {
+    text-align: left;
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: top;
+  }
+  .lg__prose th { font-weight: 600; color: var(--ink); background: var(--paper-sunk); }
+
+  /* Aviso de borrador pendiente de revisión */
+  .lg__notice {
+    padding: var(--s-4) var(--s-5);
+    margin-bottom: var(--s-6);
+    background: var(--ochre-tint);
+    border: 1px solid var(--ochre-line);
+    border-radius: var(--r-md);
+    font-size: var(--t-xs);
+    line-height: 1.6;
+    color: var(--ink-2);
+  }
+  .lg__notice strong { color: var(--ochre); }
+
+  .lg__box {
+    padding: var(--s-5);
+    margin-bottom: var(--s-6);
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+  }
+
+  .lg__scroll { overflow-x: auto; }
+</style>

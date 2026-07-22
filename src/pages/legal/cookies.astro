@@ -1,0 +1,143 @@
+---
+import Legal from '../../layouts/Legal.astro';
+import { brand } from '../../data/site.js';
+---
+
+<Legal
+  title="Política de cookies"
+  description="Qué almacena 9naŭ en tu navegador, por qué, y cómo cambiar tu decisión."
+  updated="24 de julio de 2026"
+>
+  <p class="lg__notice">
+    <strong>Borrador pendiente de revisión legal.</strong> El comportamiento técnico
+    descrito aquí es el que el sitio ejecuta de verdad. Falta validar la redacción con un
+    profesional antes de publicar.
+  </p>
+
+  <h2>Tu decisión actual</h2>
+  <div class="lg__box">
+    <p data-consent-status>Cargando…</p>
+    <div class="ck__actions">
+      <button type="button" class="btn" data-consent-set="accept">Aceptar las opcionales</button>
+      <button type="button" class="btn btn--ghost" data-consent-set="reject">Rechazar las opcionales</button>
+    </div>
+  </div>
+
+  <h2>1. El principio</h2>
+  <p>
+    Rechazar significa rechazar. Si eliges «Solo lo necesario», los scripts de mapas de
+    calor y grabación ni siquiera se descargan: no es que se carguen y no midan, es que no
+    se piden al servidor. Puedes comprobarlo en la pestaña de red de tu navegador.
+  </p>
+  <p>
+    Ignorar el banner tampoco equivale a aceptar. Mientras no elijas, sólo funciona la
+    medición anónima y sin cookies.
+  </p>
+
+  <h2>2. Almacenamiento necesario (no requiere consentimiento)</h2>
+  <p>
+    Es el almacenamiento imprescindible para prestarte el servicio que tú mismo pediste.
+    Está exento de consentimiento conforme al artículo 5.3 de la Directiva ePrivacy.
+  </p>
+  <div class="lg__scroll">
+    <table>
+      <thead>
+        <tr><th>Nombre</th><th>Tipo</th><th>Duración</th><th>Para qué</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>nau.sel</code></td>
+          <td>localStorage</td>
+          <td>30 días</td>
+          <td>
+            Recuerda el nicho y el objetivo que elegiste, para no volver a preguntártelo
+            en cada visita. Es la elección que hiciste tú: sin ella el sitio no puede
+            entregarte el contenido que pediste.
+          </td>
+        </tr>
+        <tr>
+          <td><code>nau.consent</code></td>
+          <td>localStorage</td>
+          <td>6 meses</td>
+          <td>
+            Guarda tu decisión sobre las cookies opcionales. Es la prueba de cumplimiento
+            que la propia normativa nos obliga a conservar.
+          </td>
+        </tr>
+        <tr>
+          <td><code>nau_pu</code></td>
+          <td>Cookie firmada</td>
+          <td>90 días</td>
+          <td>
+            Sólo si has solicitado ver los precios. Permite que el servidor te los muestre
+            en visitas posteriores sin pedirte los datos otra vez. No contiene datos
+            personales, sólo una firma con fecha de caducidad.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>3. Medición anónima (no requiere consentimiento)</h2>
+  <p>
+    Usamos PostHog en modo sin cookies, alojado en la Unión Europea. No escribe nada en tu
+    navegador, no guarda tu dirección IP y no crea ningún identificador que te siga entre
+    visitas. Sólo cuenta visitas, de dónde llega el tráfico y qué se pulsa, de forma
+    agregada y anónima. Por eso no requiere tu permiso.
+  </p>
+  <p>
+    La contrapartida, y la decimos claramente: como no podemos reconocerte entre visitas,
+    nuestra cifra de «visitantes únicos» es aproximada. Preferimos ese error a seguirte.
+  </p>
+
+  <h2>4. Cookies opcionales (sólo con tu permiso)</h2>
+  <div class="lg__scroll">
+    <table>
+      <thead>
+        <tr><th>Proveedor</th><th>Qué hace</th><th>Duración</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Microsoft Clarity</td>
+          <td>
+            Mapas de calor y grabaciones anónimas de sesión, para ver dónde se atasca la
+            gente. Los campos de formulario van enmascarados: nunca se graban tu nombre,
+            tu email ni lo que escribas.
+          </td>
+          <td>Hasta 1 año</td>
+        </tr>
+        <tr>
+          <td>PostHog (modo ampliado)</td>
+          <td>
+            Con tu permiso pasa a usar almacenamiento persistente, lo que permite medir
+            recorridos que abarcan varias visitas.
+          </td>
+          <td>Hasta 1 año</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>5. Cambiar de opinión</h2>
+  <p>
+    Usa los botones del principio de esta página en cualquier momento. Si retiras el
+    consentimiento, dejamos de cargar los scripts opcionales de inmediato. También puedes
+    borrar el almacenamiento del sitio desde la configuración de tu navegador: el sitio
+    seguirá funcionando y simplemente te volverá a preguntar.
+  </p>
+
+  <h2>6. Dudas</h2>
+  <p>
+    Escríbenos a <a href={`mailto:${brand.email}`}>{brand.email}</a> y te lo explicamos.
+  </p>
+</Legal>
+
+<style>
+  .ck__actions {
+    display: flex;
+    gap: var(--s-3);
+    flex-wrap: wrap;
+    margin-top: var(--s-4);
+  }
+  .ck__actions :global(.btn) { font-size: var(--t-xs); padding: 0.55rem 1rem; }
+</style>

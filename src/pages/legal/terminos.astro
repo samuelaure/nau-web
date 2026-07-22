@@ -1,0 +1,97 @@
+---
+import Legal from '../../layouts/Legal.astro';
+import { brand } from '../../data/site.js';
+---
+
+<Legal
+  title="Términos y condiciones"
+  description="Condiciones de uso del sitio web de 9naŭ."
+  updated="24 de julio de 2026"
+>
+  <p class="lg__notice">
+    <strong>Borrador pendiente de revisión legal.</strong> Faltan por completar la
+    identificación del titular y la jurisdicción aplicable, y conviene validarlo con un
+    profesional antes de publicar.
+  </p>
+
+  <h2>1. Titular del sitio</h2>
+  <div class="lg__box">
+    <p>
+      <strong>Titular:</strong> {brand.legalName} [razón social completa]<br />
+      <strong>Identificación fiscal:</strong> [RUT / NIF]<br />
+      <strong>Domicilio:</strong> [dirección postal]<br />
+      <strong>Contacto:</strong> <a href={`mailto:${brand.email}`}>{brand.email}</a><br />
+      <strong>Sitio:</strong> {brand.domain}
+    </p>
+  </div>
+
+  <h2>2. Objeto</h2>
+  <p>
+    Este sitio presenta los servicios de consultoría tecnológica de {brand.name} y permite
+    solicitar información sobre ellos. Navegar por él implica aceptar estas condiciones.
+  </p>
+
+  <h2>3. Naturaleza de la información publicada</h2>
+  <p>
+    Los contenidos, descripciones de servicios y precios que aparecen aquí tienen carácter
+    informativo y no constituyen una oferta contractual vinculante. Cualquier contratación
+    requiere una propuesta específica, aceptada por escrito por ambas partes, que recogerá
+    el alcance, los plazos y el precio finales.
+  </p>
+  <p>
+    Los precios se muestran a título orientativo y pueden variar según el alcance real del
+    trabajo. Salvo indicación expresa, no incluyen impuestos.
+  </p>
+
+  <h2>4. Uso del sitio</h2>
+  <p>Al usar este sitio te comprometes a:</p>
+  <ul>
+    <li>Facilitar información veraz en los formularios.</li>
+    <li>No intentar acceder a zonas restringidas ni alterar su funcionamiento.</li>
+    <li>No emplear medios automatizados para extraer contenido de forma masiva.</li>
+    <li>No utilizarlo para fines ilícitos o que perjudiquen a terceros.</li>
+  </ul>
+
+  <h2>5. Propiedad intelectual</h2>
+  <p>
+    Los textos, el diseño, el código y las marcas de este sitio pertenecen a
+    {' '}{brand.legalName} o se usan con la autorización correspondiente. Puedes citarlos
+    indicando la fuente; su reproducción total o parcial con fines comerciales requiere
+    autorización previa por escrito.
+  </p>
+
+  <h2>6. Enlaces externos</h2>
+  <p>
+    El sitio puede enlazar a servicios de terceros. No controlamos su contenido ni sus
+    políticas y no asumimos responsabilidad por ellos.
+  </p>
+
+  <h2>7. Disponibilidad y responsabilidad</h2>
+  <p>
+    Procuramos que el sitio esté disponible de forma continua, pero no lo garantizamos: puede
+    haber interrupciones por mantenimiento o causas ajenas. En la medida que permita la ley
+    aplicable, no respondemos por daños indirectos derivados del uso o de la imposibilidad
+    de uso del sitio.
+  </p>
+
+  <h2>8. Protección de datos</h2>
+  <p>
+    El tratamiento de datos personales se rige por nuestra
+    {' '}<a href="/legal/privacidad">política de privacidad</a> y nuestra
+    {' '}<a href="/legal/cookies">política de cookies</a>.
+  </p>
+
+  <h2>9. Modificaciones</h2>
+  <p>
+    Podemos actualizar estas condiciones. La versión vigente es siempre la publicada en
+    esta página, con su fecha de actualización.
+  </p>
+
+  <h2>10. Ley aplicable</h2>
+  <p>
+    Estas condiciones se rigen por la legislación de [jurisdicción]. Para cualquier
+    controversia, las partes se someten a los juzgados de [ciudad], sin perjuicio de los
+    derechos que correspondan a los consumidores conforme a la normativa imperativa de su
+    lugar de residencia.
+  </p>
+</Legal>

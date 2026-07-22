@@ -1,0 +1,139 @@
+---
+import Legal from '../../layouts/Legal.astro';
+import { brand } from '../../data/site.js';
+---
+
+<Legal
+  title="Política de privacidad"
+  description="Cómo trata 9naŭ los datos personales de quienes visitan y contactan el sitio."
+  updated="24 de julio de 2026"
+>
+  <p class="lg__notice">
+    <strong>Borrador pendiente de revisión legal.</strong> El contenido cumple la estructura
+    que exige el RGPD, pero antes de publicar hay que completar la identificación del
+    responsable (razón social, identificación fiscal y domicilio) y validarlo con un
+    profesional. Los campos entre corchetes están sin rellenar.
+  </p>
+
+  <h2>1. Quién es el responsable</h2>
+  <div class="lg__box">
+    <p>
+      <strong>Responsable:</strong> {brand.legalName} [razón social completa]<br />
+      <strong>Identificación fiscal:</strong> [RUT / NIF]<br />
+      <strong>Domicilio:</strong> [dirección postal]<br />
+      <strong>Contacto:</strong> <a href={`mailto:${brand.email}`}>{brand.email}</a>
+    </p>
+  </div>
+
+  <h2>2. Qué datos recogemos y para qué</h2>
+  <div class="lg__scroll">
+    <table>
+      <thead>
+        <tr><th>Dato</th><th>Cuándo</th><th>Finalidad</th><th>Base legal</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Nombre y email</td>
+          <td>Formulario de contacto o de precios</td>
+          <td>Responder a tu consulta y mostrarte los precios solicitados</td>
+          <td>Medidas precontractuales a petición del interesado (art. 6.1.b)</td>
+        </tr>
+        <tr>
+          <td>Nombre del negocio y descripción</td>
+          <td>Formulario de precios (opcional)</td>
+          <td>Preparar una respuesta ajustada a tu caso</td>
+          <td>Interés legítimo (art. 6.1.f)</td>
+        </tr>
+        <tr>
+          <td>Email para comunicaciones comerciales</td>
+          <td>Sólo si marcas la casilla correspondiente</td>
+          <td>Enviarte análisis y novedades</td>
+          <td>Consentimiento explícito (art. 6.1.a)</td>
+        </tr>
+        <tr>
+          <td>Datos de uso anónimos</td>
+          <td>Al navegar</td>
+          <td>Medir el funcionamiento del sitio sin identificar a nadie</td>
+          <td>Interés legítimo (art. 6.1.f)</td>
+        </tr>
+        <tr>
+          <td>Mapas de calor y grabaciones anónimas</td>
+          <td>Sólo si aceptas las cookies opcionales</td>
+          <td>Detectar problemas de usabilidad</td>
+          <td>Consentimiento (art. 6.1.a)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>3. Lo que no hacemos</h2>
+  <ul>
+    <li>No vendemos ni cedemos tus datos a terceros con fines comerciales.</li>
+    <li>No almacenamos tu dirección IP en nuestra analítica.</li>
+    <li>No creamos perfiles publicitarios ni hacemos remarketing.</li>
+    <li>No usamos tus datos para tomar decisiones automatizadas que te afecten.</li>
+    <li>Marcar la casilla de comunicaciones comerciales nunca es requisito para nada.</li>
+  </ul>
+
+  <h2>4. Encargados del tratamiento</h2>
+  <p>
+    Trabajamos con proveedores que tratan datos por cuenta nuestra, bajo contrato y con
+    las garantías que exige el RGPD:
+  </p>
+  <ul>
+    <li>
+      <strong>PostHog</strong> (analítica) — alojamiento en la Unión Europea. La capa
+      básica funciona sin cookies y sin identificadores persistentes.
+    </li>
+    <li>
+      <strong>Microsoft Clarity</strong> (mapas de calor y grabaciones) — sólo se carga
+      con tu consentimiento. Transferencia a EE. UU. amparada en el
+      <em>Data Privacy Framework</em>. Los campos de formulario van enmascarados.
+    </li>
+    <li><strong>[proveedor de alojamiento]</strong> — servidores en [región].</li>
+    <li>
+      <strong>Telegram</strong> — recibimos ahí el aviso de tu consulta, con los datos
+      que nos hayas enviado en el formulario.
+    </li>
+  </ul>
+
+  <h2>5. Cuánto tiempo conservamos los datos</h2>
+  <ul>
+    <li><strong>Consultas de contacto:</strong> 24 meses desde el último intercambio.</li>
+    <li><strong>Solicitudes de precios:</strong> 24 meses desde la solicitud.</li>
+    <li><strong>Suscripción comercial:</strong> hasta que te des de baja.</li>
+    <li><strong>Datos analíticos anónimos:</strong> 12 meses de forma agregada.</li>
+    <li><strong>Registro de consentimiento:</strong> 6 meses, como prueba de cumplimiento.</li>
+  </ul>
+
+  <h2>6. Tus derechos</h2>
+  <p>
+    Puedes ejercer en cualquier momento los derechos de acceso, rectificación, supresión,
+    limitación, portabilidad y oposición, y retirar tu consentimiento cuando lo dieras.
+    Escríbenos a <a href={`mailto:${brand.email}`}>{brand.email}</a> y te responderemos en
+    un plazo máximo de 30 días.
+  </p>
+  <p>
+    Si consideras que no hemos atendido correctamente tu solicitud, puedes reclamar ante la
+    autoridad de control de tu país de residencia.
+  </p>
+
+  <h2>7. Seguridad</h2>
+  <p>
+    El sitio se sirve íntegramente sobre HTTPS. El acceso a los datos de contacto está
+    restringido a las personas del equipo que deben responderte. No almacenamos datos de
+    pago en este sitio.
+  </p>
+
+  <h2>8. Menores</h2>
+  <p>
+    Este sitio se dirige a profesionales y empresas. No recogemos deliberadamente datos de
+    menores de 16 años. Si detectas que ha ocurrido, escríbenos y lo eliminaremos.
+  </p>
+
+  <h2>9. Cambios</h2>
+  <p>
+    Si modificamos esta política publicaremos la nueva versión aquí con su fecha de
+    actualización. Los cambios sustanciales se avisarán en el propio sitio.
+  </p>
+</Legal>
