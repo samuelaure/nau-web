@@ -169,10 +169,12 @@ export const niches = [
     },
 
     // Menú del header, propio de este nicho
+    // La primera entrada del menú es un desplegable «Servicios» con las ofertas
+    // del nicho, generado en src/lib/menu.js. Aquí van sólo los enlaces simples.
     menu: [
-      { label: 'Ofertas', href: '#ofertas' },
       { label: 'Cómo trabajamos', href: '#metodo' },
       { label: 'Preguntas', href: '#faq' },
+      { label: 'Contacto', href: '/contacto' },
     ],
   },
 
@@ -295,10 +297,12 @@ export const niches = [
       diagnostico: ['ai-consulting', 'seo-local', 'redes-sociales', 'sitio-web'],
     },
 
+    // La primera entrada del menú es un desplegable «Servicios» con las ofertas
+    // del nicho, generado en src/lib/menu.js. Aquí van sólo los enlaces simples.
     menu: [
-      { label: 'Ofertas', href: '#ofertas' },
       { label: 'Cómo trabajamos', href: '#metodo' },
       { label: 'Preguntas', href: '#faq' },
+      { label: 'Contacto', href: '/contacto' },
     ],
   },
 
@@ -421,10 +425,12 @@ export const niches = [
       diagnostico: ['ai-consulting', 'seo-local', 'sitio-web', 'redes-sociales'],
     },
 
+    // La primera entrada del menú es un desplegable «Servicios» con las ofertas
+    // del nicho, generado en src/lib/menu.js. Aquí van sólo los enlaces simples.
     menu: [
-      { label: 'Ofertas', href: '#ofertas' },
       { label: 'Cómo trabajamos', href: '#metodo' },
       { label: 'Preguntas', href: '#faq' },
+      { label: 'Contacto', href: '/contacto' },
     ],
   },
 
@@ -610,10 +616,12 @@ export const niches = [
       entender: ['ai-consulting', 'automatizacion', 'migracion', 'sitio-web', 'mantenimiento'],
     },
 
+    // La primera entrada del menú es un desplegable «Servicios» con las ofertas
+    // del nicho, generado en src/lib/menu.js. Aquí van sólo los enlaces simples.
     menu: [
-      { label: 'Ofertas', href: '#ofertas' },
       { label: 'Cómo trabajamos', href: '#metodo' },
       { label: 'Preguntas', href: '#faq' },
+      { label: 'Contacto', href: '/contacto' },
     ],
   },
 ];

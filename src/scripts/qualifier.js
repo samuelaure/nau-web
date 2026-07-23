@@ -19,6 +19,7 @@
 
 import { findNiche, findGoal, resolveOffers, comboPath } from '../lib/order.js';
 import { offerGridHTML } from '../lib/cards.js';
+import { headerMenuHTML } from '../lib/menu.js';
 import { icon } from '../lib/icons.js';
 import { writeState, clearState } from './store.js';
 import { track, trackPageview, setContext } from './analytics.js';
@@ -259,13 +260,10 @@ class Qualifier {
         .replace('{goal}', (goal.short || goal.label).toLowerCase());
     }
 
-    // Menú del header, propio de cada nicho.
+    // Menú del header, propio de cada nicho: desplegable de ofertas + enlaces
+    // simples. Misma plantilla que usa el servidor en las páginas resueltas.
     const menu = document.querySelector('[data-header-menu]');
-    if (menu && Array.isArray(niche.menu)) {
-      menu.innerHTML = niche.menu
-        .map((i) => `<li><a class="hdr__link" href="${esc(i.href)}">${esc(i.label)}</a></li>`)
-        .join('');
-    }
+    if (menu) menu.innerHTML = headerMenuHTML(niche);
 
     document.querySelectorAll('[data-niche-label]').forEach((el) => {
       el.textContent = niche.label;

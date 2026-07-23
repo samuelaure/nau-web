@@ -29,6 +29,7 @@ const P = {
   check: '<path d="m4.5 12.5 4.5 4.5 10.5-11"/>',
   lock:
     '<rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>',
+  chevron: '<path d="m6 9 6 6 6-6"/>',
 };
 
 /**

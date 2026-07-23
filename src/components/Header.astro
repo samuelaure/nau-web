@@ -3,10 +3,14 @@
    El menú es propio de cada nicho: en las páginas pre-generadas se imprime
    desde el servidor; en «/» lo rellena qualifier.js al resolver. */
 import Logo from './Logo.astro';
-import { hero } from '../data/site.js';
+import { hero, booking } from '../data/site.js';
+import { headerMenuHTML } from '../lib/menu.js';
 
 const { niche = null } = Astro.props;
-const items = niche?.menu ?? [];
+
+// En las páginas ya resueltas el menú se imprime desde el servidor. En «/» el
+// nicho aún no existe y lo rellena qualifier.js al responder (mismo módulo).
+const menuHTML = niche ? headerMenuHTML(niche) : '';
 ---
 
 <header class="hdr" data-header>
@@ -14,14 +18,15 @@ const items = niche?.menu ?? [];
     <Logo href="/" />
 
     <nav class="hdr__nav" data-header-nav aria-label="Navegación principal">
-      <ul class="hdr__list" data-header-menu>
-        {items.map((item) => (
-          <li><a class="hdr__link" href={item.href}>{item.label}</a></li>
-        ))}
-      </ul>
-      <a class="btn hdr__cta" href={hero.cta.href} data-cta="header">
-        Reservar llamada
-      </a>
+      <ul class="hdr__list" data-header-menu set:html={menuHTML}></ul>
+      <a
+        class="btn hdr__cta"
+        href={booking.link}
+        data-booking
+        target="_blank"
+        rel="noopener"
+        data-cta="header"
+      >Reservar llamada</a>
     </nav>
 
     <button
@@ -36,7 +41,9 @@ const items = niche?.menu ?? [];
   </div>
 </header>
 
-<style>
+<!-- Global: el menú se inyecta con set:html / innerHTML, así que el scoping de
+     Astro no lo alcanzaría. El prefijo .hdr__ evita colisiones. -->
+<style is:global>
   /* Antes de responder no existe visualmente. `display:none` y no sólo
      opacidad: así tampoco es tabulable ni lo lee un lector de pantalla. */
   html:not([data-resolved]) .hdr { display: none; }
@@ -111,6 +118,81 @@ const items = niche?.menu ?? [];
   .hdr__link:hover { color: var(--ink); }
   .hdr__link:hover::after { transform: scaleX(1); }
 
+  /* ── Desplegable «Servicios» ─────────────────────────────────────────── */
+
+  .hdr__item { position: relative; list-style: none; }
+
+  .hdr__droptoggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .hdr__caret {
+    display: inline-grid;
+    place-items: center;
+    color: var(--ink-4);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .hdr__droptoggle[aria-expanded='true'] .hdr__caret { transform: rotate(180deg); }
+  /* El subrayado del enlace no aplica al toggle del desplegable. */
+  .hdr__droptoggle::after { display: none; }
+
+  .hdr__drop {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    min-width: 17rem;
+    padding: 0.5rem;
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-lg);
+    display: grid;
+    gap: 1px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity var(--dur-base) var(--ease-out),
+                transform var(--dur-base) var(--ease-out),
+                visibility var(--dur-base);
+    z-index: 1;
+  }
+
+  .hdr__item--drop [aria-expanded='true'] + .hdr__drop {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+
+  .hdr__drop-link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.6rem 0.7rem;
+    border-radius: var(--r-md);
+    font-size: var(--t-sm);
+    color: var(--ink-2);
+    text-decoration: none;
+    transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+  .hdr__drop-link:hover { background: var(--paper-sunk); color: var(--ink); }
+
+  .hdr__drop-icon { display: grid; place-items: center; color: var(--pine); flex: 0 0 auto; }
+
+  .hdr__drop-link--all {
+    color: var(--ink);
+    font-weight: 500;
+    margin-bottom: 0.15rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--line-soft);
+    border-radius: var(--r-md) var(--r-md) 0 0;
+  }
+
   .hdr__cta { padding: 0.6rem 1.1rem; font-size: var(--t-xs); }
 
   .hdr__burger {
@@ -157,8 +239,26 @@ const items = niche?.menu ?? [];
     .hdr__nav.is-open { opacity: 1; visibility: visible; transform: none; }
 
     .hdr__list { flex-direction: column; align-items: stretch; gap: 0; }
-    .hdr__link { display: block; padding-block: 0.8rem; border-bottom: 1px solid var(--line-soft); }
+    .hdr__link { display: block; width: 100%; padding-block: 0.8rem; border-bottom: 1px solid var(--line-soft); }
     .hdr__link::after { display: none; }
     .hdr__cta { justify-content: center; margin-top: var(--s-2); }
+
+    /* En móvil el desplegable se expande en línea, no como panel flotante. */
+    .hdr__droptoggle { justify-content: space-between; }
+    .hdr__drop {
+      position: static;
+      min-width: 0;
+      padding: 0;
+      border: none;
+      border-bottom: 1px solid var(--line-soft);
+      border-radius: 0;
+      box-shadow: none;
+      background: var(--paper-sunk);
+      transform: none;
+      display: none;
+    }
+    .hdr__item--drop [aria-expanded='true'] + .hdr__drop { display: grid; visibility: visible; }
+    .hdr__drop-link { padding-left: 1rem; }
+    .hdr__drop-link--all { border-radius: 0; }
   }
 </style>

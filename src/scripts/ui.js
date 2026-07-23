@@ -24,9 +24,47 @@ export function initUI() {
   reveal();
   accordion();
   header();
+  headerMenu();
   reset();
   contactForm();
   ctaTracking();
+}
+
+/* Desplegable «Servicios» del header. Delegación en document para que
+   funcione igual si el menú viene del servidor (páginas resueltas) o lo
+   inyecta qualifier.js al responder. */
+function headerMenu() {
+  const closeAll = (except) => {
+    document.querySelectorAll('[data-dropdown-toggle][aria-expanded="true"]').forEach((t) => {
+      if (t !== except) t.setAttribute('aria-expanded', 'false');
+    });
+  };
+
+  document.addEventListener('click', (e) => {
+    const toggle = e.target.closest('[data-dropdown-toggle]');
+    if (toggle) {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      closeAll(toggle);
+      toggle.setAttribute('aria-expanded', String(!open));
+      return;
+    }
+    // Clic en una opción del panel: cerrar y dejar que el ancla haga su scroll.
+    if (e.target.closest('[data-dropdown-panel] a')) {
+      closeAll(null);
+      return;
+    }
+    // Clic fuera de cualquier desplegable: cerrar.
+    if (!e.target.closest('[data-dropdown]')) closeAll(null);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = document.querySelector('[data-dropdown-toggle][aria-expanded="true"]');
+    if (open) {
+      closeAll(null);
+      open.focus();
+    }
+  });
 }
 
 /* Aparición progresiva al entrar en pantalla. */
