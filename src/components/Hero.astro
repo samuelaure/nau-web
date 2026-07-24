@@ -20,7 +20,14 @@ import { hero } from '../data/site.js';
     <p class="hero__body">{hero.body}</p>
 
     <div class="hero__actions">
-      <a class="btn btn--lg" href={hero.cta.href} data-cta="hero">{hero.cta.label}</a>
+      <a
+        class="btn btn--lg"
+        href={hero.cta.href}
+        data-booking={hero.cta.booking ? '' : undefined}
+        target="_blank"
+        rel="noopener"
+        data-cta="hero"
+      >{hero.cta.label}</a>
     </div>
 
     <p class="hero__note">{hero.ctaNote}</p>

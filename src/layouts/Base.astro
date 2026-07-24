@@ -14,6 +14,7 @@ import Footer from '../components/Footer.astro';
 import LegalBar from '../components/LegalBar.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import PriceDialog from '../components/PriceDialog.astro';
+import BookingDialog from '../components/BookingDialog.astro';
 
 const {
   title = seo.defaultTitle,
@@ -118,6 +119,7 @@ const htmlAttrs = resolved
 
     <CookieBanner />
     <PriceDialog />
+    <BookingDialog />
 
     <script>
       import '../scripts/main.js';

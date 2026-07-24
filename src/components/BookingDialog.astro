@@ -1,0 +1,149 @@
+---
+/* Modal de reserva de cita.
+   El iframe de Google se inyecta SÓLO al abrir el popup (lazy), así que a
+   Google no se le contacta hasta que el visitante decide reservar — coherente
+   con la privacidad del resto del sitio. <dialog> nativo aporta foco atrapado,
+   cierre con Esc y ::backdrop sin JavaScript extra.
+
+   El enlace de reserva no es secreto, así que la URL de embed viaja en un
+   atributo del propio diálogo y booking.js la lee al abrir. */
+import { booking } from '../data/site.js';
+---
+
+<dialog class="bk" id="booking-dialog" aria-labelledby="bk-title" data-embed={booking.embed}>
+  <div class="bk__panel">
+    <header class="bk__head">
+      <div>
+        <h2 class="bk__title" id="bk-title">{booking.title}</h2>
+        <p class="bk__intro">{booking.intro}</p>
+      </div>
+      <button type="button" class="bk__close" data-booking-close aria-label="Cerrar">
+        <span aria-hidden="true">×</span>
+      </button>
+    </header>
+
+    <div class="bk__frame" data-booking-frame>
+      {/* El iframe se inserta aquí al abrir. Mientras tanto, un indicador. */}
+      <div class="bk__loading" data-booking-loading>Cargando el calendario…</div>
+    </div>
+
+    <a
+      class="bk__fallback"
+      href={booking.link}
+      target="_blank"
+      rel="noopener noreferrer"
+    >{booking.fallback} ↗</a>
+  </div>
+</dialog>
+
+<style>
+  .bk {
+    border: none;
+    padding: 0;
+    background: transparent;
+    width: min(94vw, 46rem);
+    max-height: 92vh;
+    color: inherit;
+  }
+
+  .bk::backdrop {
+    background: rgba(20, 24, 26, 0.55);
+    backdrop-filter: blur(3px);
+  }
+
+  .bk[open] { animation: bk-in 280ms var(--ease-out) both; }
+  @keyframes bk-in {
+    from { opacity: 0; transform: translateY(16px) scale(0.985); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .bk__panel {
+    display: flex;
+    flex-direction: column;
+    max-height: 92vh;
+    padding: clamp(1.1rem, 0.7rem + 1.6vw, 1.6rem);
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .bk__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--s-4);
+    margin-bottom: var(--s-4);
+  }
+
+  .bk__title {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 400;
+    letter-spacing: var(--ls-display);
+    line-height: 1.15;
+  }
+
+  .bk__intro {
+    margin-top: 0.35rem;
+    font-size: var(--t-sm);
+    color: var(--ink-3);
+    max-width: 46ch;
+  }
+
+  .bk__close {
+    flex: 0 0 auto;
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    font-size: 1.35rem;
+    line-height: 1;
+    color: var(--ink-4);
+    border-radius: var(--r-sm);
+    transition: color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
+  }
+  .bk__close:hover { color: var(--ink); background: var(--paper-sunk); }
+
+  .bk__frame {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--paper-sunk);
+  }
+
+  .bk__frame :global(iframe) {
+    display: block;
+    width: 100%;
+    height: min(70vh, 640px);
+    border: 0;
+  }
+
+  .bk__loading {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: var(--t-sm);
+    color: var(--ink-4);
+  }
+
+  .bk__fallback {
+    display: inline-block;
+    margin-top: var(--s-3);
+    font-size: var(--t-xs);
+    color: var(--ink-3);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .bk__fallback:hover { color: var(--ink); }
+
+  @media (max-width: 560px) {
+    .bk { width: 100vw; max-height: 100vh; }
+    .bk__panel { border-radius: 0; max-height: 100vh; height: 100vh; }
+    .bk__frame :global(iframe) { height: 100%; }
+  }
+</style>

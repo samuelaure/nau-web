@@ -45,7 +45,7 @@ export function primaryCardHTML(nicheId, offer, labels = {}) {
     .join('');
 
   return `
-<article class="offer-primary" data-offer="${esc(offer.id)}" data-role="primary">
+<article class="offer-primary" id="oferta-${esc(offer.id)}" data-offer="${esc(offer.id)}" data-role="primary">
   <div class="offer-primary__aside">
     <span class="offer-primary__badge">${esc(badge)}</span>
     <span class="offer-primary__icon">${icon(offer.icon, 26)}</span>
@@ -58,17 +58,18 @@ export function primaryCardHTML(nicheId, offer, labels = {}) {
     <h4 class="offer-primary__headline">${esc(offer.primary?.headline || '')}</h4>
     <p class="offer-primary__body">${esc(offer.primary?.body || '')}</p>
     ${includes ? `<ul class="offer-primary__list">${includes}</ul>` : ''}
-    <a class="offer-primary__cta btn" href="#contacto">
-      Hablemos de esto ${icon('arrow', 16)}
+    <a class="offer-primary__cta btn" href="${esc(labels.bookingLink || '/contacto')}"
+       data-booking data-cta="oferta-principal:${esc(offer.id)}">
+      ${esc(labels.primaryCta || 'Reservar una llamada')} ${icon('arrow', 16)}
     </a>
   </div>
 </article>`;
 }
 
 /** Tarjeta compacta — la misma oferta cuando va en posición secundaria. */
-export function secondaryCardHTML(nicheId, offer) {
+export function secondaryCardHTML(nicheId, offer, labels = {}) {
   return `
-<article class="offer-card" data-offer="${esc(offer.id)}" data-role="secondary">
+<article class="offer-card" id="oferta-${esc(offer.id)}" data-offer="${esc(offer.id)}" data-role="secondary">
   <header class="offer-card__head">
     <span class="offer-card__icon">${icon(offer.icon, 20)}</span>
     <span class="offer-card__rank">${String(offer.rank).padStart(2, '0')}</span>
@@ -77,8 +78,9 @@ export function secondaryCardHTML(nicheId, offer) {
   <p class="offer-card__body">${esc(offer.secondary?.body || offer.tagline || '')}</p>
   <footer class="offer-card__foot">
     ${priceSlot(nicheId, offer, 'secondary')}
-    <a class="offer-card__link" href="#contacto">
-      Consultar ${icon('arrow', 14)}
+    <a class="offer-card__link" href="${esc(labels.bookingLink || '/contacto')}"
+       data-booking data-cta="oferta-secundaria:${esc(offer.id)}">
+      ${esc(labels.secondaryCta || 'Reservar')} ${icon('arrow', 14)}
     </a>
   </footer>
 </article>`;
@@ -106,7 +108,7 @@ ${
            <span class="offer-rest__rule" aria-hidden="true"></span>
          </h3>
          <div class="offer-rest__grid">
-           ${secondary.map((o) => secondaryCardHTML(nicheId, o)).join('')}
+           ${secondary.map((o) => secondaryCardHTML(nicheId, o, labels)).join('')}
          </div>
        </div>`
     : ''

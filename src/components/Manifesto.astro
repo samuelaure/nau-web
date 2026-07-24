@@ -19,7 +19,14 @@ import { manifesto } from '../data/site.js';
 
     <div class="mf__foot reveal">
       <div class="mf__foot-rule" aria-hidden="true"></div>
-      <a class="btn" href={manifesto.cta.href} data-cta="manifiesto">{manifesto.cta.label}</a>
+      <a
+        class="btn"
+        href={manifesto.cta.href}
+        data-booking={manifesto.cta.booking ? '' : undefined}
+        target="_blank"
+        rel="noopener"
+        data-cta="manifiesto"
+      >{manifesto.cta.label}</a>
     </div>
   </div>
 </section>

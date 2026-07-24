@@ -16,14 +16,32 @@ export const STATE_TTL_DAYS = 30;
 
 export const brand = {
   name: '9naŭ',
-  legalName: '9naŭ',
+  legalName: 'Samuel Aure',
   domain: '9nau.com',
   url: 'https://9nau.com',
-  email: 'hola@9nau.com',
+  email: 'contacto@9nau.com',
   telegram: 'https://t.me/samuelaure',
   telegramHandle: '@samuelaure',
   tagline: 'Lean systems. Elite quality. No excess.',
   descriptor: 'Consultoría IA y tecnología',
+};
+
+/* ─────────────────────────────── RESERVA DE CITA ────────────────────────────
+   Página de reservas de Google (Appointment Schedule). No es secreta, así que
+   puede viajar al cliente.
+   · link  — enlace público corto; sirve de fallback sin JavaScript.
+   · embed — la MISMA agenda con ?gv=true, la única versión que Google permite
+             incrustar en un iframe. Se carga sólo al abrir el popup, así que
+             a Google no se le contacta hasta que el visitante decide reservar.
+   ─────────────────────────────────────────────────────────────────────────── */
+export const booking = {
+  link: 'https://calendar.app.google/qADnpTeh7vDa6Cua7',
+  embed:
+    'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Ne-5cyHyqnt1Dt0XzEqvOSeesHYmaOIQSIieR-D_L7KIF9ecmf4b4OoYevL39NEwlIs1Iqi4T?gv=true',
+  label: 'Reserva tu llamada de introducción',
+  title: 'Reserva tu llamada de introducción',
+  intro: 'Elige el hueco que mejor te venga. Es una conversación breve, sin compromiso.',
+  fallback: 'Abrir el calendario en una pestaña nueva',
 };
 
 export const seo = {
@@ -42,7 +60,8 @@ export const hero = {
   body: 'Auditamos tu operación, te decimos qué tecnologías te conviene de verdad (y qué puedes ignorar) y nos quedamos hasta que el sistema esté en uso.',
   cta: {
     label: 'Reserva tu llamada de introducción',
-    href: '#contacto',
+    href: booking.link,
+    booking: true,
   },
   ctaNote:
     'Es una conversación breve para conocernos y entender tu negocio antes de hablar sobre cualquier compromiso.',
@@ -72,7 +91,8 @@ export const manifesto = {
   ],
   cta: {
     label: 'Reserva tu llamada de introducción',
-    href: '#contacto',
+    href: booking.link,
+    booking: true,
   },
 };
 
@@ -107,6 +127,11 @@ export const offersSection = {
   secondaryTitle: 'Y después, según cómo avance',
   priceLocked: 'Ver precio',
   priceLockedHint: 'Precio disponible tras una presentación breve',
+  // Enlace de reserva para el CTA de las tarjetas. Viaja con las labels para
+  // estar disponible también cuando el navegador pinta las ofertas.
+  bookingLink: booking.link,
+  primaryCta: 'Reservar una llamada',
+  secondaryCta: 'Reservar',
 };
 
 /* ⚠️ COPY PROVISIONAL — método y FAQ pendientes de redacción definitiva */
@@ -159,15 +184,27 @@ export const faq = {
   ],
 };
 
+/* Página /contacto — dos vías, lado a lado: reservar (izquierda) y escribir
+   (derecha). */
 export const contact = {
-  eyebrow: 'Siguiente paso',
-  title: 'Reserva tu llamada de introducción',
-  body: 'Una conversación breve para conocernos y entender tu negocio antes de hablar sobre cualquier compromiso.',
+  eyebrow: 'Contacto',
+  title: 'Hablemos de tu negocio',
+  intro:
+    'Dos formas de empezar: reserva un hueco en el calendario o escríbenos y te respondemos.',
+  book: {
+    kicker: 'La vía rápida',
+    title: 'Reservar una llamada',
+    body: 'Elige tú el momento. Es una conversación breve para conocernos y entender tu negocio antes de hablar de cualquier compromiso.',
+    cta: 'Ver horarios disponibles',
+  },
   form: {
-    submit: 'Reservar mi llamada',
+    kicker: 'Prefiero escribir',
+    title: 'Envíanos un mensaje',
+    body: 'Cuéntanos brevemente tu caso y te escribimos en menos de 24 horas laborables.',
+    submit: 'Enviar mensaje',
     sending: 'Enviando…',
     success: 'Recibido. Te escribimos en menos de 24 horas laborables.',
-    error: 'No pudimos enviar tu mensaje. Escríbenos a hola@9nau.com y lo resolvemos.',
+    error: 'No pudimos enviar tu mensaje. Escríbenos a contacto@9nau.com y lo resolvemos.',
   },
 };
 
@@ -192,7 +229,7 @@ export const priceGate = {
   submit: 'Ver los precios',
   sending: 'Desbloqueando…',
   success: 'Listo. Los precios ya están visibles en todo el sitio.',
-  error: 'No pudimos completar la solicitud. Inténtalo de nuevo o escríbenos a hola@9nau.com.',
+  error: 'No pudimos completar la solicitud. Inténtalo de nuevo o escríbenos a contacto@9nau.com.',
 };
 
 /* ──────────────────────────────── FOOTER ────────────────────────────────── */
@@ -206,7 +243,7 @@ export const footer = {
       links: [
         { label: 'Cómo trabajamos', href: '#metodo' },
         { label: 'Preguntas frecuentes', href: '#faq' },
-        { label: 'Reservar llamada', href: '#contacto' },
+        { label: 'Contacto', href: '/contacto' },
       ],
     },
     {
