@@ -322,3 +322,53 @@
 .toast.is-in { transform: translate(-50%, 0); opacity: 1; }
 .toast--error { background: var(--danger); }
 .toast--ok { background: var(--pine-deep); }
+
+/* ── Campos de formulario ──────────────────────────────────────────────────
+   Compartidos por la página de contacto y los diálogos de precios y reserva.
+   Globales porque algunos formularios se inyectan como HTML crudo. */
+
+.field { display: grid; gap: 0.4rem; }
+
+.field__label {
+  font-size: var(--t-xs);
+  font-weight: 500;
+  color: var(--ink-2);
+  letter-spacing: -0.005em;
+}
+
+.field__input {
+  width: 100%;
+  padding: 0.72rem 0.85rem;
+  font-size: var(--t-sm);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-fast) var(--ease-out),
+    background var(--dur-fast) var(--ease-out);
+}
+
+.field__input::placeholder { color: var(--ink-4); }
+
+.field__input:focus {
+  outline: none;
+  border-color: var(--pine);
+  background: var(--paper-card);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pine) 12%, transparent);
+}
+
+.field__textarea { resize: vertical; min-height: 6rem; line-height: 1.55; }
+
+.field--trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.field--check { display: flex; align-items: flex-start; gap: 0.6rem; }
+.field--check input { margin-top: 0.28rem; accent-color: var(--pine); }
+.field--check label { font-size: var(--t-xs); color: var(--ink-3); line-height: 1.5; }

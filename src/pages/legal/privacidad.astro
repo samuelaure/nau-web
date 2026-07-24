@@ -18,9 +18,7 @@ import { brand } from '../../data/site.js';
   <h2>1. Quién es el responsable</h2>
   <div class="lg__box">
     <p>
-      <strong>Responsable:</strong> {brand.legalName} [razón social completa]<br />
-      <strong>Identificación fiscal:</strong> [RUT / NIF]<br />
-      <strong>Domicilio:</strong> [dirección postal]<br />
+      <strong>Responsable:</strong> {brand.legalName}<br />
       <strong>Contacto:</strong> <a href={`mailto:${brand.email}`}>{brand.email}</a>
     </p>
   </div>
@@ -90,7 +88,12 @@ import { brand } from '../../data/site.js';
       con tu consentimiento. Transferencia a EE. UU. amparada en el
       <em>Data Privacy Framework</em>. Los campos de formulario van enmascarados.
     </li>
-    <li><strong>[proveedor de alojamiento]</strong> — servidores en [región].</li>
+    <li>
+      <strong>Google Calendar</strong> (reserva de citas) — el calendario de reservas se
+      carga sólo si abres el popup para reservar. Al confirmar una cita, tu nombre y
+      correo se tratan en Google para gestionar la reunión. Transferencia a EE. UU.
+      amparada en el <em>Data Privacy Framework</em>.
+    </li>
     <li>
       <strong>Telegram</strong> — recibimos ahí el aviso de tu consulta, con los datos
       que nos hayas enviado en el formulario.

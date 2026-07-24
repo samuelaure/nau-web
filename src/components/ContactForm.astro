@@ -1,0 +1,52 @@
+---
+/* Formulario de contacto → /api/contact (integración Zazŭ existente).
+   Sólo el formulario; su composición vive en la página /contacto. */
+import { contact } from '../data/site.js';
+---
+
+<form
+  class="cform"
+  id="contact-form"
+  novalidate
+  data-success={contact.form.success}
+  data-error={contact.form.error}
+>
+  <div class="field">
+    <label class="field__label" for="ct-name">Nombre</label>
+    <input class="field__input" id="ct-name" name="name" type="text"
+           autocomplete="name" required placeholder="Tu nombre" />
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="ct-email">Email</label>
+    <input class="field__input" id="ct-email" name="email" type="email"
+           autocomplete="email" required placeholder="tu@email.com" />
+  </div>
+
+  <div class="field">
+    <label class="field__label" for="ct-message">Cuéntanos brevemente tu caso</label>
+    <textarea class="field__input field__textarea" id="ct-message" name="message"
+              rows="5" required
+              placeholder="A qué te dedicas y qué te gustaría resolver."></textarea>
+  </div>
+
+  {/* Trampa para bots: oculta y fuera del recorrido de teclado. */}
+  <div class="field field--trap" aria-hidden="true">
+    <label for="ct-website">No rellenar</label>
+    <input id="ct-website" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <button class="btn btn--full" type="submit" data-sending={contact.form.sending}>
+    {contact.form.submit}
+  </button>
+
+  <p class="cform__legal">
+    Usamos tus datos únicamente para responderte.
+    Consulta la <a class="link" href="/legal/privacidad">política de privacidad</a>.
+  </p>
+</form>
+
+<style>
+  .cform { display: grid; gap: var(--s-4); }
+  .cform__legal { font-size: var(--t-xs); color: var(--ink-3); }
+</style>
