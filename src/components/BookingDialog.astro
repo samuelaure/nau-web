@@ -13,10 +13,7 @@ import { booking } from '../data/site.js';
 <dialog class="bk" id="booking-dialog" aria-labelledby="bk-title" data-embed={booking.embed}>
   <div class="bk__panel">
     <header class="bk__head">
-      <div>
-        <h2 class="bk__title" id="bk-title">{booking.title}</h2>
-        <p class="bk__intro">{booking.intro}</p>
-      </div>
+      <h2 class="bk__title" id="bk-title">{booking.title}</h2>
       <button type="button" class="bk__close" data-booking-close aria-label="Cerrar">
         <span aria-hidden="true">×</span>
       </button>
@@ -37,12 +34,17 @@ import { booking } from '../data/site.js';
 </dialog>
 
 <style>
+  /* El popup ocupa casi todo el alto de la ventana para dar al iframe el
+     máximo espacio y reducir al mínimo las barras de scroll internas de
+     Google. El scroll de la página se bloquea mientras está abierto
+     (ver booking.js), así no coexisten la barra del sitio y la del iframe. */
   .bk {
     border: none;
     padding: 0;
     background: transparent;
-    width: min(94vw, 46rem);
-    max-height: 92vh;
+    width: min(96vw, 50rem);
+    height: min(94vh, 900px);
+    max-height: 94vh;
     color: inherit;
     /* El reset global `* { margin: 0 }` pisa el margin:auto con que el
        navegador centra un <dialog> modal; se restablece aquí. */
@@ -63,8 +65,8 @@ import { booking } from '../data/site.js';
   .bk__panel {
     display: flex;
     flex-direction: column;
-    max-height: 92vh;
-    padding: clamp(1.1rem, 0.7rem + 1.6vw, 1.6rem);
+    height: 100%;
+    padding: clamp(1rem, 0.7rem + 1.2vw, 1.35rem);
     background: var(--paper-card);
     border: 1px solid var(--line);
     border-radius: var(--r-lg);
@@ -73,25 +75,19 @@ import { booking } from '../data/site.js';
 
   .bk__head {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: var(--s-4);
-    margin-bottom: var(--s-4);
+    margin-bottom: var(--s-3);
+    flex: 0 0 auto;
   }
 
   .bk__title {
     font-family: var(--font-display);
-    font-size: 1.55rem;
+    font-size: 1.4rem;
     font-weight: 400;
     letter-spacing: var(--ls-display);
-    line-height: 1.15;
-  }
-
-  .bk__intro {
-    margin-top: 0.35rem;
-    font-size: var(--t-sm);
-    color: var(--ink-3);
-    max-width: 46ch;
+    line-height: 1.1;
   }
 
   .bk__close {
@@ -108,6 +104,7 @@ import { booking } from '../data/site.js';
   }
   .bk__close:hover { color: var(--ink); background: var(--paper-sunk); }
 
+  /* El frame ocupa todo el espacio libre del panel; el iframe lo llena. */
   .bk__frame {
     position: relative;
     flex: 1 1 auto;
@@ -123,7 +120,7 @@ import { booking } from '../data/site.js';
   .bk__frame :global(iframe) {
     display: block;
     width: 100%;
-    height: min(70vh, 640px);
+    height: 100%;
     border: 0;
   }
 
@@ -137,6 +134,7 @@ import { booking } from '../data/site.js';
   }
 
   .bk__fallback {
+    flex: 0 0 auto;
     display: inline-block;
     margin-top: var(--s-3);
     font-size: var(--t-xs);
@@ -147,8 +145,7 @@ import { booking } from '../data/site.js';
   .bk__fallback:hover { color: var(--ink); }
 
   @media (max-width: 560px) {
-    .bk { width: 100vw; max-height: 100vh; }
-    .bk__panel { border-radius: 0; max-height: 100vh; height: 100vh; }
-    .bk__frame :global(iframe) { height: 100%; }
+    .bk { width: 100vw; height: 100vh; max-height: 100vh; }
+    .bk__panel { border-radius: 0; }
   }
 </style>

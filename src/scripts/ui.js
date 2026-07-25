@@ -18,6 +18,22 @@ export function toast(message, kind = 'ok') {
   toastTimer = setTimeout(() => el.classList.remove('is-in'), 5200);
 }
 
+/* ── Bloqueo de scroll de la página ──────────────────────────────────────────
+   Mientras hay un diálogo abierto, la página no debe hacer scroll detrás: así
+   no coexiste la barra del sitio con la del contenido del diálogo. Se compensa
+   el ancho de la barra que desaparece para que el contenido no salte. */
+
+export function lockScroll() {
+  const gap = window.innerWidth - document.documentElement.clientWidth;
+  document.body.style.overflow = 'hidden';
+  if (gap > 0) document.body.style.paddingRight = `${gap}px`;
+}
+
+export function unlockScroll() {
+  document.body.style.overflow = '';
+  document.body.style.paddingRight = '';
+}
+
 /* ── Montaje ─────────────────────────────────────────────────────────────── */
 
 export function initUI() {

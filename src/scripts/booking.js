@@ -10,6 +10,7 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 import { track } from './analytics.js';
+import { lockScroll, unlockScroll } from './ui.js';
 
 let dialog = null;
 let frameHost = null;
@@ -38,12 +39,16 @@ export function initBooking() {
   dialog.querySelectorAll('[data-booking-close]').forEach((b) =>
     b.addEventListener('click', () => dialog.close())
   );
+
+  // Al cerrar (Esc, fondo o botón), devolver el scroll a la página.
+  dialog.addEventListener('close', unlockScroll);
 }
 
 function open(source) {
   if (!dialog) return;
   ensureFrame();
   track('booking_open', { source });
+  lockScroll();
   if (typeof dialog.showModal === 'function') dialog.showModal();
   else dialog.setAttribute('open', ''); // navegadores muy viejos
 }

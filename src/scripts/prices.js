@@ -12,7 +12,7 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 import { track } from './analytics.js';
-import { toast } from './ui.js';
+import { toast, lockScroll, unlockScroll } from './ui.js';
 
 let dialog = null;
 let form = null;
@@ -31,6 +31,7 @@ export function initPrices() {
     dialog.querySelectorAll('[data-dialog-close]').forEach((b) =>
       b.addEventListener('click', () => dialog.close())
     );
+    dialog.addEventListener('close', unlockScroll);
   }
 
   if (form) form.addEventListener('submit', onSubmit);
@@ -55,6 +56,7 @@ function open(btn) {
   if (!dialog) return;
   const key = btn.closest('[data-price-key]')?.dataset.priceKey || '';
   track('price_gate_open', { offer: key });
+  lockScroll();
   dialog.showModal();
   dialog.querySelector('input[name="name"]')?.focus();
 }
