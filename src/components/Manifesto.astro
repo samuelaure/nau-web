@@ -1,10 +1,17 @@
 ---
-/* Sección 2 — refuerzo + diferencial. Idéntica para todos los nichos. */
-import { manifesto } from '../data/site.js';
+/* Sección 2 — refuerzo + diferencial. Recibe el contenido por props: home y
+   /consulta comparten este componente con textos distintos (ver
+   src/data/site.js → manifestoHome / manifestoConsulta). `quote` es opcional:
+   sólo home lo usa, como cita de refuerzo entre el hero y los tres bloques. */
+const { manifesto } = Astro.props;
 ---
 
 <section class="mf section section--sunk section--line" aria-label="Por qué trabajar con 9naŭ">
   <div class="container">
+    {manifesto.quote && (
+      <p class="mf__quote reveal">{manifesto.quote}</p>
+    )}
+
     <div class="mf__grid">
       {manifesto.blocks.map((block) => (
         <article class="mf__block reveal" id={block.id}>
@@ -38,6 +45,20 @@ import { manifesto } from '../data/site.js';
 </section>
 
 <style>
+  /* Cita de refuerzo, opcional, entre el hero y los tres bloques. */
+  .mf__quote {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.5rem, 1.15rem + 1.8vw, 2.3rem);
+    line-height: 1.3;
+    letter-spacing: var(--ls-display);
+    color: var(--ink);
+    text-align: center;
+    max-width: 26ch;
+    margin-inline: auto;
+    margin-bottom: clamp(3rem, 1.5rem + 5vw, 5.5rem);
+  }
+
   .mf__grid {
     display: grid;
     grid-template-columns: 1fr;

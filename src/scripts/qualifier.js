@@ -293,8 +293,9 @@ class Qualifier {
   /* ── Botón atrás del navegador ─────────────────────────────────────────── */
 
   onPopState() {
-    const atRoot = location.pathname === '/' || location.pathname === '';
-    if (!atRoot || !this.root.hidden) return;
+    const atQualifierHome =
+      location.pathname === '/consulta' || location.pathname === '/consulta/';
+    if (!atQualifierHome || !this.root.hidden) return;
 
     // Volver atrás es deshacer explícitamente la elección: también se olvida.
     clearState();

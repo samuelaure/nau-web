@@ -11,7 +11,7 @@ import Hero from '../components/Hero.astro';
 import Manifesto from '../components/Manifesto.astro';
 import ResolvedContent from '../components/ResolvedContent.astro';
 import { getNiche, SYNTHETIC_GOAL } from '../lib/resolve.js';
-import { brand, LAUNCH_MINIMAL } from '../data/site.js';
+import { brand, LAUNCH_MINIMAL, heroConsulta, manifestoConsulta } from '../data/site.js';
 
 const niche = getNiche('general');
 const goal = SYNTHETIC_GOAL;
@@ -23,13 +23,13 @@ const description =
 
 {LAUNCH_MINIMAL ? (
   <Base title={title} description={description} noindex>
-    <Hero />
-    <Manifesto />
+    <Hero hero={heroConsulta} />
+    <Manifesto manifesto={manifestoConsulta} />
   </Base>
 ) : (
   <Base title={title} description={description} niche={niche} goal={goal} resolved>
-    <Hero />
-    <Manifesto />
+    <Hero hero={heroConsulta} />
+    <Manifesto manifesto={manifestoConsulta} />
     <ResolvedContent niche={niche} goal={goal} />
   </Base>
 )}

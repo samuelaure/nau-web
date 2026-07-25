@@ -51,16 +51,17 @@ const htmlAttrs = resolved
 
     {/*
       ARRANQUE — bloqueante y deliberadamente lo primero del documento.
-      En una visita repetida a «/» redirige a la página ya generada de la
-      combinación guardada ANTES del primer pintado, así que el visitante
-      nunca ve el formulario que ya respondió. Como esa página es HTML
-      estático completo, no hay renderizado en cliente ni hueco vacío.
+      El cuestionario de nicho+objetivo vive en /consulta. En una visita
+      repetida ahí, redirige a la página ya generada de la combinación
+      guardada ANTES del primer pintado, así que el visitante nunca ve el
+      formulario que ya respondió. Como esa página es HTML estático completo,
+      no hay renderizado en cliente ni hueco vacío.
       Es lectura tolerante a fallos: cualquier estado corrupto, caducado o de
       un esquema viejo se descarta en silencio y se ven las preguntas.
     */}
     <script is:inline define:vars={{ V: SCHEMA_VERSION, TTL_DAYS: STATE_TTL_DAYS }}>
       (function () {
-        if (location.pathname !== '/') return;
+        if (location.pathname !== '/consulta' && location.pathname !== '/consulta/') return;
         var raw;
         try { raw = localStorage.getItem('nau.sel'); } catch (e) { return; }
         if (!raw) return;

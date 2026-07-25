@@ -1,5 +1,7 @@
 ---
-import { hero } from '../data/site.js';
+/* Recibe el contenido por props: home y /consulta comparten este componente
+   con textos distintos (ver src/data/site.js → heroHome / heroConsulta). */
+const { hero } = Astro.props;
 ---
 
 <section class="hero" aria-labelledby="hero-title">

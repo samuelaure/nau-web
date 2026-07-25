@@ -65,7 +65,75 @@ export const seo = {
 };
 
 /* ─────────────────────────────── SECCIÓN 1 — HERO ───────────────────────── */
-export const hero = {
+/* ═══════════════════════════════════════════════════════════════════════════
+   Hay dos landings con la misma estructura (Hero → Manifiesto) y contenido
+   distinto:
+     · home       (/)          → heroHome / manifestoHome
+     · consulta   (/consulta)  → heroConsulta / manifestoConsulta — el
+       contenido original del sitio, con el cuestionario de nicho+objetivo
+       (ver src/pages/consulta.astro).
+   Ambos pares comparten los mismos componentes (Hero.astro, Manifesto.astro),
+   que reciben el contenido por props — así no hay que duplicar markup.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ───────────────────────── HOME (/) — HERO Y MANIFIESTO ─────────────────── */
+export const heroHome = {
+  eyebrow: 'Tecnología',
+  headline: 'Sé el negocio que responde primero',
+  subhead:
+    'Construimos los sistemas para que tu negocio responda en minutos, cotice al instante y avise a tu equipo — antes de que el cliente llame a la competencia.',
+  cta: {
+    label: 'Obtén un diagnóstico',
+    href: booking.link,
+    booking: true,
+  },
+};
+
+export const manifestoHome = {
+  quote:
+    'La mayoría de las ventas no se pierden por precio. Se pierden por tardar en responder.',
+  blocks: [
+    {
+      id: 'minuto',
+      index: '01',
+      title: 'Cada minuto que pasa, la venta se aleja.',
+      paragraphs: [
+        'Mientras más tiempo te tomas en responder, menos probabilidades de llegar primero a la conversación.',
+        'Identificamos dónde se te va ese tiempo, y cuánto te está costando cada mes.',
+      ],
+    },
+    {
+      id: 'orden',
+      index: '02',
+      title: 'Te decimos qué arreglar primero y qué le encaja a tu negocio.',
+      paragraphs: [
+        'No llegamos con una herramienta bajo el brazo buscando dónde encajarla.',
+        'Miramos tu proceso completo y te decimos, en orden, qué corregir primero para que dejes de perder al cliente que ya te contactó.',
+      ],
+    },
+    {
+      id: 'vision',
+      index: '03',
+      title: 'Te llevas una visión actual de tu negocio con nuevas perspectivas.',
+      paragraphs: [
+        'Un diagnóstico no es una lista de tareas — es ver tu negocio con ojos nuevos: qué está funcionando, qué se quedó atrás, y qué deberías estar haciendo ya.',
+        'Esa claridad es tuya, la ejecutes con nosotros o no.',
+      ],
+    },
+  ],
+  prompt: {
+    title: '¿Te llegan clientes y aun así te faltan ventas?',
+    body: 'Si ya tienes gente escribiéndote, llamando o entrando a cotizar, y aun así el mes no cierra como debería, el problema no es de tráfico. Es de lo que pasa después del primer contacto.',
+  },
+  cta: {
+    label: 'Empieza por un diagnóstico',
+    href: booking.link,
+    booking: true,
+  },
+};
+
+/* ────────────────── /consulta — HERO Y MANIFIESTO (original) ────────────── */
+export const heroConsulta = {
   eyebrow: 'Consultoría IA',
   headline: 'La tecnología solo crea valor cuando encaja con tu negocio',
   subhead:
@@ -77,8 +145,7 @@ export const hero = {
   },
 };
 
-/* ─────────────────── SECCIÓN 2 — REFUERZO + DIFERENCIAL ─────────────────── */
-export const manifesto = {
+export const manifestoConsulta = {
   blocks: [
     {
       id: 'foco',
