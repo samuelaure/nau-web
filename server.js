@@ -17,6 +17,8 @@ import express from 'express';
 import compression from 'compression';
 import crypto from 'node:crypto';
 import path from 'node:path';
+import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 import { priceMap } from './src/lib/resolve.js';
@@ -25,6 +27,31 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = process.env.PORT || 3000;
 const DIST = path.join(__dirname, 'dist');
+
+/*
+ * Auto-build si falta dist/.
+ * ───────────────────────────────────────────────────────────────────────────
+ * Algunos hostings (Hostinger incluido, vía Phusion Passenger) ejecutan este
+ * archivo directamente y NUNCA pasan por los scripts de package.json — así
+ * que no basta con que `npm start` incluya `astro build`. Este chequeo hace
+ * que el propio servidor se construya a sí mismo la primera vez que arranca
+ * en un entorno donde nadie corrió el build, sin importar cómo lo invoquen.
+ */
+if (!fs.existsSync(path.join(DIST, 'index.html'))) {
+  console.log('[build] dist/index.html no existe — construyendo el sitio antes de arrancar…');
+  try {
+    // Se invoca el .mjs real de Astro con el propio ejecutable de Node
+    // (process.execPath), sin pasar por npx ni por un shell: así funciona
+    // igual en Linux (Hostinger) que en Windows, sin depender de que exista
+    // un `npx` o un `.cmd` resoluble en el PATH del proceso.
+    const astroBin = path.join(__dirname, 'node_modules', 'astro', 'bin', 'astro.mjs');
+    execFileSync(process.execPath, [astroBin, 'build'], { cwd: __dirname, stdio: 'inherit' });
+    console.log('[build] listo.');
+  } catch (err) {
+    console.error('[build] fatal: no se pudo construir el sitio.', err.message);
+    process.exit(1);
+  }
+}
 
 const PRICES = priceMap();
 
