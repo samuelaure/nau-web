@@ -44,6 +44,9 @@ import { booking } from '../data/site.js';
     width: min(94vw, 46rem);
     max-height: 92vh;
     color: inherit;
+    /* El reset global `* { margin: 0 }` pisa el margin:auto con que el
+       navegador centra un <dialog> modal; se restablece aquí. */
+    margin: auto;
   }
 
   .bk::backdrop {
@@ -112,7 +115,9 @@ import { booking } from '../data/site.js';
     border: 1px solid var(--line-soft);
     border-radius: var(--r-md);
     overflow: hidden;
-    background: var(--paper-sunk);
+    /* Blanco, no crema: el calendario de Google usa fondo blanco para los
+       huecos de hora y el contraste con crema chirriaba. */
+    background: #ffffff;
   }
 
   .bk__frame :global(iframe) {

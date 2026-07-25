@@ -78,6 +78,8 @@ import { priceGate } from '../data/site.js';
     max-width: min(92vw, 31rem);
     width: 100%;
     color: inherit;
+    /* El reset global `* { margin: 0 }` pisa el centrado nativo del <dialog>. */
+    margin: auto;
   }
 
   .pd::backdrop {
