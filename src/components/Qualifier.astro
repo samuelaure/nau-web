@@ -16,23 +16,14 @@ import { qualifier } from '../data/site.js';
 import { icon } from '../lib/icons.js';
 ---
 
-<section class="qz" id="preguntas" data-qualifier aria-labelledby="qz-intro">
+<section class="qz" id="preguntas" data-qualifier aria-label="Cuestionario">
   <div class="container container--narrow">
-    <header class="qz__head">
-      <p class="eyebrow">{qualifier.eyebrow}</p>
-      <p class="qz__intro" id="qz-intro">{qualifier.intro}</p>
-    </header>
 
     <div class="qz__stage" data-stage>
       {/* ── Paso 1 · nicho ─────────────────────────────────────────────── */}
       <div class="qstep" data-step="niche">
-        <p class="qstep__meta">
-          <span class="index">01</span>
-          <span class="qstep__of">de 02</span>
-        </p>
-
         <h2 class="qstep__label">{qualifier.q1.label}</h2>
-        <p class="qstep__help">{qualifier.q1.help}</p>
+        <p class="qstep__count">1 de 2</p>
 
         <div class="qstep__options" data-options>
           {niches.map((n) => (
@@ -40,7 +31,7 @@ import { icon } from '../lib/icons.js';
               <span class="opt__icon" set:html={icon(n.icon, 20)} />
               <span class="opt__body">
                 <span class="opt__label">{n.option}</span>
-                <span class="opt__hint">{n.hint}</span>
+                {n.hint && <span class="opt__hint">{n.hint}</span>}
               </span>
               <span class="opt__arrow" set:html={icon('arrow', 18)} />
             </button>
@@ -50,14 +41,8 @@ import { icon } from '../lib/icons.js';
 
       {/* ── Paso 2 · objetivo (opciones inyectadas según el nicho) ──────── */}
       <div class="qstep" data-step="goal" hidden>
-        <p class="qstep__meta">
-          <span class="index">02</span>
-          <span class="qstep__of">de 02</span>
-          <span class="qstep__ctx" data-context></span>
-        </p>
-
         <h2 class="qstep__label">{qualifier.q2.label}</h2>
-        <p class="qstep__help">{qualifier.q2.help}</p>
+        <p class="qstep__count">2 de 2</p>
 
         <div class="qstep__options" data-options></div>
 
@@ -101,14 +86,6 @@ import { icon } from '../lib/icons.js';
   .qz.is-exiting {
     opacity: 0;
     transform: translateY(-34px);
-  }
-
-  .qz__head { margin-bottom: clamp(2rem, 1rem + 3vw, 3.25rem); }
-
-  .qz__intro {
-    font-size: var(--t-lead);
-    color: var(--ink-2);
-    max-width: 46ch;
   }
 
   /* ── Escenario ──────────────────────────────────────────────────────── */
@@ -160,38 +137,17 @@ import { icon } from '../lib/icons.js';
 
   /* ── Contenido del paso ─────────────────────────────────────────────── */
 
-  .qstep__meta {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    margin-bottom: var(--s-4);
-  }
-
-  .qstep__of {
-    font-family: var(--font-mono);
-    font-size: var(--t-xs);
-    color: var(--ink-4);
-  }
-
-  .qstep__ctx {
-    margin-left: auto;
-    font-size: var(--t-xs);
-    color: var(--pine);
-    background: var(--pine-tint);
-    border: 1px solid var(--pine-line);
-    border-radius: 100px;
-    padding: 0.2rem 0.7rem;
-  }
-
   .qstep__label {
     font-size: clamp(1.7rem, 1.25rem + 2vw, 2.7rem);
     line-height: 1.15;
     margin-bottom: var(--s-3);
   }
 
-  .qstep__help {
-    font-size: var(--t-sm);
-    color: var(--ink-3);
+  .qstep__count {
+    font-family: var(--font-mono);
+    font-size: var(--t-xs);
+    letter-spacing: 0.04em;
+    color: var(--ochre);
     margin-bottom: var(--s-6);
   }
 
@@ -219,6 +175,9 @@ import { icon } from '../lib/icons.js';
     align-items: center;
     gap: var(--s-4);
     width: 100%;
+    /* Altura mínima igual a la de una opción de dos líneas, para que «Otro»
+       (una sola línea) ocupe el mismo espacio; align-items:center la centra. */
+    min-height: 5rem;
     text-align: left;
     padding: 1.05rem 1.15rem;
     background: var(--paper-card);
@@ -239,6 +198,10 @@ import { icon } from '../lib/icons.js';
   }
 
   :global(.opt:active) { transform: translateY(0); }
+
+  /* PRUEBA A/B: iconos ocultos para comparar. Quitar este bloque para
+     volver a mostrarlos (el resto del estilo del icono sigue debajo). */
+  :global(.opt__icon) { display: none !important; }
 
   :global(.opt__icon) {
     flex: 0 0 auto;

@@ -72,6 +72,13 @@ class Qualifier {
     this.steps.niche.classList.add('is-active', 'is-settled');
     this.steps.goal.setAttribute('inert', '');
 
+    // Fijar la altura del escenario a la del paso más alto (el 1, con 4
+    // opciones). Así el crossfade entre preguntas ocurre en un contenedor de
+    // altura estable y el contenido de abajo no se desplaza al pasar de 4 a 3
+    // opciones. Se remide en resize por si el texto reflows.
+    this.lockStageHeight();
+    window.addEventListener('resize', () => this.lockStageHeight(), { passive: true });
+
     this.root.addEventListener('click', (e) => {
       const opt = e.target.closest('[data-value]');
       if (opt && this.root.contains(opt)) {
@@ -86,6 +93,16 @@ class Qualifier {
     window.addEventListener('popstate', () => this.onPopState());
 
     track('qualifier_view');
+  }
+
+  /** Fija la altura mínima del escenario a la del paso 1 (el más alto). */
+  lockStageHeight() {
+    if (this.locked) return; // no medir en mitad de una transición
+    const step1 = this.steps.niche;
+    if (step1.hidden) return; // sólo medible cuando está en flujo
+    this.stage.style.minHeight = '';
+    const h = step1.offsetHeight;
+    if (h) this.stage.style.minHeight = `${h}px`;
   }
 
   /* ── Entradas ──────────────────────────────────────────────────────────── */
@@ -132,9 +149,6 @@ class Qualifier {
   renderGoals(niche) {
     const step = this.steps.goal;
     const list = step.querySelector('[data-options]');
-    const ctx = step.querySelector('[data-context]');
-
-    if (ctx) ctx.textContent = niche.label;
 
     list.innerHTML = niche.goals
       .map(

@@ -103,7 +103,7 @@ export const qualifier = {
     'Dos preguntas y el resto del sitio se ajusta a tu caso. Sin registro, sin email.',
   q1: {
     id: 'niche',
-    label: '¿Cuál describe mejor tu situación?',
+    label: '¿Qué tipo de negocio tienes?',
     help: 'Elige la opción más cercana. Podrás cambiarla en cualquier momento.',
   },
   q2: {
@@ -113,8 +113,7 @@ export const qualifier = {
   },
   back: 'Volver',
   skip: {
-    label: 'Prefiero ver todas las ofertas',
-    note: 'Verás el catálogo completo, sin ordenar por tu caso.',
+    label: 'Ver todas las ofertas',
   },
 };
 
@@ -264,7 +263,7 @@ export const legalBar = {
     { label: 'Términos', href: '/legal/terminos' },
     { label: 'Cookies', href: '/legal/cookies' },
   ],
-  copyright: `© ${new Date().getFullYear()} ${brand.legalName}. Todos los derechos reservados.`,
+  copyright: `© ${new Date().getFullYear()} ${brand.name}. Todos los derechos reservados.`,
 };
 
 /* ─────────────────────────── BANNER DE COOKIES ──────────────────────────── */

@@ -32,7 +32,7 @@ export const niches = [
     id: 'profesional',
     label: 'Profesional',
     // Texto de la opción en la pregunta 1
-    option: 'Soy un profesional independiente',
+    option: 'Profesional independiente',
     hint: 'Consulta, estudio o práctica propia. Psicología, derecho, salud, coaching, asesoría.',
     icon: 'person',
 
@@ -178,139 +178,11 @@ export const niches = [
     ],
   },
 
-  /* ──────────────────────────── NEGOCIO LOCAL ──────────────────────────── */
-  {
-    id: 'negocio-local',
-    label: 'Negocio Local',
-    option: 'Tengo un negocio local',
-    hint: 'Local, tienda o servicio con clientes de tu zona. Restauración, retail, estética, taller.',
-    icon: 'storefront',
-
-    goals: [
-      {
-        id: 'encontrar',
-        label: 'Que me encuentren cuando buscan en Google y en el mapa',
-        short: 'Que me encuentren',
-      },
-      {
-        id: 'redes',
-        label: 'Que mi negocio tenga presencia real en redes sociales',
-        short: 'Presencia en redes',
-      },
-      {
-        id: 'diagnostico',
-        label: 'No lo tengo claro — quiero un diagnóstico',
-        short: 'Quiero un diagnóstico',
-      },
-    ],
-
-    offers: [
-      {
-        id: 'seo-local',
-        name: 'SEO local + Google Business Profile',
-        icon: 'pin',
-        tagline: 'Aparecer en el mapa cuando alguien cerca te busca.',
-        primary: {
-          headline: 'Que te encuentren justo cuando te están buscando',
-          body: 'Optimizamos tu ficha de Google, tu presencia en el mapa y las señales locales que Google usa para decidir a quién muestra. El objetivo es concreto: aparecer en las tres primeras posiciones del paquete local.',
-        },
-        secondary: {
-          body: 'Optimización de tu ficha de Google y del mapa para aparecer en las búsquedas de tu zona.',
-        },
-        includes: [
-          'Ficha de Google Business Profile optimizada',
-          'Categorías, servicios y atributos correctos',
-          'Estrategia de reseñas y respuestas',
-          'Citas y directorios locales coherentes',
-          'Informe mensual de posiciones y llamadas',
-        ],
-        price: precio(340, 'Mensual · primer mes de puesta a punto aparte'),
-      },
-      {
-        id: 'redes-sociales',
-        name: 'Presencia activa en redes',
-        icon: 'broadcast',
-        tagline: 'Un perfil vivo, no un escaparate abandonado.',
-        primary: {
-          headline: 'Un perfil que demuestra que el negocio está vivo',
-          body: 'Publicación constante con la voz de tu negocio, respuesta a mensajes y un calendario que no depende de que tengas un rato libre. Sin promesas de viralidad: constancia y coherencia.',
-        },
-        secondary: {
-          body: 'Publicación constante y gestión de mensajes para que tu perfil no parezca abandonado.',
-        },
-        includes: [
-          'Calendario de contenido mensual',
-          'Piezas gráficas con tu identidad',
-          'Publicación programada y gestión de mensajes',
-          'Adaptación a Instagram, Facebook y Google',
-          'Informe mensual de alcance e interacción',
-        ],
-        price: precio(420, 'Mensual · sin permanencia'),
-      },
-      {
-        id: 'sitio-web',
-        name: 'Sitio web',
-        icon: 'window',
-        tagline: 'El sitio al que Google y tus clientes van a mirar.',
-        primary: {
-          headline: 'Tu negocio, creíble desde el primer vistazo',
-          body: 'Un sitio claro con lo que la gente busca: qué haces, dónde estás, cuándo abres y cómo contactarte. Rápido en móvil, porque ahí es donde te van a mirar.',
-        },
-        secondary: {
-          body: 'Sitio rápido y claro con horarios, ubicación y contacto directo por WhatsApp.',
-        },
-        includes: [
-          'Diseño a medida, adaptado a móvil',
-          'Horarios, ubicación y mapa integrados',
-          'Contacto directo por WhatsApp',
-          'SEO técnico base e indexación',
-          'Dominio, hosting y SSL el primer año',
-        ],
-        price: precio(560, 'Pago único · dominio y hosting incluidos'),
-      },
-      {
-        id: 'ai-consulting',
-        name: 'AI Consulting',
-        icon: 'compass',
-        tagline: 'Diagnóstico antes que herramientas. Qué te sirve y qué puedes ignorar.',
-        primary: {
-          headline: 'Antes de comprar nada, entiende qué necesitas de verdad',
-          body: 'Miramos cómo entran tus clientes hoy, dónde se pierden y qué tecnología cambiaría eso. Sales con un plan priorizado y una recomendación honesta — incluida la de no implementar algo.',
-        },
-        secondary: {
-          body: 'Auditoría de tu operación y un plan priorizado de qué tecnología te conviene, y cuál no.',
-        },
-        includes: [
-          'Auditoría de cómo captas clientes hoy',
-          'Mapa de oportunidades priorizado por impacto',
-          'Recomendación concreta de herramientas (y de qué descartar)',
-          'Estimación de coste y esfuerzo por cada frente',
-          'Sesión de presentación y resolución de dudas',
-        ],
-        price: precio(450, 'Diagnóstico único · descontable de la implementación'),
-      },
-    ],
-
-    order: {
-      encontrar: ['seo-local', 'sitio-web', 'redes-sociales', 'ai-consulting'],
-      redes: ['redes-sociales', 'seo-local', 'sitio-web', 'ai-consulting'],
-      diagnostico: ['ai-consulting', 'seo-local', 'redes-sociales', 'sitio-web'],
-    },
-
-    // La primera entrada del menú es un desplegable «Servicios» con las ofertas
-    // del nicho, generado en src/lib/menu.js. Aquí van sólo los enlaces simples.
-    menu: [
-      { label: 'Cómo trabajamos', href: '#metodo' },
-      { label: 'Preguntas', href: '#faq' },
-      { label: 'Contacto', href: '/contacto' },
-    ],
-  },
-
   /* ───────────────────────────── REFORMISTA ────────────────────────────── */
   {
     id: 'reformista',
     label: 'Reformista',
-    option: 'Trabajo en reformas y obra',
+    option: 'Reforma y obra',
     hint: 'Reformas, construcción, instalaciones y oficios. Trabajas por presupuesto y por obra.',
     icon: 'tools',
 
@@ -434,12 +306,140 @@ export const niches = [
     ],
   },
 
+  /* ──────────────────────────── NEGOCIO LOCAL ──────────────────────────── */
+  {
+    id: 'negocio-local',
+    label: 'Negocio Local',
+    option: 'Negocio local',
+    hint: 'Local, tienda o servicio con clientes de tu zona. Restauración, retail, estética, taller.',
+    icon: 'storefront',
+
+    goals: [
+      {
+        id: 'encontrar',
+        label: 'Que me encuentren cuando buscan en Google y en el mapa',
+        short: 'Que me encuentren',
+      },
+      {
+        id: 'redes',
+        label: 'Que mi negocio tenga presencia real en redes sociales',
+        short: 'Presencia en redes',
+      },
+      {
+        id: 'diagnostico',
+        label: 'No lo tengo claro — quiero un diagnóstico',
+        short: 'Quiero un diagnóstico',
+      },
+    ],
+
+    offers: [
+      {
+        id: 'seo-local',
+        name: 'SEO local + Google Business Profile',
+        icon: 'pin',
+        tagline: 'Aparecer en el mapa cuando alguien cerca te busca.',
+        primary: {
+          headline: 'Que te encuentren justo cuando te están buscando',
+          body: 'Optimizamos tu ficha de Google, tu presencia en el mapa y las señales locales que Google usa para decidir a quién muestra. El objetivo es concreto: aparecer en las tres primeras posiciones del paquete local.',
+        },
+        secondary: {
+          body: 'Optimización de tu ficha de Google y del mapa para aparecer en las búsquedas de tu zona.',
+        },
+        includes: [
+          'Ficha de Google Business Profile optimizada',
+          'Categorías, servicios y atributos correctos',
+          'Estrategia de reseñas y respuestas',
+          'Citas y directorios locales coherentes',
+          'Informe mensual de posiciones y llamadas',
+        ],
+        price: precio(340, 'Mensual · primer mes de puesta a punto aparte'),
+      },
+      {
+        id: 'redes-sociales',
+        name: 'Presencia activa en redes',
+        icon: 'broadcast',
+        tagline: 'Un perfil vivo, no un escaparate abandonado.',
+        primary: {
+          headline: 'Un perfil que demuestra que el negocio está vivo',
+          body: 'Publicación constante con la voz de tu negocio, respuesta a mensajes y un calendario que no depende de que tengas un rato libre. Sin promesas de viralidad: constancia y coherencia.',
+        },
+        secondary: {
+          body: 'Publicación constante y gestión de mensajes para que tu perfil no parezca abandonado.',
+        },
+        includes: [
+          'Calendario de contenido mensual',
+          'Piezas gráficas con tu identidad',
+          'Publicación programada y gestión de mensajes',
+          'Adaptación a Instagram, Facebook y Google',
+          'Informe mensual de alcance e interacción',
+        ],
+        price: precio(420, 'Mensual · sin permanencia'),
+      },
+      {
+        id: 'sitio-web',
+        name: 'Sitio web',
+        icon: 'window',
+        tagline: 'El sitio al que Google y tus clientes van a mirar.',
+        primary: {
+          headline: 'Tu negocio, creíble desde el primer vistazo',
+          body: 'Un sitio claro con lo que la gente busca: qué haces, dónde estás, cuándo abres y cómo contactarte. Rápido en móvil, porque ahí es donde te van a mirar.',
+        },
+        secondary: {
+          body: 'Sitio rápido y claro con horarios, ubicación y contacto directo por WhatsApp.',
+        },
+        includes: [
+          'Diseño a medida, adaptado a móvil',
+          'Horarios, ubicación y mapa integrados',
+          'Contacto directo por WhatsApp',
+          'SEO técnico base e indexación',
+          'Dominio, hosting y SSL el primer año',
+        ],
+        price: precio(560, 'Pago único · dominio y hosting incluidos'),
+      },
+      {
+        id: 'ai-consulting',
+        name: 'AI Consulting',
+        icon: 'compass',
+        tagline: 'Diagnóstico antes que herramientas. Qué te sirve y qué puedes ignorar.',
+        primary: {
+          headline: 'Antes de comprar nada, entiende qué necesitas de verdad',
+          body: 'Miramos cómo entran tus clientes hoy, dónde se pierden y qué tecnología cambiaría eso. Sales con un plan priorizado y una recomendación honesta — incluida la de no implementar algo.',
+        },
+        secondary: {
+          body: 'Auditoría de tu operación y un plan priorizado de qué tecnología te conviene, y cuál no.',
+        },
+        includes: [
+          'Auditoría de cómo captas clientes hoy',
+          'Mapa de oportunidades priorizado por impacto',
+          'Recomendación concreta de herramientas (y de qué descartar)',
+          'Estimación de coste y esfuerzo por cada frente',
+          'Sesión de presentación y resolución de dudas',
+        ],
+        price: precio(450, 'Diagnóstico único · descontable de la implementación'),
+      },
+    ],
+
+    order: {
+      encontrar: ['seo-local', 'sitio-web', 'redes-sociales', 'ai-consulting'],
+      redes: ['redes-sociales', 'seo-local', 'sitio-web', 'ai-consulting'],
+      diagnostico: ['ai-consulting', 'seo-local', 'redes-sociales', 'sitio-web'],
+    },
+
+    // La primera entrada del menú es un desplegable «Servicios» con las ofertas
+    // del nicho, generado en src/lib/menu.js. Aquí van sólo los enlaces simples.
+    menu: [
+      { label: 'Cómo trabajamos', href: '#metodo' },
+      { label: 'Preguntas', href: '#faq' },
+      { label: 'Contacto', href: '/contacto' },
+    ],
+  },
+
   /* ─────────────────────── OTRO (SERVICIOS GENERALES) ──────────────────── */
   {
     id: 'general',
     label: 'Otro',
-    option: 'Otro tipo de negocio',
-    hint: 'No encajas en los anteriores, o prefieres ver el catálogo completo de servicios.',
+    option: 'Otro',
+    hint: '',
     icon: 'grid',
 
     goals: [
