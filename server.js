@@ -17,81 +17,14 @@ import express from 'express';
 import compression from 'compression';
 import crypto from 'node:crypto';
 import path from 'node:path';
-import fs from 'node:fs';
-import http from 'node:http';
-import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 import { priceMap } from './src/lib/resolve.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const PORT = process.env.PORT || 3000;
-
-/*
- * DIAGNÓSTICO TEMPORAL — quitar en cuanto se confirme la causa del 503.
- * ───────────────────────────────────────────────────────────────────────────
- * El hosting no expone logs de ejecución (sólo los de `npm install`), así que
- * si el arranque falla no hay forma de ver por qué. En vez de dejar que el
- * proceso muera en silencio, se atrapa cualquier error de arranque y se
- * levanta un servidor mínimo que responde con el error real — visible
- * simplemente visitando el sitio en el navegador.
- */
-function startDiagnosticServer(err) {
-  const details = [
-    `mensaje: ${err?.message}`,
-    err?.code ? `code: ${err.code}` : null,
-    err?.signal ? `signal: ${err.signal}  ← si dice SIGKILL, el proceso lo mató el sistema (memoria)` : null,
-    err?.status !== undefined ? `exit status: ${err.status}` : null,
-    err?.stderr ? `stderr:\n${err.stderr.toString().slice(0, 4000)}` : null,
-    err?.stdout ? `stdout:\n${err.stdout.toString().slice(0, 2000)}` : null,
-    `stack:\n${err?.stack}`,
-  ].filter(Boolean).join('\n\n');
-
-  console.error('[startup] fatal — sirviendo diagnóstico en su lugar:\n' + details);
-
-  http
-    .createServer((_req, res) => {
-      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
-      res.end('EL SERVIDOR NO PUDO ARRANCAR — diagnóstico temporal\n\n' + details);
-    })
-    .on('error', (listenErr) => {
-      console.error('[startup] ni siquiera el servidor de diagnóstico pudo escuchar:', listenErr);
-      process.exit(1);
-    })
-    .listen(PORT, () => {
-      console.log(`[startup] servidor de diagnóstico escuchando en :${PORT}`);
-    });
-}
-
-try {
-
 const app = express();
+const PORT = process.env.PORT || 3000;
 const DIST = path.join(__dirname, 'dist');
-
-/*
- * Auto-build si falta dist/.
- * ───────────────────────────────────────────────────────────────────────────
- * Algunos hostings (Hostinger incluido, vía Phusion Passenger) ejecutan este
- * archivo directamente y NUNCA pasan por los scripts de package.json — así
- * que no basta con que `npm start` incluya `astro build`. Este chequeo hace
- * que el propio servidor se construya a sí mismo la primera vez que arranca
- * en un entorno donde nadie corrió el build, sin importar cómo lo invoquen.
- */
-if (!fs.existsSync(path.join(DIST, 'index.html'))) {
-  console.log('[build] dist/index.html no existe — construyendo el sitio antes de arrancar…');
-  try {
-    // Se invoca el .mjs real de Astro con el propio ejecutable de Node
-    // (process.execPath), sin pasar por npx ni por un shell: así funciona
-    // igual en Linux (Hostinger) que en Windows, sin depender de que exista
-    // un `npx` o un `.cmd` resoluble en el PATH del proceso.
-    const astroBin = path.join(__dirname, 'node_modules', 'astro', 'bin', 'astro.mjs');
-    execFileSync(process.execPath, [astroBin, 'build'], { cwd: __dirname, stdio: 'inherit' });
-    console.log('[build] listo.');
-  } catch (err) {
-    console.error('[build] fatal: no se pudo construir el sitio.', err.message);
-    throw err;
-  }
-}
 
 const PRICES = priceMap();
 
@@ -105,7 +38,7 @@ if (!SECRET && process.env.NODE_ENV === 'production') {
   console.error(
     '[fatal] PRICE_UNLOCK_SECRET no está configurado. El candado de precios sería falsificable.'
   );
-  throw new Error('PRICE_UNLOCK_SECRET no configurado en producción');
+  process.exit(1);
 }
 const signingKey = SECRET || 'desarrollo-local-no-usar-en-produccion';
 if (!SECRET) {
@@ -337,7 +270,3 @@ app.use((_req, res) => {
 app.listen(PORT, () => {
   console.log(`\n  9naŭ — http://localhost:${PORT}\n`);
 });
-
-} catch (err) {
-  startDiagnosticServer(err);
-}
