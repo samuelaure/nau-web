@@ -58,10 +58,12 @@ export const booking = {
   fallback: 'Abrir el calendario en una pestaña nueva',
 };
 
+/* Título/descripción por defecto — es lo que ve home (/), que no pasa los
+   suyos propios a Base porque coinciden con esto. */
 export const seo = {
-  defaultTitle: '9naŭ — Consultoría IA para empresas que quieren usar lo que compran',
+  defaultTitle: '9naŭ — Sé el negocio que responde primero',
   defaultDescription:
-    'Auditamos tu operación, te decimos qué tecnología te conviene de verdad (y qué puedes ignorar) y nos quedamos hasta que el sistema esté en uso.',
+    'Construimos los sistemas para que tu negocio responda en minutos, cotice al instante y avise a tu equipo — antes de que el cliente llame a la competencia.',
 };
 
 /* ─────────────────────────────── SECCIÓN 1 — HERO ───────────────────────── */
