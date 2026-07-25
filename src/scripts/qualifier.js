@@ -25,7 +25,8 @@ import { writeState, clearState } from './store.js';
 import { track, trackPageview, setContext } from './analytics.js';
 import { mountPrices } from './prices.js';
 
-const SETTLE_GUARD = 900; // ms — red de seguridad si transitionend no dispara
+const SETTLE_GUARD = 1300; // ms — red de seguridad si transitionend no dispara
+                           // (cubre retardo de entrada + duración con margen)
 
 const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
