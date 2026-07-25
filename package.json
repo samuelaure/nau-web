@@ -10,7 +10,7 @@
     "dev:astro": "astro dev",
     "serve": "node server.js",
     "dev": "astro build && node server.js",
-    "start": "node server.js"
+    "start": "astro build && node server.js"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.0",
