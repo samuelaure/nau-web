@@ -17,8 +17,14 @@ import { manifesto } from '../data/site.js';
       ))}
     </div>
 
+    <div class="mf__divider" aria-hidden="true"></div>
+
+    <div class="mf__prompt reveal">
+      <h2 class="mf__prompt-title">{manifesto.prompt.title}</h2>
+      <p class="mf__prompt-body">{manifesto.prompt.body}</p>
+    </div>
+
     <div class="mf__foot reveal">
-      <div class="mf__foot-rule" aria-hidden="true"></div>
       <a
         class="btn"
         href={manifesto.cta.href}
@@ -34,8 +40,13 @@ import { manifesto } from '../data/site.js';
 <style>
   .mf__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: clamp(2.5rem, 1rem + 5vw, 5.5rem);
+    grid-template-columns: 1fr;
+    gap: clamp(2.25rem, 1rem + 3.5vw, 4rem);
+  }
+
+  /* Tres columnas en escritorio (los tres bloques en fila). */
+  @media (min-width: 800px) {
+    .mf__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 
   .mf__block {
@@ -60,25 +71,52 @@ import { manifesto } from '../data/site.js';
     max-width: 46ch;
   }
 
-  /* La última frase del diferencial es la que más pesa: se marca en tinta. */
-  .mf__block#orden .mf__text p:last-child { color: var(--ink); }
+  /* La frase de cierre de cada bloque es la que más pesa: se marca en tinta. */
+  .mf__text p:last-child { color: var(--ink); }
 
-  .mf__foot {
+  /* Línea que separa los tres bloques de la tercera sección. */
+  .mf__divider {
+    height: 1px;
+    background: var(--line);
     margin-top: clamp(3rem, 1.5rem + 5vw, 5rem);
-    display: flex;
-    align-items: center;
-    gap: var(--s-6);
-    flex-wrap: wrap;
   }
 
-  .mf__foot-rule {
-    flex: 1 1 8rem;
-    height: 1px;
-    background: var(--line-strong);
+  /* Tercera sección: la pregunta que precede al CTA. Centrada y ancha, con el
+     título al tamaño de las preguntas del formulario. */
+  .mf__prompt {
+    margin-top: clamp(3rem, 1.5rem + 5vw, 5rem);
+    text-align: center;
+  }
+
+  .mf__prompt-title {
+    font-size: clamp(1.7rem, 1.25rem + 2vw, 2.7rem);
+    line-height: 1.15;
+    letter-spacing: var(--ls-display);
+    margin-bottom: var(--s-5);
+    text-wrap: pretty;
+  }
+
+  /* En pantallas anchas cabe en una sola línea; en móvil parte natural. */
+  @media (min-width: 1000px) {
+    .mf__prompt-title { white-space: nowrap; }
+  }
+
+  .mf__prompt-body {
+    font-size: var(--t-lead);
+    line-height: 1.6;
+    color: var(--ink-2);
+    max-width: 62ch;
+    margin-inline: auto;
+  }
+
+  /* Botón centrado. */
+  .mf__foot {
+    margin-top: clamp(2.5rem, 1.5rem + 4vw, 4rem);
+    display: flex;
+    justify-content: center;
   }
 
   @media (max-width: 640px) {
-    .mf__foot-rule { display: none; }
     .mf__foot .btn { width: 100%; }
   }
 </style>

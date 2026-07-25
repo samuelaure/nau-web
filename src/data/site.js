@@ -53,9 +53,8 @@ export const booking = {
   link: 'https://calendar.app.google/qADnpTeh7vDa6Cua7',
   embed:
     'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Ne-5cyHyqnt1Dt0XzEqvOSeesHYmaOIQSIieR-D_L7KIF9ecmf4b4OoYevL39NEwlIs1Iqi4T?gv=true',
-  label: 'Reserva tu llamada de introducción',
-  title: 'Reserva tu llamada de introducción',
-  intro: 'Elige el hueco que mejor te venga. Es una conversación breve, sin compromiso.',
+  label: 'Reserva el diagnóstico',
+  title: 'Reserva el diagnóstico',
   fallback: 'Abrir el calendario en una pestaña nueva',
 };
 
@@ -67,45 +66,54 @@ export const seo = {
 
 /* ─────────────────────────────── SECCIÓN 1 — HERO ───────────────────────── */
 export const hero = {
-  eyebrow: 'Consultoría IA · Tecnología · Comunicación',
-  headline:
-    'Consultoría IA para empresas que ya se cansaron de comprar tecnología que terminan no usando',
+  eyebrow: 'Consultoría IA',
+  headline: 'La tecnología solo crea valor cuando encaja con tu negocio',
   subhead:
-    '9 de cada 10 negocios que compran una automatización, un software o una integración suelta terminan sin usarla. No suele fallar la herramienta. Falla que nadie diagnosticó el negocio antes, y que nadie acompañó después.',
-  body: 'Auditamos tu operación, te decimos qué tecnologías te conviene de verdad (y qué puedes ignorar) y nos quedamos hasta que el sistema esté en uso.',
+    'Deja de comprar herramientas sueltas. Te ayudamos a decidir qué implementar, qué ignorar y cómo hacer que tu equipo realmente lo utilice.',
   cta: {
-    label: 'Reserva tu llamada de introducción',
+    label: 'Obtén un diagnóstico',
     href: booking.link,
     booking: true,
   },
-  ctaNote:
-    'Es una conversación breve para conocernos y entender tu negocio antes de hablar sobre cualquier compromiso.',
 };
 
 /* ─────────────────── SECCIÓN 2 — REFUERZO + DIFERENCIAL ─────────────────── */
 export const manifesto = {
   blocks: [
     {
-      id: 'al-dia',
+      id: 'foco',
       index: '01',
-      title: 'La tecnología avanza más rápido de lo que tu agenda te permite seguir.',
+      title: 'No necesitas seguir la novedad.',
       paragraphs: [
-        'Cada semana aparece una herramienta nueva, una función nueva, un «esto ya lo debería estar usando todo el mundo».',
-        'Mantenerte competente no significa perseguir cada novedad, significa tener a alguien que la traduzca por ti: qué existe, qué le sirve a tu negocio concreto, y qué puedes ignorar sin culpa.',
+        'Cada semana aparecen nuevas herramientas y tecnologías.',
+        'Lo importante no es conocerlas todas, sino saber cuáles generan valor para tu negocio y cuáles puedes ignorar sin culpa.',
       ],
     },
     {
-      id: 'orden',
+      id: 'auditoria',
       index: '02',
-      title: 'Lo que nos diferencia es el orden.',
+      title: 'Todo empieza con una auditoría.',
       paragraphs: [
-        'Antes de sugerir cualquier implementación, diagnosticamos y comprendemos las verdaderas oportunidades de desarrollo de tu negocio.',
-        'No llegamos con una solución bajo el brazo buscando dónde encajarla, seleccionamos y diseñamos lo que de verdad sirve a los objetivos de tu operación, aunque eso signifique recomendarte menos de lo que esperabas.',
+        'La mayoría de las empresas implementan primero y entienden después.',
+        'Nosotros hacemos lo correcto: comprendemos tu operación, detectamos oportunidades de desarrollo y solo entonces definimos qué merece ser implementado.',
+      ],
+    },
+    {
+      id: 'plano',
+      index: '03',
+      title: 'La tecnología sigue al negocio.',
+      paragraphs: [
+        'Una herramienta no corrige un proceso mal diseñado.',
+        'Definimos en plano cómo debería funcionar la solución y después elegimos la tecnología adecuada para hacerla realidad.',
       ],
     },
   ],
+  prompt: {
+    title: '¿Cuándo tiene sentido pedir un diagnóstico?',
+    body: 'Cuando sabes que tu negocio puede funcionar mejor, pero no tienes la claridad ni la certeza de cómo lograrlo. Sólo sabes que debes seguir buscando hasta encontrar una nueva perspectiva.',
+  },
   cta: {
-    label: 'Reserva tu llamada de introducción',
+    label: 'Obtén el diagnóstico',
     href: booking.link,
     booking: true,
   },
