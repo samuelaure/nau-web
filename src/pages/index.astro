@@ -4,7 +4,11 @@
    no se recarga: el contenido ocupa el sitio del formulario y la URL pasa a
    /nicho/objetivo/ mediante pushState. Esa ruta existe además como página
    estática real, así que un enlace compartido o un rastreador reciben el
-   HTML completo sin ejecutar JavaScript. */
+   HTML completo sin ejecutar JavaScript.
+
+   Mientras LAUNCH_MINIMAL esté activo (ver src/data/site.js), el cuestionario
+   y todo lo posterior quedan sin renderizar: sólo Hero + Manifiesto + la
+   barra legal. Revertir es cambiar esa constante a `false`. */
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Manifesto from '../components/Manifesto.astro';
@@ -12,13 +16,18 @@ import Qualifier from '../components/Qualifier.astro';
 import ResolvedContent from '../components/ResolvedContent.astro';
 import EscapeHatch from '../components/EscapeHatch.astro';
 import CatalogData from '../components/CatalogData.astro';
+import { LAUNCH_MINIMAL } from '../data/site.js';
 ---
 
 <Base>
   <Hero />
   <Manifesto />
-  <Qualifier />
-  <ResolvedContent hidden />
-  <EscapeHatch />
-  <CatalogData />
+  {!LAUNCH_MINIMAL && (
+    <>
+      <Qualifier />
+      <ResolvedContent hidden />
+      <EscapeHatch />
+      <CatalogData />
+    </>
+  )}
 </Base>

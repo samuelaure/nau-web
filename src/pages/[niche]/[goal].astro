@@ -5,13 +5,19 @@
      · Enlaces compartidos y campañas — llegan al contenido ya resuelto.
      · Visitas repetidas — el script de arranque redirige aquí antes de pintar.
    Nadie las «navega» durante el uso normal: al responder en «/» el contenido
-   se pinta en sitio y sólo cambia la URL. */
+   se pinta en sitio y sólo cambia la URL.
+
+   Mientras LAUNCH_MINIMAL esté activo (ver src/data/site.js), estas páginas
+   se generan igual (para no romper enlaces ya compartidos) pero muestran sólo
+   Hero + Manifiesto, sin header/footer de nicho ni las ofertas — y llevan
+   noindex para no indexarse a medio terminar. Revertir es cambiar esa
+   constante a `false`. */
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import Manifesto from '../../components/Manifesto.astro';
 import ResolvedContent from '../../components/ResolvedContent.astro';
 import { allCombos, resolveOffers } from '../../lib/resolve.js';
-import { brand } from '../../data/site.js';
+import { brand, LAUNCH_MINIMAL } from '../../data/site.js';
 
 export function getStaticPaths() {
   return allCombos().map(({ niche, goal }) => ({
@@ -31,8 +37,15 @@ const description = primary
   : `Consultoría de tecnología e IA para ${niche.label.toLowerCase()}.`;
 ---
 
-<Base title={title} description={description} niche={niche} goal={goal} resolved>
-  <Hero />
-  <Manifesto />
-  <ResolvedContent niche={niche} goal={goal} />
-</Base>
+{LAUNCH_MINIMAL ? (
+  <Base title={title} description={description} noindex>
+    <Hero />
+    <Manifesto />
+  </Base>
+) : (
+  <Base title={title} description={description} niche={niche} goal={goal} resolved>
+    <Hero />
+    <Manifesto />
+    <ResolvedContent niche={niche} goal={goal} />
+  </Base>
+)}

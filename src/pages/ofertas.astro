@@ -1,13 +1,17 @@
 ---
 /* «Ver todas las ofertas» — la vía de escape.
    Equivale exactamente a nicho «Otro» + el objetivo sintético `catalogo`,
-   que muestra las 7 ofertas generales en el orden del catálogo. */
+   que muestra las 7 ofertas generales en el orden del catálogo.
+
+   Mientras LAUNCH_MINIMAL esté activo (ver src/data/site.js), sólo se
+   muestran Hero + Manifiesto, con noindex. Revertir es cambiar esa constante
+   a `false`. */
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Manifesto from '../components/Manifesto.astro';
 import ResolvedContent from '../components/ResolvedContent.astro';
 import { getNiche, SYNTHETIC_GOAL } from '../lib/resolve.js';
-import { brand } from '../data/site.js';
+import { brand, LAUNCH_MINIMAL } from '../data/site.js';
 
 const niche = getNiche('general');
 const goal = SYNTHETIC_GOAL;
@@ -17,8 +21,15 @@ const description =
   'El catálogo completo de servicios de 9naŭ: consultoría IA, automatización, sitios web, SEO local, presencia en redes, migración de plataforma y soporte continuo.';
 ---
 
-<Base title={title} description={description} niche={niche} goal={goal} resolved>
-  <Hero />
-  <Manifesto />
-  <ResolvedContent niche={niche} goal={goal} />
-</Base>
+{LAUNCH_MINIMAL ? (
+  <Base title={title} description={description} noindex>
+    <Hero />
+    <Manifesto />
+  </Base>
+) : (
+  <Base title={title} description={description} niche={niche} goal={goal} resolved>
+    <Hero />
+    <Manifesto />
+    <ResolvedContent niche={niche} goal={goal} />
+  </Base>
+)}

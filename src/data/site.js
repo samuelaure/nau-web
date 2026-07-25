@@ -14,6 +14,21 @@ export const SCHEMA_VERSION = 1;
 /** Días que persiste la selección antes de caducar. */
 export const STATE_TTL_DAYS = 30;
 
+/**
+ * INTERRUPTOR DE LANZAMIENTO — true mientras el catálogo de ofertas (copy y
+ * precios) sigue en construcción.
+ *
+ * Con esto en `true`, en TODO el sitio (portada, las 12 combinaciones y
+ * /ofertas) sólo se muestran Hero + Manifiesto + la barra legal inferior. El
+ * cuestionario, las tarjetas de oferta, el header y el footer completos
+ * quedan ocultos — no rotos, simplemente no se renderizan — así que no hay
+ * nada a medio terminar visible en producción.
+ *
+ * Para revertir cuando el contenido esté listo: pon esto en `false` y
+ * reconstruye. No hay que tocar nada más.
+ */
+export const LAUNCH_MINIMAL = true;
+
 export const brand = {
   name: '9naŭ',
   legalName: 'Samuel Aure',

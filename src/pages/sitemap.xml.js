@@ -1,20 +1,29 @@
 /* Sitemap generado en build: la portada, /ofertas y las 12 combinaciones.
-   Las legales quedan fuera a propósito (van con noindex). */
+   Las legales quedan fuera a propósito (van con noindex).
+
+   Mientras LAUNCH_MINIMAL esté activo, esas rutas también llevan noindex
+   (ver [niche]/[goal].astro y ofertas.astro), así que aquí sólo se emite la
+   portada: no tiene sentido anunciarle a Google URLs marcadas para no
+   indexar. Revertir es automático en cuanto LAUNCH_MINIMAL vuelva a `false`. */
 
 import { allCombos } from '../lib/resolve.js';
-import { brand } from '../data/site.js';
+import { brand, LAUNCH_MINIMAL } from '../data/site.js';
 
 export function GET() {
   const today = new Date().toISOString().slice(0, 10);
 
   const urls = [
     { loc: '/', priority: '1.0', freq: 'weekly' },
-    { loc: '/ofertas/', priority: '0.8', freq: 'monthly' },
-    ...allCombos().map(({ niche, goal }) => ({
-      loc: `/${niche.id}/${goal.id}/`,
-      priority: '0.9',
-      freq: 'monthly',
-    })),
+    ...(LAUNCH_MINIMAL
+      ? []
+      : [
+          { loc: '/ofertas/', priority: '0.8', freq: 'monthly' },
+          ...allCombos().map(({ niche, goal }) => ({
+            loc: `/${niche.id}/${goal.id}/`,
+            priority: '0.9',
+            freq: 'monthly',
+          })),
+        ]),
   ];
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
