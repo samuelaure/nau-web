@@ -98,14 +98,23 @@ import { icon } from '../lib/icons.js';
   .qz__stage.is-busy { pointer-events: none; }
 
   .qstep {
+    --slide: 52px;
+    /* Transición escalonada: la pregunta saliente sale con --q-exit, y la
+       entrante espera --q-enter-delay antes de arrancar, para que no se pisen
+       (había un instante de texto superpuesto). */
+    --q-exit: 400ms;
+    --q-enter: 440ms;
+    --q-enter-delay: 300ms;
+
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     opacity: 0;
+    /* Estado por defecto = saliente. */
     transition:
-      opacity var(--dur-slide) var(--ease-soft),
-      transform var(--dur-slide) var(--ease-soft);
+      opacity var(--q-exit) var(--ease-in),
+      transform var(--q-exit) var(--ease-in);
     will-change: transform, opacity;
   }
 
@@ -118,7 +127,15 @@ import { icon } from '../lib/icons.js';
   }
 
   .qstep.is-settled { position: relative; }
-  .qstep.is-active  { opacity: 1; transform: none; }
+
+  /* La entrante arranca con retardo y entra suave. */
+  .qstep.is-active {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--q-enter) var(--ease-out) var(--q-enter-delay),
+      transform var(--q-enter) var(--ease-out) var(--q-enter-delay);
+  }
 
   /* Posiciones de partida — sin transición, se aplican en seco. */
   .qstep.from-below { transform: translateY(var(--slide)); opacity: 0; transition: none; }
@@ -128,11 +145,9 @@ import { icon } from '../lib/icons.js';
   .qstep.to-above { transform: translateY(calc(var(--slide) * -1)); opacity: 0; }
   .qstep.to-below { transform: translateY(var(--slide)); opacity: 0; }
 
-  .qstep { --slide: 52px; }
-
   @media (prefers-reduced-motion: reduce) {
-    /* Sin desplazamiento: sólo el relevo de opacidad. */
-    .qstep { --slide: 0px; }
+    /* Sin desplazamiento y prácticamente instantáneo. */
+    .qstep { --slide: 0px; --q-exit: 1ms; --q-enter: 1ms; --q-enter-delay: 0ms; }
   }
 
   /* ── Contenido del paso ─────────────────────────────────────────────── */
@@ -198,10 +213,6 @@ import { icon } from '../lib/icons.js';
   }
 
   :global(.opt:active) { transform: translateY(0); }
-
-  /* PRUEBA A/B: iconos ocultos para comparar. Quitar este bloque para
-     volver a mostrarlos (el resto del estilo del icono sigue debajo). */
-  :global(.opt__icon) { display: none !important; }
 
   :global(.opt__icon) {
     flex: 0 0 auto;
