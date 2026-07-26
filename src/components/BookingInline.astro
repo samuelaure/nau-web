@@ -1,0 +1,78 @@
+---
+/* Cierre del cuestionario — calendario embebido in-place, sin texto: sólo el
+   calendario, tal cual.
+   En «/» se imprime oculto y qualifier.js lo trae desde abajo cuando el
+   visitante responde las dos preguntas, ocupando exactamente el sitio del
+   formulario. El iframe de Google se inserta bajo demanda (booking.js →
+   mountInlineBooking), así que a Google no se le contacta hasta este punto.
+
+   Es la etapa interina mientras no existen páginas de industria reales: el
+   día que existan, responder llevará a una de ellas en vez de mostrar esto
+   aquí mismo (ver comentario en src/pages/index.astro). */
+import { booking } from '../data/site.js';
+
+const { hidden = false } = Astro.props;
+---
+
+<div class="rc" data-resolved-content hidden={hidden}>
+  <section class="bkc">
+    <div class="bkc__frame" data-booking-inline data-embed={booking.embed}>
+      <div class="bkc__loading" data-booking-inline-loading aria-hidden="true"></div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .rc {
+    transition:
+      opacity var(--dur-slide) var(--ease-out),
+      transform var(--dur-slide) var(--ease-out);
+  }
+
+  /* Entra desde abajo, igual que entró cada pregunta. */
+  .rc.is-entering { opacity: 0; transform: translateY(40px); }
+  .rc.is-entering.is-in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rc.is-entering { transform: none; }
+  }
+
+  /* Full width: sin .container/.container--narrow, sólo el respiro del
+     gutter del sitio. */
+  .bkc {
+    padding-block: clamp(4rem, 2.5rem + 6vw, 7.5rem);
+    padding-inline: var(--gutter);
+  }
+
+  .bkc__frame {
+    position: relative;
+    /* Alto generoso y fijo (no atado al viewport) para que el calendario de
+       Google quepa entero sin generar su propia barra de scroll interna. */
+    height: 980px;
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    /* Blanco, no crema: el calendario de Google usa fondo blanco para los
+       huecos de hora y el contraste con crema chirriaba. */
+    background: #ffffff;
+  }
+
+  .bkc__frame :global(iframe) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .bkc__loading {
+    position: absolute;
+    inset: 0;
+    background: #ffffff;
+  }
+
+  @media (max-width: 560px) {
+    .bkc { padding-inline: var(--s-4); }
+    .bkc__frame { height: 90vh; border-radius: var(--r-md); }
+  }
+</style>

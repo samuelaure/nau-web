@@ -1,24 +1,11 @@
 ---
-/* /consulta — el contenido y flujo original del sitio (movido desde «/» el
-   25 de julio de 2026 para dar paso a la nueva portada de home).
-
-   Contiene el cuestionario de nicho+objetivo y, oculto, todo el contenido
-   posterior. Al responder no se recarga: el contenido ocupa el sitio del
-   formulario y la URL pasa a /nicho/objetivo/ mediante pushState. Esa ruta
-   existe además como página estática real, así que un enlace compartido o un
-   rastreador reciben el HTML completo sin ejecutar JavaScript.
-
-   Mientras LAUNCH_MINIMAL esté activo (ver src/data/site.js), el cuestionario
-   y todo lo posterior quedan sin renderizar: sólo Hero + Manifiesto + la
-   barra legal. Revertir es cambiar esa constante a `false`. */
+/* /consulta — landing de "Consultoría IA" (contenido original del sitio).
+   El cuestionario de nicho+objetivo se movió a home (/) el 25 de julio de
+   2026; esta página quedó como Hero + Manifiesto solamente. */
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Manifesto from '../components/Manifesto.astro';
-import Qualifier from '../components/Qualifier.astro';
-import ResolvedContent from '../components/ResolvedContent.astro';
-import EscapeHatch from '../components/EscapeHatch.astro';
-import CatalogData from '../components/CatalogData.astro';
-import { LAUNCH_MINIMAL, heroConsulta, manifestoConsulta, brand } from '../data/site.js';
+import { heroConsulta, manifestoConsulta, brand } from '../data/site.js';
 
 const title = `Consultoría — ${brand.name}`;
 const description =
@@ -28,12 +15,4 @@ const description =
 <Base title={title} description={description}>
   <Hero hero={heroConsulta} />
   <Manifesto manifesto={manifestoConsulta} />
-  {!LAUNCH_MINIMAL && (
-    <>
-      <Qualifier />
-      <ResolvedContent hidden />
-      <EscapeHatch />
-      <CatalogData />
-    </>
-  )}
 </Base>

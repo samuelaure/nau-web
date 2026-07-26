@@ -15,17 +15,17 @@ export const SCHEMA_VERSION = 1;
 export const STATE_TTL_DAYS = 30;
 
 /**
- * INTERRUPTOR DE LANZAMIENTO — true mientras el catálogo de ofertas (copy y
- * precios) sigue en construcción.
+ * INTERRUPTOR DE LANZAMIENTO — true mientras no existan páginas de industria
+ * reales (una por nicho+objetivo).
  *
- * Con esto en `true`, en TODO el sitio (portada, las 12 combinaciones y
- * /ofertas) sólo se muestran Hero + Manifiesto + la barra legal inferior. El
- * cuestionario, las tarjetas de oferta, el header y el footer completos
- * quedan ocultos — no rotos, simplemente no se renderizan — así que no hay
- * nada a medio terminar visible en producción.
+ * Con esto en `true`, el script de arranque de Base.astro no intenta
+ * redirigir a esas páginas en visitas repetidas — no tiene sentido mandar a
+ * alguien a una URL que no existe. Al responder el cuestionario en home, el
+ * calendario de reserva aparece in-place (ver BookingInline.astro) en vez de
+ * navegar a ningún lado.
  *
- * Para revertir cuando el contenido esté listo: pon esto en `false` y
- * reconstruye. No hay que tocar nada más.
+ * Para revertir cuando esas páginas existan: pon esto en `false` y
+ * reconstruye.
  */
 export const LAUNCH_MINIMAL = true;
 
@@ -54,7 +54,6 @@ export const booking = {
   embed:
     'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Ne-5cyHyqnt1Dt0XzEqvOSeesHYmaOIQSIieR-D_L7KIF9ecmf4b4OoYevL39NEwlIs1Iqi4T?gv=true',
   label: 'Reserva el diagnóstico',
-  title: 'Reserva el diagnóstico',
   fallback: 'Abrir el calendario en una pestaña nueva',
 };
 
@@ -80,7 +79,7 @@ export const seo = {
 
 /* ───────────────────────── HOME (/) — HERO Y MANIFIESTO ─────────────────── */
 export const heroHome = {
-  eyebrow: 'Tecnología',
+  eyebrow: 'Servimos a profesionales, contratistas y comercios...',
   headline: 'Sé el negocio que responde primero',
   subhead:
     'Construimos los sistemas para que tu negocio responda en minutos, cotice al instante y avise a tu equipo — antes de que el cliente llame a la competencia.',
@@ -190,7 +189,7 @@ export const manifestoConsulta = {
 
 /* ───────────────────────── SECCIÓN 3 — FORMULARIO ───────────────────────── */
 export const qualifier = {
-  eyebrow: 'Un momento antes de seguir',
+  eyebrow: 'Te llevamos directo a lo que te interesa',
   intro:
     'Dos preguntas y el resto del sitio se ajusta a tu caso. Sin registro, sin email.',
   q1: {
@@ -200,80 +199,24 @@ export const qualifier = {
   },
   q2: {
     id: 'goal',
-    label: '¿Qué es lo que más te importa ahora mismo?',
+    label: '¿Cuál es tu objetivo actual?',
     help: 'Esto define qué te mostramos primero.',
   },
   back: 'Volver',
-  skip: {
-    label: 'Ver todas las ofertas',
+};
+
+/* ────────────────────────────── SERVICIOS ─────────────────────────────────
+   Fuente única para el desplegable «Servicios» del header y la columna
+   homónima del footer. Sólo hay uno mientras no exista el catálogo real. */
+export const services = [
+  {
+    id: 'consultoria-ia',
+    label: 'Consultoría IA',
+    icon: 'compass',
+    href: booking.link,
+    booking: true,
   },
-};
-
-/* ──────────────────────── CONTENIDO POST-RESPUESTA ──────────────────────── */
-export const offersSection = {
-  eyebrow: 'Tu selección',
-  title: 'Lo que te recomendamos, en este orden',
-  subtitleTemplate: 'Para {niche} con el objetivo de {goal}.',
-  primaryBadge: 'Empieza por aquí',
-  secondaryTitle: 'Y después, según cómo avance',
-  priceLocked: 'Ver precio',
-  priceLockedHint: 'Precio disponible tras una presentación breve',
-  // Enlace de reserva para el CTA de las tarjetas. Viaja con las labels para
-  // estar disponible también cuando el navegador pinta las ofertas.
-  bookingLink: booking.link,
-  primaryCta: 'Reservar una llamada',
-  secondaryCta: 'Reservar',
-};
-
-/* ⚠️ COPY PROVISIONAL — método y FAQ pendientes de redacción definitiva */
-export const method = {
-  eyebrow: 'Cómo trabajamos',
-  title: 'Tres fases, en este orden y sin saltarse ninguna',
-  steps: [
-    {
-      index: '01',
-      title: 'Diagnóstico',
-      body: 'Auditamos tu operación antes de proponer nada. Salimos con un mapa de oportunidades priorizado, no con un presupuesto.',
-    },
-    {
-      index: '02',
-      title: 'Implementación',
-      body: 'Construimos solo lo que el diagnóstico justificó. Con alcance cerrado, plazos concretos y sin sorpresas en la factura.',
-    },
-    {
-      index: '03',
-      title: 'Acompañamiento',
-      body: 'Nos quedamos hasta que el sistema está en uso de verdad. Aquí es donde se cae la mayoría de proyectos y donde nosotros no nos vamos.',
-    },
-  ],
-};
-
-export const faq = {
-  eyebrow: 'Preguntas',
-  title: 'Lo que suelen preguntarnos antes de empezar',
-  items: [
-    {
-      q: '¿La llamada de introducción tiene coste o compromiso?',
-      a: 'Ninguno de los dos. Es una conversación breve para entender tu negocio y ver si tiene sentido trabajar juntos. Si no lo tiene, te lo decimos ahí mismo.',
-    },
-    {
-      q: '¿Por qué no muestran los precios directamente?',
-      a: 'Porque el precio sin contexto no dice nada. La misma oferta cambia de alcance según el tamaño de tu operación. Te los mostramos completos tras una presentación breve, sin compromiso.',
-    },
-    {
-      q: '¿Puedo contratar solo el diagnóstico?',
-      a: 'Sí, y es lo que recomendamos si no tienes claro por dónde empezar. El coste del diagnóstico se descuenta de la implementación si decides seguir.',
-    },
-    {
-      q: '¿Qué pasa si el diagnóstico concluye que no necesito nada?',
-      a: 'Te lo decimos y te quedas con el informe. Preferimos perder un proyecto a venderte algo que vas a abandonar en tres meses.',
-    },
-    {
-      q: '¿Trabajan con negocios fuera de Chile?',
-      a: 'Sí. Todo el trabajo es remoto y facturamos en USD o CLP según te convenga.',
-    },
-  ],
-};
+];
 
 /* Página /contacto — dos vías, lado a lado: reservar (izquierda) y escribir
    (derecha). */
@@ -285,8 +228,12 @@ export const contact = {
   book: {
     kicker: 'La vía rápida',
     title: 'Reservar una llamada',
-    body: 'Elige tú el momento. Es una conversación breve para conocernos y entender tu negocio antes de hablar de cualquier compromiso.',
+    body: 'Sin compromiso ni presión de venta: elige un horario y conversemos sobre tu negocio.',
     cta: 'Ver horarios disponibles',
+  },
+  other: {
+    title: 'Otras vías',
+    body: 'Prefieres escribir primero, aquí nos encuentras directamente.',
   },
   form: {
     kicker: 'Prefiero escribir',
@@ -299,54 +246,27 @@ export const contact = {
   },
 };
 
-/* ──────────────────────── CANDADO DE PRECIOS (LEAD) ─────────────────────── */
-export const priceGate = {
-  title: 'Te mostramos los precios completos',
-  body: 'Déjanos cómo contactarte y desbloqueas los precios de todas las ofertas del sitio. Sin llamadas automáticas ni listas de correo.',
-  fields: {
-    name: { label: 'Nombre', placeholder: 'Tu nombre', required: true },
-    email: { label: 'Email', placeholder: 'tu@email.com', required: true },
-    business: { label: 'Nombre del negocio', placeholder: 'Opcional', required: false },
-    note: {
-      label: 'Qué estás buscando',
-      placeholder: 'Opcional — una línea nos basta',
-      required: false,
-    },
-  },
-  marketingOptIn:
-    'Quiero recibir ocasionalmente análisis y novedades de 9naŭ por email. (Opcional)',
-  privacyNote:
-    'Usamos tus datos únicamente para responderte y mostrarte los precios. Consulta la {privacidad}.',
-  submit: 'Ver los precios',
-  sending: 'Desbloqueando…',
-  success: 'Listo. Los precios ya están visibles en todo el sitio.',
-  error: 'No pudimos completar la solicitud. Inténtalo de nuevo o escríbenos a contacto@9nau.com.',
-};
-
 /* ──────────────────────────────── FOOTER ────────────────────────────────── */
 export const footer = {
-  tagline: brand.tagline,
   blurb:
-    'Consultoría de tecnología e IA. Diagnosticamos antes de implementar y acompañamos hasta que el sistema está en uso.',
+    'Construimos los sistemas para que tu negocio responda en minutos, cotice al instante y avise a tu equipo — antes de que el cliente llame a la competencia.',
+  cta: {
+    label: 'Obtén un diagnóstico',
+    href: booking.link,
+    booking: true,
+  },
   columns: [
     {
-      title: 'Empresa',
+      title: 'Servicios',
+      links: services.map((s) => ({ label: s.label, href: s.href, booking: s.booking })),
+    },
+    {
+      title: 'Agencia',
       links: [
-        { label: 'Cómo trabajamos', href: '#metodo' },
-        { label: 'Preguntas frecuentes', href: '#faq' },
         { label: 'Contacto', href: '/contacto' },
       ],
     },
-    {
-      title: 'Contacto',
-      links: [
-        { label: brand.email, href: `mailto:${brand.email}` },
-        { label: `Telegram ${brand.telegramHandle}`, href: brand.telegram, external: true },
-      ],
-    },
   ],
-  resetLabel: 'Reiniciar mi selección',
-  resetHint: 'Vuelve a mostrar las dos preguntas y borra tu elección guardada.',
 };
 
 export const legalBar = {

@@ -1,10 +1,15 @@
 /* ═══════════════════════════════════════════════════════════════════════════
    Formulario condicional — máquina de estados y transiciones
    ───────────────────────────────────────────────────────────────────────────
-   Flujo (sólo en «/»):
-       paso 1 (nicho) → paso 2 (objetivo) → contenido resuelto
+   Flujo:
+       paso 1 (nicho) → paso 2 (objetivo) → calendario de reserva
    Cada paso sale hacia arriba y el siguiente entra desde abajo, a la vez.
    Al volver atrás, la dirección se invierte.
+
+   Al responder ambas preguntas, el calendario aparece donde estaba el
+   formulario (ver BookingInline.astro). No hay navegación real ni cambio de
+   URL: cuando existan páginas de industria (ver src/pages/index.astro), este
+   es el punto donde se reemplazará por `location.href = comboPath(...)`.
 
    Puntos donde este patrón se rompe habitualmente, y cómo se evitan aquí:
      · Doble avance: un `locked` bloquea toda entrada mientras hay transición.
@@ -17,13 +22,10 @@
        foco con preventScroll.
    ═══════════════════════════════════════════════════════════════════════════ */
 
-import { findNiche, findGoal, resolveOffers, comboPath } from '../lib/order.js';
-import { offerGridHTML } from '../lib/cards.js';
-import { headerMenuHTML } from '../lib/menu.js';
 import { icon } from '../lib/icons.js';
-import { writeState, clearState } from './store.js';
-import { track, trackPageview, setContext } from './analytics.js';
-import { mountPrices } from './prices.js';
+import { writeState } from './store.js';
+import { track, setContext } from './analytics.js';
+import { mountInlineBooking } from './booking.js';
 
 const SETTLE_GUARD = 1300; // ms — red de seguridad si transitionend no dispara
                            // (cubre retardo de entrada + duración con margen)
@@ -31,30 +33,30 @@ const SETTLE_GUARD = 1300; // ms — red de seguridad si transitionend no dispar
 const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+const findNiche = (catalog, id) => catalog.find((n) => n.id === id) || null;
+const findGoal = (niche, id) => niche?.goals.find((g) => g.id === id) || null;
+
 export function initQualifier() {
   const root = document.querySelector('[data-qualifier]');
   if (!root) return; // páginas ya resueltas: no hay formulario que montar
 
   const catalogEl = document.getElementById('nau-catalog');
-  const labelsEl = document.getElementById('nau-labels');
   if (!catalogEl) return;
 
-  let catalog, labels;
+  let catalog;
   try {
     catalog = JSON.parse(catalogEl.textContent);
-    labels = labelsEl ? JSON.parse(labelsEl.textContent) : {};
   } catch {
     return; // sin datos no montamos nada; el <noscript> sigue siendo navegable
   }
 
-  new Qualifier(root, catalog, labels).mount();
+  new Qualifier(root, catalog).mount();
 }
 
 class Qualifier {
-  constructor(root, catalog, labels) {
+  constructor(root, catalog) {
     this.root = root;
     this.catalog = catalog;
-    this.labels = labels;
     this.stage = root.querySelector('[data-stage]');
     this.steps = {
       niche: root.querySelector('[data-step="niche"]'),
@@ -88,10 +90,6 @@ class Qualifier {
       }
       if (e.target.closest('[data-back]')) this.back();
     });
-
-    // El botón atrás del navegador debe deshacer la respuesta, no sacar
-    // al visitante del sitio.
-    window.addEventListener('popstate', () => this.onPopState());
 
     track('qualifier_view');
   }
@@ -213,21 +211,22 @@ class Qualifier {
     if (first) first.focus({ preventScroll: true });
   }
 
-  /* ── Cierre: el contenido ocupa el sitio del formulario ────────────────── */
+  /* ── Cierre: el calendario ocupa el sitio del formulario ────────────────── */
 
   async finish(niche, goal) {
     if (this.locked) return;
     this.locked = true;
 
-    const path = comboPath(niche.id, goal.id);
-
+    // TODO: cuando existan páginas de industria reales, navegar de verdad
+    // aquí (p. ej. location.href = `/${niche.id}/${goal.id}/`) en vez de
+    // mostrar el calendario in-place. Por ahora no hay destino real.
     writeState(niche.id, goal.id);
     setContext({ niche: niche.id, goal: goal.id });
     track('qualifier_complete', { niche: niche.id, goal: goal.id });
 
-    this.paint(niche, goal);
+    mountInlineBooking(this.resolved);
 
-    // Ancla visual: dejamos el contenido justo donde estaba el formulario.
+    // Ancla visual: dejamos el calendario justo donde estaba el formulario.
     const anchorTop = this.root.getBoundingClientRect().top;
 
     this.root.classList.add('is-exiting');
@@ -238,10 +237,6 @@ class Qualifier {
     this.root.hidden = true;
     this.root.setAttribute('inert', '');
 
-    document.documentElement.setAttribute('data-niche', niche.id);
-    document.documentElement.setAttribute('data-goal', goal.id);
-    document.documentElement.setAttribute('data-resolved', '');
-
     this.resolved.hidden = false;
     void this.resolved.offsetHeight;
     this.resolved.classList.add('is-entering');
@@ -251,82 +246,11 @@ class Qualifier {
       window.scrollBy({ top: delta, behavior: 'auto' });
     });
 
-    history.pushState({ nau: { niche: niche.id, goal: goal.id } }, '', path);
-    trackPageview(path);
-
     document.dispatchEvent(
       new CustomEvent('nau:resolved', { detail: { niche: niche.id, goal: goal.id } })
     );
 
     this.locked = false;
-  }
-
-  /** Rellena el contenido dependiente de la selección. */
-  paint(niche, goal) {
-    const offers = resolveOffers(niche, goal.id);
-
-    const grid = this.resolved.querySelector('[data-offer-grid]');
-    if (grid) grid.innerHTML = offerGridHTML(niche.id, offers, this.labels);
-
-    const subtitle = this.resolved.querySelector('[data-offers-subtitle]');
-    if (subtitle && this.labels.subtitleTemplate) {
-      subtitle.textContent = this.labels.subtitleTemplate
-        .replace('{niche}', niche.label.toLowerCase())
-        .replace('{goal}', (goal.short || goal.label).toLowerCase());
-    }
-
-    // Menú del header, propio de cada nicho: desplegable de ofertas + enlaces
-    // simples. Misma plantilla que usa el servidor en las páginas resueltas.
-    const menu = document.querySelector('[data-header-menu]');
-    if (menu) menu.innerHTML = headerMenuHTML(niche);
-
-    document.querySelectorAll('[data-niche-label]').forEach((el) => {
-      el.textContent = niche.label;
-    });
-    document.querySelectorAll('[data-goal-label]').forEach((el) => {
-      el.textContent = goal.short || goal.label;
-    });
-
-    mountPrices(this.resolved);
-  }
-
-  /* ── Botón atrás del navegador ─────────────────────────────────────────── */
-
-  onPopState() {
-    const atQualifierHome =
-      location.pathname === '/consulta' || location.pathname === '/consulta/';
-    if (!atQualifierHome || !this.root.hidden) return;
-
-    // Volver atrás es deshacer explícitamente la elección: también se olvida.
-    clearState();
-    track('qualifier_reset', { source: 'popstate' });
-
-    document.documentElement.removeAttribute('data-resolved');
-    document.documentElement.removeAttribute('data-niche');
-    document.documentElement.removeAttribute('data-goal');
-
-    this.resolved.hidden = true;
-    this.resolved.classList.remove('is-entering', 'is-in');
-
-    this.root.hidden = false;
-    this.root.removeAttribute('inert');
-    this.root.classList.remove('is-exiting');
-
-    // Se reinicia siempre en el paso 1.
-    this.steps.goal.hidden = true;
-    this.steps.goal.setAttribute('inert', '');
-    this.steps.goal.classList.remove('is-active', 'is-settled', 'to-above', 'to-below');
-    this.steps.niche.hidden = false;
-    this.steps.niche.removeAttribute('inert');
-    this.steps.niche.classList.add('is-active', 'is-settled');
-    this.stage.style.height = '';
-    this.stage.classList.remove('is-busy');
-
-    this.current = 'niche';
-    this.niche = null;
-    this.locked = false;
-
-    this.root.scrollIntoView({ block: 'start', behavior: 'auto' });
   }
 }
 

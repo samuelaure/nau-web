@@ -27,34 +27,41 @@ import { icon } from '../lib/icons.js';
       </header>
 
       <div class="cpage__grid">
-        {/* ── Izquierda: reservar ─────────────────────────────────────── */}
-        <section class="cbook" aria-labelledby="cbook-title">
-          <p class="cbook__kicker">{contact.book.kicker}</p>
-          <h2 class="cbook__title" id="cbook-title">{contact.book.title}</h2>
-          <p class="cbook__body">{contact.book.body}</p>
+        {/* ── Izquierda: reservar + otras vías ──────────────────────────── */}
+        <div class="cpage__col">
+          <section class="cbook" aria-labelledby="cbook-title">
+            <p class="cbook__kicker">{contact.book.kicker}</p>
+            <h2 class="cbook__title" id="cbook-title">{contact.book.title}</h2>
+            <p class="cbook__body">{contact.book.body}</p>
 
-          <a
-            class="btn btn--lg cbook__cta"
-            href={booking.link}
-            data-booking
-            target="_blank"
-            rel="noopener"
-            data-cta="contacto-reservar"
-          >{contact.book.cta} <span set:html={icon('arrow', 16)} /></a>
+            <a
+              class="btn btn--lg cbook__cta"
+              href={booking.link}
+              data-booking
+              target="_blank"
+              rel="noopener"
+              data-cta="contacto-reservar"
+            >{contact.book.cta} <span set:html={icon('arrow', 16)} /></a>
+          </section>
 
-          <ul class="cbook__direct">
-            <li>
-              <span class="cbook__direct-icon" set:html={icon('broadcast', 17)} />
-              <a class="link" href={brand.telegram} target="_blank" rel="noopener noreferrer">
-                Telegram {brand.telegramHandle}
-              </a>
-            </li>
-            <li>
-              <span class="cbook__direct-icon" set:html={icon('window', 17)} />
-              <a class="link" href={`mailto:${brand.email}`}>{brand.email}</a>
-            </li>
-          </ul>
-        </section>
+          <section class="cother" aria-labelledby="cother-title">
+            <h2 class="cbook__title" id="cother-title">{contact.other.title}</h2>
+            <p class="cbook__body">{contact.other.body}</p>
+
+            <ul class="cbook__direct">
+              <li>
+                <span class="cbook__direct-icon" set:html={icon('broadcast', 17)} />
+                <a class="link" href={brand.telegram} target="_blank" rel="noopener noreferrer">
+                  Telegram {brand.telegramHandle}
+                </a>
+              </li>
+              <li>
+                <span class="cbook__direct-icon" set:html={icon('window', 17)} />
+                <a class="link" href={`mailto:${brand.email}`}>{brand.email}</a>
+              </li>
+            </ul>
+          </section>
+        </div>
 
         {/* ── Derecha: escribir ───────────────────────────────────────── */}
         <section class="cform-wrap" aria-labelledby="cform-title">
@@ -128,9 +135,15 @@ import { icon } from '../lib/icons.js';
   .cbook__direct li { display: flex; align-items: center; gap: 0.65rem; }
   .cbook__direct-icon { display: grid; place-items: center; color: var(--ink-4); }
 
-  /* La columna de reservar tiene una línea divisoria a su derecha en desktop. */
-  .cpage__grid > .cbook {
+  /* La columna izquierda tiene una línea divisoria a su derecha en desktop. */
+  .cpage__col {
     padding-right: clamp(0rem, -1rem + 3vw, 2.5rem);
+  }
+
+  .cother {
+    margin-top: clamp(2rem, 1.3rem + 2vw, 3rem);
+    padding-top: clamp(2rem, 1.3rem + 2vw, 3rem);
+    border-top: 1px solid var(--line);
   }
 
   .cform-wrap {
@@ -144,6 +157,6 @@ import { icon } from '../lib/icons.js';
 
   @media (max-width: 820px) {
     .cpage__grid { grid-template-columns: 1fr; }
-    .cpage__grid > .cbook { padding-right: 0; padding-bottom: var(--s-6); border-bottom: 1px solid var(--line); }
+    .cpage__col { padding-right: 0; padding-bottom: var(--s-6); border-bottom: 1px solid var(--line); }
   }
 </style>

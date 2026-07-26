@@ -1,14 +1,25 @@
 ---
 /* Portada (/) — landing de «Tecnología»: Hero + refuerzo + tres bloques +
-   pregunta de cierre, sin el cuestionario de nicho+objetivo (ese vive en
-   /consulta desde el 25 de julio de 2026). */
+   pregunta de cierre + el cuestionario de nicho+objetivo (movido aquí desde
+   /consulta el 25 de julio de 2026).
+
+   Al responder las dos preguntas, el calendario de reserva aparece donde
+   estaba el formulario (BookingInline) — no hay navegación real todavía. El
+   día que existan páginas de industria, qualifier.js navegará de verdad a
+   ellas en su lugar (ver el TODO en src/scripts/qualifier.js). */
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Manifesto from '../components/Manifesto.astro';
+import Qualifier from '../components/Qualifier.astro';
+import BookingInline from '../components/BookingInline.astro';
+import CatalogData from '../components/CatalogData.astro';
 import { heroHome, manifestoHome } from '../data/site.js';
 ---
 
 <Base>
   <Hero hero={heroHome} />
   <Manifesto manifesto={manifestoHome} />
+  <Qualifier />
+  <BookingInline hidden />
+  <CatalogData />
 </Base>

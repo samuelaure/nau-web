@@ -7,17 +7,19 @@
    La lógica está en src/scripts/qualifier.js; aquí sólo el markup y la
    coreografía CSS.
 
-   Sin JavaScript el bloque <noscript> ofrece las 12 combinaciones como
-   enlaces reales: el sitio sigue siendo navegable y los rastreadores
-   descubren todas las páginas desde la portada.
+   Sin JavaScript el cuestionario no puede resolverse (no hay páginas de
+   destino que enlazar todavía), así que el <noscript> ofrece directamente la
+   vía de reserva.
    ═══════════════════════════════════════════════════════════════════════════ */
 import { niches } from '../data/catalog.js';
-import { qualifier } from '../data/site.js';
+import { qualifier, booking } from '../data/site.js';
 import { icon } from '../lib/icons.js';
 ---
 
 <section class="qz" id="preguntas" data-qualifier aria-label="Cuestionario">
   <div class="container container--narrow">
+
+    <p class="eyebrow qz__eyebrow">{qualifier.eyebrow}</p>
 
     <div class="qz__stage" data-stage>
       {/* ── Paso 1 · nicho ─────────────────────────────────────────────── */}
@@ -54,18 +56,8 @@ import { icon } from '../lib/icons.js';
 
     <noscript>
       <div class="qz__noscript">
-        <p>Elige tu caso para ver las ofertas que te corresponden:</p>
-        {niches.map((n) => (
-          <div class="qz__ns-group">
-            <h3>{n.label}</h3>
-            <ul>
-              {n.goals.map((g) => (
-                <li><a href={`/${n.id}/${g.id}/`}>{g.label}</a></li>
-              ))}
-            </ul>
-          </div>
-        ))}
-        <p><a href="/ofertas/">Ver todas las ofertas</a></p>
+        <p>Este cuestionario necesita JavaScript. Mientras tanto, puedes reservar directamente.</p>
+        <p><a href={booking.link} target="_blank" rel="noopener noreferrer">{booking.label} ↗</a></p>
       </div>
     </noscript>
   </div>
@@ -87,6 +79,8 @@ import { icon } from '../lib/icons.js';
     opacity: 0;
     transform: translateY(-34px);
   }
+
+  .qz__eyebrow { margin-bottom: var(--s-6); }
 
   /* ── Escenario ──────────────────────────────────────────────────────── */
 
@@ -276,13 +270,10 @@ import { icon } from '../lib/icons.js';
 
   .qz__noscript {
     display: grid;
-    gap: var(--s-5);
+    gap: var(--s-4);
     padding: var(--s-6);
     border: 1px solid var(--line);
     border-radius: var(--r-lg);
     background: var(--paper-card);
   }
-  .qz__noscript h3 { font-size: 1rem; margin-bottom: var(--s-2); }
-  .qz__noscript ul { margin: 0; padding-left: 1.1rem; }
-  .qz__noscript li { margin-bottom: 0.3rem; }
 </style>

@@ -1,10 +1,12 @@
 ---
-/* Barra legal — SIEMPRE visible, también antes de responder las preguntas.
-   Es el único elemento de pie que existe en el estado inicial. */
+/* Barra legal — siempre visible. Sobre páginas "bare" (contacto, legales) no
+   hay Footer oscuro encima, así que usa una variante clara y con más aire. */
 import { legalBar } from '../data/site.js';
+
+const { bare = false } = Astro.props;
 ---
 
-<div class="lb">
+<div class:list={['lb', bare && 'lb--bare']}>
   <div class="container lb__inner">
     <p class="lb__copy">{legalBar.copyright}</p>
     <nav class="lb__links" aria-label="Información reglamentaria">
@@ -21,9 +23,9 @@ import { legalBar } from '../data/site.js';
     padding-block: var(--s-4);
   }
 
-  /* Antes de responder no hay footer, así que la barra necesita su propio
-     aire para no quedar pegada a las preguntas. */
-  html:not([data-resolved]) .lb {
+  /* Páginas sin Footer encima (contacto, legales): variante clara con
+     su propio aire para no quedar pegada al contenido. */
+  .lb--bare {
     border-top: 1px solid var(--line);
     background: transparent;
     color: var(--ink-3);
@@ -49,5 +51,5 @@ import { legalBar } from '../data/site.js';
     transition: color var(--dur-fast) var(--ease-out);
   }
   .lb__link:hover { color: var(--ink-on-deep); }
-  html:not([data-resolved]) .lb__link:hover { color: var(--ink); }
+  .lb--bare .lb__link:hover { color: var(--ink); }
 </style>

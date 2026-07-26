@@ -59,6 +59,29 @@ function ensureFrame() {
   const src = dialog.getAttribute('data-embed');
   if (!src) return;
 
+  const iframe = createCalendarFrame(src, frameHost.querySelector('[data-booking-loading]'));
+  frameHost.appendChild(iframe);
+  injected = true;
+}
+
+/**
+ * Monta el calendario embebido EN LÍNEA (no en el popup) — lo que aparece
+ * donde estaba el formulario al terminar el cuestionario. Se puede llamar
+ * varias veces sin duplicar el iframe (queda marcado en el propio elemento).
+ */
+export function mountInlineBooking(scope = document) {
+  const host = scope.querySelector('[data-booking-inline]');
+  if (!host || host.dataset.mounted) return;
+
+  const src = host.getAttribute('data-embed');
+  if (!src) return;
+
+  const iframe = createCalendarFrame(src, host.querySelector('[data-booking-inline-loading]'));
+  host.appendChild(iframe);
+  host.dataset.mounted = '1';
+}
+
+function createCalendarFrame(src, loadingEl) {
   const iframe = document.createElement('iframe');
   iframe.src = src;
   iframe.title = 'Calendario de reservas';
@@ -66,12 +89,6 @@ function ensureFrame() {
   iframe.setAttribute('frameborder', '0');
   // El iframe puede navegar dentro de sí mismo y abrir la confirmación.
   iframe.allow = 'clipboard-write';
-
-  const loading = frameHost.querySelector('[data-booking-loading]');
-  iframe.addEventListener('load', () => {
-    if (loading) loading.remove();
-  });
-
-  frameHost.appendChild(iframe);
-  injected = true;
+  iframe.addEventListener('load', () => loadingEl?.remove());
+  return iframe;
 }

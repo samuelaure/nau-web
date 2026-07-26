@@ -10,14 +10,11 @@
 import { booking } from '../data/site.js';
 ---
 
-<dialog class="bk" id="booking-dialog" aria-labelledby="bk-title" data-embed={booking.embed}>
+<dialog class="bk" id="booking-dialog" aria-label={booking.fallback} data-embed={booking.embed}>
   <div class="bk__panel">
-    <header class="bk__head">
-      <h2 class="bk__title" id="bk-title">{booking.title}</h2>
-      <button type="button" class="bk__close" data-booking-close aria-label="Cerrar">
-        <span aria-hidden="true">×</span>
-      </button>
-    </header>
+    <button type="button" class="bk__close" data-booking-close aria-label="Cerrar">
+      <span aria-hidden="true">×</span>
+    </button>
 
     <div class="bk__frame" data-booking-frame>
       {/* El iframe se inserta aquí al abrir. Mientras tanto, un indicador. */}
@@ -63,6 +60,7 @@ import { booking } from '../data/site.js';
   }
 
   .bk__panel {
+    position: relative;
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -73,33 +71,22 @@ import { booking } from '../data/site.js';
     box-shadow: var(--shadow-lg);
   }
 
-  .bk__head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--s-4);
-    margin-bottom: var(--s-3);
-    flex: 0 0 auto;
-  }
-
-  .bk__title {
-    font-family: var(--font-display);
-    font-size: 1.4rem;
-    font-weight: 400;
-    letter-spacing: var(--ls-display);
-    line-height: 1.1;
-  }
-
   .bk__close {
+    position: absolute;
+    top: clamp(1rem, 0.7rem + 1.2vw, 1.35rem);
+    right: clamp(1rem, 0.7rem + 1.2vw, 1.35rem);
+    z-index: 1;
     flex: 0 0 auto;
-    width: 2rem;
-    height: 2rem;
+    width: 2.2rem;
+    height: 2.2rem;
     display: grid;
     place-items: center;
     font-size: 1.35rem;
     line-height: 1;
     color: var(--ink-4);
+    background: var(--paper-card);
     border-radius: var(--r-sm);
+    box-shadow: var(--shadow-md);
     transition: color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
   }
   .bk__close:hover { color: var(--ink); background: var(--paper-sunk); }

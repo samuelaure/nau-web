@@ -3,7 +3,6 @@
 import { initAnalytics, setContext } from './analytics.js';
 import { initConsent } from './consent.js';
 import { initQualifier } from './qualifier.js';
-import { initPrices } from './prices.js';
 import { initBooking } from './booking.js';
 import { initUI } from './ui.js';
 import { writeState } from './store.js';
@@ -25,6 +24,5 @@ if (niche && goal) {
 
 // 4. Interacción.
 initQualifier();
-initPrices();
 initBooking();
 initUI();

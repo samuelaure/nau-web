@@ -1,16 +1,11 @@
 ---
 /* Header — sólo aparece cuando el visitante ya respondió las dos preguntas.
-   El menú es propio de cada nicho: en las páginas pre-generadas se imprime
-   desde el servidor; en «/» lo rellena qualifier.js al resolver. */
+   El desplegable «Servicios» lista `services` (site.js) — un único ítem
+   mientras no exista el catálogo real, pero el mecanismo ya está listo para
+   crecer sin tocar este archivo. */
 import Logo from './Logo.astro';
-import { booking } from '../data/site.js';
-import { headerMenuHTML } from '../lib/menu.js';
-
-const { niche = null } = Astro.props;
-
-// En las páginas ya resueltas el menú se imprime desde el servidor. En «/» el
-// nicho aún no existe y lo rellena qualifier.js al responder (mismo módulo).
-const menuHTML = niche ? headerMenuHTML(niche) : '';
+import { booking, services } from '../data/site.js';
+import { icon } from '../lib/icons.js';
 ---
 
 <header class="hdr" data-header>
@@ -18,7 +13,37 @@ const menuHTML = niche ? headerMenuHTML(niche) : '';
     <Logo href="/" />
 
     <nav class="hdr__nav" data-header-nav aria-label="Navegación principal">
-      <ul class="hdr__list" data-header-menu set:html={menuHTML}></ul>
+      <ul class="hdr__list">
+        <li class="hdr__item hdr__item--drop" data-dropdown>
+          <button
+            type="button"
+            class="hdr__link hdr__droptoggle"
+            data-dropdown-toggle
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            Servicios
+            <span class="hdr__caret" aria-hidden="true" set:html={icon('chevron', 14)} />
+          </button>
+          <div class="hdr__drop" data-dropdown-panel role="menu">
+            {services.map((s) => (
+              <a
+                class="hdr__drop-link"
+                href={s.href}
+                role="menuitem"
+                data-booking={s.booking ? '' : undefined}
+                target={s.booking ? '_blank' : undefined}
+                rel={s.booking ? 'noopener' : undefined}
+              >
+                <span class="hdr__drop-icon" set:html={icon(s.icon, 16)} />
+                <span>{s.label}</span>
+              </a>
+            ))}
+          </div>
+        </li>
+        <li class="hdr__item"><a class="hdr__link" href="/contacto">Contacto</a></li>
+      </ul>
+
       <a
         class="btn hdr__cta"
         href={booking.link}
@@ -26,7 +51,7 @@ const menuHTML = niche ? headerMenuHTML(niche) : '';
         target="_blank"
         rel="noopener"
         data-cta="header"
-      >Reservar llamada</a>
+      >Obtén un diagnóstico</a>
     </nav>
 
     <button
@@ -41,13 +66,11 @@ const menuHTML = niche ? headerMenuHTML(niche) : '';
   </div>
 </header>
 
-<!-- Global: el menú se inyecta con set:html / innerHTML, así que el scoping de
-     Astro no lo alcanzaría. El prefijo .hdr__ evita colisiones. -->
+<!-- Global: los enlaces del desplegable se inyectan tal cual desde el
+     servidor pero el toggle es puro JS delegado (ver ui.js), así que el
+     scoping de Astro no aporta nada extra aquí; se deja global por
+     consistencia con el resto de piezas inyectadas. -->
 <style is:global>
-  /* Antes de responder no existe visualmente. `display:none` y no sólo
-     opacidad: así tampoco es tabulable ni lo lee un lector de pantalla. */
-  html:not([data-resolved]) .hdr { display: none; }
-
   .hdr {
     position: sticky;
     top: 0;
@@ -93,6 +116,8 @@ const menuHTML = niche ? headerMenuHTML(niche) : '';
     margin: 0;
   }
 
+  .hdr__item { position: relative; list-style: none; }
+
   .hdr__link {
     font-size: var(--t-sm);
     color: var(--ink-2);
@@ -120,8 +145,6 @@ const menuHTML = niche ? headerMenuHTML(niche) : '';
 
   /* ── Desplegable «Servicios» ─────────────────────────────────────────── */
 
-  .hdr__item { position: relative; list-style: none; }
-
   .hdr__droptoggle {
     display: inline-flex;
     align-items: center;
@@ -146,8 +169,8 @@ const menuHTML = niche ? headerMenuHTML(niche) : '';
     position: absolute;
     top: calc(100% + 0.5rem);
     left: 0;
-    min-width: 17rem;
-    padding: 0.5rem;
+    min-width: 14rem;
+    padding: 0.4rem;
     background: var(--paper-card);
     border: 1px solid var(--line);
     border-radius: var(--r-lg);
@@ -183,15 +206,6 @@ const menuHTML = niche ? headerMenuHTML(niche) : '';
   .hdr__drop-link:hover { background: var(--paper-sunk); color: var(--ink); }
 
   .hdr__drop-icon { display: grid; place-items: center; color: var(--pine); flex: 0 0 auto; }
-
-  .hdr__drop-link--all {
-    color: var(--ink);
-    font-weight: 500;
-    margin-bottom: 0.15rem;
-    padding-bottom: 0.7rem;
-    border-bottom: 1px solid var(--line-soft);
-    border-radius: var(--r-md) var(--r-md) 0 0;
-  }
 
   .hdr__cta { padding: 0.6rem 1.1rem; font-size: var(--t-xs); }
 
@@ -244,7 +258,7 @@ const menuHTML = niche ? headerMenuHTML(niche) : '';
     .hdr__cta { justify-content: center; margin-top: var(--s-2); }
 
     /* En móvil el desplegable se expande en línea, no como panel flotante. */
-    .hdr__droptoggle { justify-content: space-between; }
+    .hdr__droptoggle { justify-content: space-between; width: 100%; }
     .hdr__drop {
       position: static;
       min-width: 0;
@@ -259,6 +273,5 @@ const menuHTML = niche ? headerMenuHTML(niche) : '';
     }
     .hdr__item--drop [aria-expanded='true'] + .hdr__drop { display: grid; visibility: visible; }
     .hdr__drop-link { padding-left: 1rem; }
-    .hdr__drop-link--all { border-radius: 0; }
   }
 </style>

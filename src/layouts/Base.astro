@@ -8,21 +8,17 @@ import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/components.css';
 
-import { SCHEMA_VERSION, STATE_TTL_DAYS, brand, seo } from '../data/site.js';
+import { SCHEMA_VERSION, STATE_TTL_DAYS, LAUNCH_MINIMAL, brand, seo } from '../data/site.js';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import LegalBar from '../components/LegalBar.astro';
 import CookieBanner from '../components/CookieBanner.astro';
-import PriceDialog from '../components/PriceDialog.astro';
 import BookingDialog from '../components/BookingDialog.astro';
 
 const {
   title = seo.defaultTitle,
   description = seo.defaultDescription,
-  niche = null,        // objeto nicho, si la página ya está resuelta
-  goal = null,         // objeto objetivo, idem
-  resolved = false,    // pinta header/footer y contenido desde el servidor
-  bare = false,        // páginas legales: sin lógica de nicho
+  bare = false,        // páginas standalone (contacto, legales): sin header/footer
   noindex = false,
 } = Astro.props;
 
@@ -36,50 +32,51 @@ const analyticsConfig = {
   clarityId: import.meta.env.PUBLIC_CLARITY_ID || '',
   debug: import.meta.env.DEV,
 };
-
-// Sobre las páginas ya resueltas el <html> nace con los atributos puestos:
-// no hay parpadeo ni «salto» al hidratar, y quien no ejecute JS ve lo mismo.
-const htmlAttrs = resolved
-  ? { 'data-niche': niche.id, 'data-goal': goal.id, 'data-resolved': '' }
-  : {};
 ---
 
-<html lang="es" {...htmlAttrs}>
+<html lang="es">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
 
     {/*
       ARRANQUE — bloqueante y deliberadamente lo primero del documento.
-      El cuestionario de nicho+objetivo vive en /consulta. En una visita
-      repetida ahí, redirige a la página ya generada de la combinación
-      guardada ANTES del primer pintado, así que el visitante nunca ve el
-      formulario que ya respondió. Como esa página es HTML estático completo,
-      no hay renderizado en cliente ni hueco vacío.
+      El cuestionario de nicho+objetivo vive en home (/). En una visita
+      repetida, redirige a la página de industria ya generada ANTES del
+      primer pintado, así que el visitante nunca ve el formulario que ya
+      respondió. Como esa página sería HTML estático completo, no hay
+      renderizado en cliente ni hueco vacío.
+
+      Desactivado mientras LAUNCH_MINIMAL esté activo (ver src/data/site.js):
+      todavía no existen páginas de industria a las que redirigir. Se
+      reactiva solo cuando ese interruptor pase a `false`.
+
       Es lectura tolerante a fallos: cualquier estado corrupto, caducado o de
       un esquema viejo se descarta en silencio y se ven las preguntas.
     */}
-    <script is:inline define:vars={{ V: SCHEMA_VERSION, TTL_DAYS: STATE_TTL_DAYS }}>
-      (function () {
-        if (location.pathname !== '/consulta' && location.pathname !== '/consulta/') return;
-        var raw;
-        try { raw = localStorage.getItem('nau.sel'); } catch (e) { return; }
-        if (!raw) return;
-        var s;
-        try { s = JSON.parse(raw); } catch (e) {
-          try { localStorage.removeItem('nau.sel'); } catch (e2) {}
-          return;
-        }
-        var fresh = s && s.v === V && s.n && s.g && s.ts &&
-                    (Date.now() - s.ts) < TTL_DAYS * 864e5;
-        if (!fresh) {
-          try { localStorage.removeItem('nau.sel'); } catch (e) {}
-          return;
-        }
-        var target = s.g === 'catalogo' ? '/ofertas/' : '/' + s.n + '/' + s.g + '/';
-        if (target !== location.pathname) location.replace(target);
-      })();
-    </script>
+    {!LAUNCH_MINIMAL && (
+      <script is:inline define:vars={{ V: SCHEMA_VERSION, TTL_DAYS: STATE_TTL_DAYS }}>
+        (function () {
+          if (location.pathname !== '/') return;
+          var raw;
+          try { raw = localStorage.getItem('nau.sel'); } catch (e) { return; }
+          if (!raw) return;
+          var s;
+          try { s = JSON.parse(raw); } catch (e) {
+            try { localStorage.removeItem('nau.sel'); } catch (e2) {}
+            return;
+          }
+          var fresh = s && s.v === V && s.n && s.g && s.ts &&
+                      (Date.now() - s.ts) < TTL_DAYS * 864e5;
+          if (!fresh) {
+            try { localStorage.removeItem('nau.sel'); } catch (e) {}
+            return;
+          }
+          var target = '/' + s.n + '/' + s.g + '/';
+          if (target !== location.pathname) location.replace(target);
+        })();
+      </script>
+    )}
 
     <title>{title}</title>
     <meta name="description" content={description} />
@@ -107,19 +104,18 @@ const htmlAttrs = resolved
   <body>
     <a class="skip-link" href="#main">Saltar al contenido</a>
 
-    {!bare && <Header niche={niche} />}
+    {!bare && <Header />}
 
     <main id="main">
       <slot />
     </main>
 
-    {!bare && <Footer niche={niche} goal={goal} />}
-    <LegalBar />
+    {!bare && <Footer />}
+    <LegalBar bare={bare} />
 
     <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
     <CookieBanner />
-    <PriceDialog />
     <BookingDialog />
 
     <script>
