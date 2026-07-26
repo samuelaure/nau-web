@@ -1,14 +1,9 @@
-/* Sitemap generado en build: la portada, /consulta, /ofertas y las 12
-   combinaciones. Las legales quedan fuera a propósito (van con noindex).
+/* Sitemap generado en build: la portada, /consulta y /contacto.
+   Las legales quedan fuera a propósito (van con noindex). Las páginas de
+   industria (niche/goal) y /ofertas se retiraron el 25 de julio de 2026;
+   cuando vuelvan, se añaden aquí igual que antes. */
 
-   Mientras LAUNCH_MINIMAL esté activo, /ofertas y las combinaciones también
-   llevan noindex (ver [niche]/[goal].astro y ofertas.astro), así que aquí no
-   se emiten: no tiene sentido anunciarle a Google URLs marcadas para no
-   indexar. / y /consulta son contenido terminado en cualquier caso. Revertir
-   es automático en cuanto LAUNCH_MINIMAL vuelva a `false`. */
-
-import { allCombos } from '../lib/resolve.js';
-import { brand, LAUNCH_MINIMAL } from '../data/site.js';
+import { brand } from '../data/site.js';
 
 export function GET() {
   const today = new Date().toISOString().slice(0, 10);
@@ -16,16 +11,7 @@ export function GET() {
   const urls = [
     { loc: '/', priority: '1.0', freq: 'weekly' },
     { loc: '/consulta/', priority: '0.9', freq: 'weekly' },
-    ...(LAUNCH_MINIMAL
-      ? []
-      : [
-          { loc: '/ofertas/', priority: '0.8', freq: 'monthly' },
-          ...allCombos().map(({ niche, goal }) => ({
-            loc: `/${niche.id}/${goal.id}/`,
-            priority: '0.9',
-            freq: 'monthly',
-          })),
-        ]),
+    { loc: '/contacto/', priority: '0.7', freq: 'monthly' },
   ];
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>

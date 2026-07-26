@@ -1,14 +1,10 @@
 ---
-/* Catálogo público inyectado en la página, para que el navegador pueda pintar
-   las ofertas al responder sin ir al servidor.
-   NO contiene precios: publicCatalog() los elimina. Ese es todo el punto del
-   candado — no se puede leer del inspector lo que nunca se envió. */
-import { publicCatalog } from '../lib/resolve.js';
-import { offersSection } from '../data/site.js';
+/* Nichos y objetivos inyectados en la página, para que qualifier.js pueda
+   construir la pregunta 2 (objetivos del nicho elegido) sin ir al servidor. */
+import { niches } from '../data/catalog.js';
 
 // Escapamos '<' para que ningún texto del catálogo pueda cerrar la etiqueta.
 const safe = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c');
 ---
 
-<script id="nau-catalog" type="application/json" is:inline set:html={safe(publicCatalog())} />
-<script id="nau-labels" type="application/json" is:inline set:html={safe(offersSection)} />
+<script id="nau-catalog" type="application/json" is:inline set:html={safe(niches)} />

@@ -5,107 +5,25 @@
    que el HTML estático no puede resolver por sí solo:
 
      POST /api/contact  → reenvía la consulta a Zazŭ (Telegram al admin)
-     POST /api/unlock   → registra el lead, emite la cookie firmada y devuelve
-                          TODOS los precios
-     GET  /api/prices   → devuelve los precios si la cookie es válida
 
-   Los precios viven aquí y sólo aquí. No se compilan al HTML ni al bundle del
-   navegador, así que no hay nada que encontrar en el inspector.
+   El candado de precios (POST /api/unlock, GET /api/prices) se retiró el 25
+   de julio de 2026 junto con el catálogo de ofertas — no queda nada que
+   proteger. Si el catálogo vuelve, esa lógica está en el historial de git.
    ═══════════════════════════════════════════════════════════════════════════ */
 
 import express from 'express';
 import compression from 'compression';
-import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-
-import { priceMap } from './src/lib/resolve.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = process.env.PORT || 3000;
 const DIST = path.join(__dirname, 'dist');
 
-const PRICES = priceMap();
-
-/* ── Configuración ───────────────────────────────────────────────────────── */
-
-const UNLOCK_COOKIE = 'nau_pu';
-const UNLOCK_DAYS = 90;
-
-const SECRET = process.env.PRICE_UNLOCK_SECRET;
-if (!SECRET && process.env.NODE_ENV === 'production') {
-  console.error(
-    '[fatal] PRICE_UNLOCK_SECRET no está configurado. El candado de precios sería falsificable.'
-  );
-  process.exit(1);
-}
-const signingKey = SECRET || 'desarrollo-local-no-usar-en-produccion';
-if (!SECRET) {
-  console.warn('[aviso] PRICE_UNLOCK_SECRET sin configurar: usando clave de desarrollo.');
-}
-
 app.set('trust proxy', 1);
 app.use(compression());
 app.use(express.json({ limit: '32kb' }));
-
-/* Sólo leemos una cookie propia, así que no hace falta una dependencia. */
-app.use((req, _res, next) => {
-  req.cookies = Object.create(null);
-  const header = req.headers.cookie;
-  if (header) {
-    for (const part of header.split(';')) {
-      const eq = part.indexOf('=');
-      if (eq < 1) continue;
-      const key = part.slice(0, eq).trim();
-      if (!req.cookies[key]) {
-        try {
-          req.cookies[key] = decodeURIComponent(part.slice(eq + 1).trim());
-        } catch {
-          req.cookies[key] = part.slice(eq + 1).trim();
-        }
-      }
-    }
-  }
-  next();
-});
-
-/* ── Cookie de desbloqueo ────────────────────────────────────────────────── */
-
-function signToken(expMs) {
-  const payload = String(expMs);
-  const sig = crypto.createHmac('sha256', signingKey).update(payload).digest('base64url');
-  return `${payload}.${sig}`;
-}
-
-function verifyToken(token) {
-  if (typeof token !== 'string' || !token.includes('.')) return false;
-
-  const idx = token.lastIndexOf('.');
-  const payload = token.slice(0, idx);
-  const sig = token.slice(idx + 1);
-
-  const expected = crypto.createHmac('sha256', signingKey).update(payload).digest('base64url');
-
-  // Comparación en tiempo constante: sin esto, la firma es adivinable byte a byte.
-  const a = Buffer.from(sig);
-  const b = Buffer.from(expected);
-  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return false;
-
-  const exp = Number(payload);
-  return Number.isFinite(exp) && Date.now() < exp;
-}
-
-function issueUnlock(res) {
-  const exp = Date.now() + UNLOCK_DAYS * 24 * 60 * 60 * 1000;
-  res.cookie(UNLOCK_COOKIE, signToken(exp), {
-    httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
-    maxAge: UNLOCK_DAYS * 24 * 60 * 60 * 1000,
-    path: '/',
-  });
-}
 
 /* ── Limitador sencillo por IP ───────────────────────────────────────────── */
 
@@ -190,56 +108,6 @@ app.post('/api/contact', rateLimit({ windowMs: 60_000, max: 5 }), async (req, re
     console.error('[contact] fallo:', err);
     return res.status(500).json({ error: 'Error interno.' });
   }
-});
-
-/**
- * Desbloqueo de precios.
- * El lead se registra y se emite la cookie. El desbloqueo es GLOBAL: se pide
- * una sola vez y quedan visibles todos los precios del sitio.
- */
-app.post('/api/unlock', rateLimit({ windowMs: 60_000, max: 5 }), async (req, res) => {
-  const { name, email, business, note, marketing, niche, goal, company_website } = req.body || {};
-
-  if (company_website) return res.status(200).json({ ok: true, prices: {} }); // bot
-
-  if (!clean(name) || !isEmail(email)) {
-    return res.status(400).json({ error: 'Necesitamos tu nombre y un email válido.' });
-  }
-
-  const lead = {
-    name: clean(name, 120),
-    email: clean(email, 160),
-    service: `Precios · ${clean(niche, 40) || 'sin-nicho'} / ${clean(goal, 40) || 'sin-objetivo'}`,
-    message: [
-      `Solicitud de precios desde el sitio.`,
-      clean(business, 160) ? `Negocio: ${clean(business, 160)}` : null,
-      clean(note, 800) ? `Busca: ${clean(note, 800)}` : null,
-      `Marketing opt-in: ${marketing === true ? 'sí' : 'no'}`,
-    ]
-      .filter(Boolean)
-      .join('\n'),
-  };
-
-  try {
-    // Si el aviso falla no bloqueamos al visitante: ya cumplió su parte y
-    // dejó sus datos. El lead queda en el log del servidor para recuperarlo.
-    const result = await forwardToZazu(lead);
-    if (!result.ok) console.warn('[unlock] lead sin entregar por Telegram:', lead);
-  } catch (err) {
-    console.error('[unlock] fallo al reenviar, lead conservado en log:', lead, err);
-  }
-
-  issueUnlock(res);
-  return res.status(200).json({ ok: true, prices: PRICES });
-});
-
-/** Precios para quien ya desbloqueó. 401 es la respuesta normal, no un error. */
-app.get('/api/prices', (req, res) => {
-  if (!verifyToken(req.cookies?.[UNLOCK_COOKIE])) {
-    return res.status(401).json({ error: 'locked' });
-  }
-  res.set('Cache-Control', 'private, no-store');
-  return res.status(200).json({ prices: PRICES });
 });
 
 /* ── Estáticos ───────────────────────────────────────────────────────────── */
