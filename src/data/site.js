@@ -187,6 +187,343 @@ export const manifestoConsulta = {
   },
 };
 
+/* ──────────────────── PÁGINAS DE SERVICIO (Capa 1) ───────────────────────
+   Ocho landings standalone, mismo patrón que /consulta: Hero + Manifiesto,
+   sin cuestionario. Copy genérico de lanzamiento (ver
+   docs/TEMP-Instrucciones-Dev-Servicios-y-Connect.md) — la curación fina
+   llega en la Capa 2. */
+
+export const heroAutomatizacion = {
+  eyebrow: 'Automatización de procesos',
+  headline: 'Deja de hacer a mano lo que un sistema puede hacer por ti',
+  subhead:
+    'Confirmaciones, seguimientos, tareas repetitivas — automatizamos lo que te quita tiempo cada semana, con n8n, Make o desarrollo a medida.',
+  cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
+};
+
+export const manifestoAutomatizacion = {
+  blocks: [
+    {
+      id: 'lo-que-cuesta',
+      index: '01',
+      title: 'No automatizamos lo fácil. Automatizamos lo que de verdad te cuesta tiempo.',
+      paragraphs: ['Miramos qué haces veinte veces al mes y por qué, antes de tocar una sola herramienta.'],
+    },
+    {
+      id: 'integracion',
+      index: '02',
+      title: 'Se integra con lo que ya usas.',
+      paragraphs: ['No te pedimos que cambies de sistema. Construimos sobre las herramientas que ya tienes.'],
+    },
+    {
+      id: 'visible',
+      index: '03',
+      title: 'Diseñado para fallar de forma visible.',
+      paragraphs: ['Si algo se rompe, te enteras — no se rompe en silencio, semanas después.'],
+    },
+  ],
+  prompt: {
+    title: '¿Repites la misma tarea cada semana sin darte cuenta de cuánto te cuesta?',
+    body: 'Identifica el proceso, y probablemente ya sabemos cómo automatizarlo.',
+  },
+  cta: { label: 'Empieza por un diagnóstico', href: booking.link, booking: true },
+};
+
+export const heroWeb = {
+  eyebrow: 'Sitio web',
+  headline: 'Una web que trabaja, no que decora',
+  subhead:
+    'Rápida, clara y pensada para que el visitante haga algo concreto — escribir, llamar o reservar.',
+  cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
+};
+
+export const manifestoWeb = {
+  blocks: [
+    {
+      id: 'accion',
+      index: '01',
+      title: 'Estructurada para una acción, no para verse bonita.',
+      paragraphs: ['Cada página tiene un objetivo claro: qué queremos que haga quien llega.'],
+    },
+    {
+      id: 'movil',
+      index: '02',
+      title: 'Rápida y hecha para móvil.',
+      paragraphs: ['Ahí es donde te van a encontrar la mayoría de las veces.'],
+    },
+    {
+      id: 'tuya',
+      index: '03',
+      title: 'Tuya, no alquilada.',
+      paragraphs: ['Dominio, alojamiento y contenido a tu nombre. La editas tú, sin depender de nosotros.'],
+    },
+  ],
+  prompt: {
+    title: '¿Tu web de hoy convierte, o solo existe?',
+    body: 'Si no sabes responder rápido, esa es la respuesta.',
+  },
+  cta: { label: 'Empieza por un diagnóstico', href: booking.link, booking: true },
+};
+
+export const heroSeoLocal = {
+  eyebrow: 'SEO local',
+  headline: 'Aparece cuando te buscan cerca',
+  subhead:
+    'Ficha de Google trabajada de verdad, reseñas gestionadas, y presencia constante en el mapa — no una ficha rellenada una vez y olvidada.',
+  cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
+};
+
+export const manifestoSeoLocal = {
+  blocks: [
+    {
+      id: 'oportunidad',
+      index: '01',
+      title: 'La mayoría tiene ficha. Casi nadie la trabaja.',
+      paragraphs: ['Ahí está la oportunidad: aparecer donde tu competencia no se esfuerza.'],
+    },
+    {
+      id: 'resenas',
+      index: '02',
+      title: 'Las reseñas pesan más de lo que crees.',
+      paragraphs: ['Las gestionamos de forma sistemática, no de vez en cuando.'],
+    },
+    {
+      id: 'medible',
+      index: '03',
+      title: 'Resultados medibles cada mes.',
+      paragraphs: ['Búsquedas, llamadas, solicitudes de ruta — sabes exactamente qué está funcionando.'],
+    },
+  ],
+  prompt: {
+    title: '¿Sabes cómo apareces hoy frente a tu competencia más cercana?',
+    body: 'Te lo decimos gratis en la llamada de diagnóstico.',
+  },
+  cta: { label: 'Empieza por un diagnóstico', href: booking.link, booking: true },
+};
+
+export const heroMigracion = {
+  eyebrow: 'Migración de plataforma',
+  headline: 'Deja de pagar cada mes por algo que puedes tener',
+  subhead:
+    'Migramos tu negocio de plataformas caras tipo Kajabi a infraestructura propia. Caso real: de 250 €/mes a menos de 40 €/mes.',
+  cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
+};
+
+export const manifestoMigracion = {
+  blocks: [
+    {
+      id: 'sin-perder',
+      index: '01',
+      title: 'Sin perder nada en el proceso.',
+      paragraphs: ['Contenido, usuarios, pagos — todo se migra y se verifica antes de dar de baja lo anterior.'],
+    },
+    {
+      id: 'ahorro',
+      index: '02',
+      title: 'El ahorro se calcula antes de empezar.',
+      paragraphs: ['Sabes cuánto te ahorras y en cuánto tiempo se paga el proyecto, antes de decidir.'],
+    },
+    {
+      id: 'infraestructura',
+      index: '03',
+      title: 'Infraestructura tuya, no alquilada.',
+      paragraphs: ['Dejas de depender de que una plataforma decida subirte el precio.'],
+    },
+  ],
+  prompt: {
+    title: '¿Cuánto pagas hoy por algo que podrías tener?',
+    body: 'Te calculamos el ahorro real, gratis, antes de que decidas nada.',
+  },
+  cta: { label: 'Empieza por un diagnóstico', href: booking.link, booking: true },
+};
+
+export const heroRedes = {
+  eyebrow: 'Presencia en redes',
+  headline: 'Presencia constante, sin que tú la lleves',
+  subhead:
+    'Calendario de contenido, producción y publicación mensual — para que tu negocio no desaparezca entre publicación y publicación.',
+  cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
+};
+
+export const manifestoRedes = {
+  blocks: [
+    {
+      id: 'mes-cuatro',
+      index: '01',
+      title: 'El problema no es empezar. Es el mes cuatro.',
+      paragraphs: ['La mayoría abandona sus redes en seis semanas. Nosotros sostenemos el ritmo.'],
+    },
+    {
+      id: 'criterio',
+      index: '02',
+      title: 'Contenido con criterio, no relleno.',
+      paragraphs: ['Calendario planificado, no publicaciones improvisadas de última hora.'],
+    },
+    {
+      id: 'medible',
+      index: '03',
+      title: 'Resultados medibles cada mes.',
+      paragraphs: ['Alcance e interacción, para saber si está funcionando.'],
+    },
+  ],
+  prompt: {
+    title: '¿Cuándo fue la última vez que publicaste?',
+    body: 'Si tienes que pensarlo, ya tienes la respuesta.',
+  },
+  cta: { label: 'Empieza por un diagnóstico', href: booking.link, booking: true },
+};
+
+export const heroMantenimiento = {
+  eyebrow: 'Mantenimiento',
+  headline: 'Lo que se implementa y no se acompaña, se abandona',
+  subhead:
+    'Revisión, actualización y soporte continuo de lo que ya tienes en marcha — para que no dependas de un presupuesto nuevo cada vez que algo falla.',
+  cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
+};
+
+export const manifestoMantenimiento = {
+  blocks: [
+    {
+      id: 'antes-de-fallar',
+      index: '01',
+      title: 'Revisamos antes de que falle.',
+      paragraphs: ['Revisión periódica, no solo reacción cuando algo se rompe.'],
+    },
+    {
+      id: 'canal-directo',
+      index: '02',
+      title: 'Un canal directo, sin cola de tickets.',
+      paragraphs: ['Escribes y te respondemos, con tiempo de respuesta acordado.'],
+    },
+    {
+      id: 'cubre-existente',
+      index: '03',
+      title: 'Cubre lo que no montamos nosotros.',
+      paragraphs: ['Previa revisión inicial, también damos soporte a sistemas existentes.'],
+    },
+  ],
+  prompt: {
+    title: '¿Sabes en qué estado está lo que ya tienes montado?',
+    body: 'Si la respuesta es "no estoy seguro", ese es el primer síntoma.',
+  },
+  cta: { label: 'Empieza por un diagnóstico', href: booking.link, booking: true },
+};
+
+export const heroConsultas = {
+  eyebrow: 'Consultas por Internet',
+  headline: 'Atiende desde donde estés, sin perder seriedad',
+  subhead:
+    'Agenda, pagos y videoconsulta funcionando como un solo sistema — no como cinco herramientas sueltas.',
+  cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
+};
+
+export const manifestoConsultas = {
+  blocks: [
+    {
+      id: 'reservan-solos',
+      index: '01',
+      title: 'Tus pacientes o clientes reservan solos.',
+      paragraphs: ['Se acaban los mensajes de ida y vuelta para encontrar un hueco.'],
+    },
+    {
+      id: 'confidencialidad',
+      index: '02',
+      title: 'Pensado para tu confidencialidad.',
+      paragraphs: ['Privacidad y tratamiento de datos contemplados desde el diseño.'],
+    },
+    {
+      id: 'ensenamos',
+      index: '03',
+      title: 'Te enseñamos a usarlo.',
+      paragraphs: ['No entregamos accesos y desaparecemos — hay traspaso y acompañamiento.'],
+    },
+  ],
+  prompt: {
+    title: '¿Ya intentaste armar esto solo con herramientas gratuitas?',
+    body: 'Sabemos cómo termina esa historia. Hagámoslo bien desde el principio.',
+  },
+  cta: { label: 'Empieza por un diagnóstico', href: booking.link, booking: true },
+};
+
+/* /whitelabel — audiencia distinta: no un negocio final, sino alguien que
+   quiere revender estos servicios. Además del Hero + Manifiesto, lleva tres
+   secciones propias (ver src/pages/whitelabel.astro). */
+export const heroWhitelabel = {
+  eyebrow: 'White-label / Technical Backup',
+  headline: 'Respaldo técnico para quienes quieren empezar a ganar dinero hoy',
+  subhead:
+    'Vende primero. Aprende la habilidad mientras ya te está generando ingresos — nosotros construimos detrás de ti.',
+  cta: { label: 'Hablemos', href: booking.link, booking: true },
+};
+
+export const manifestoWhitelabel = {
+  quote: 'Las ventas van primero. Siempre. Domina eso antes que cualquier otra cosa.',
+  blocks: [
+    {
+      id: 'vender',
+      index: '01',
+      title: 'Cualquiera puede aprender a construir una automatización. Casi nadie sabe venderla.',
+      paragraphs: [
+        'La habilidad no escasea. La venta sí. Sáltate los meses de "prepararte" y ve directo a la parte difícil de este negocio.',
+      ],
+    },
+    {
+      id: 'cliente',
+      index: '02',
+      title: 'Es más fácil encontrar quien entregue que quien compre.',
+      paragraphs: [
+        'Una vez tienes el cliente, el delivery lo resolvemos contigo. Nadie te puede regalar el cliente — eso es lo que vale la pena perseguir primero.',
+      ],
+    },
+    {
+      id: 'construccion',
+      index: '03',
+      title: 'Te quedas en la construcción. Así es como la habilidad se queda contigo.',
+      paragraphs: [
+        'No desaparecemos con tu proyecto — eres parte de cada entrega. La próxima vez lo haces solo, y ya sabes exactamente qué quiere el mercado, porque lo vendiste antes de construirlo.',
+      ],
+    },
+  ],
+};
+
+/* Secciones propias de /whitelabel, después del Manifiesto. */
+export const whitelabel = {
+  catalog: {
+    title: 'Todo lo que hacemos, tú lo puedes vender',
+    body: 'El mismo catálogo que ya ves en el resto del sitio. Tú pones la cara y cierras la venta — nosotros ejecutamos detrás.',
+  },
+  how: {
+    title: 'El proceso, paso a paso',
+    steps: [
+      {
+        title: 'Encuentras al cliente y detectas la necesidad.',
+        body: 'Tú manejas la relación comercial de principio a fin.',
+      },
+      {
+        title: 'Cotizamos el proyecto juntos, antes de que le des precio a tu cliente.',
+        body: 'Nos traes el alcance, te decimos el precio white-label real, y desde ahí defines cuánto le vas a cobrar tú. Este paso es obligatorio — nunca prometas un precio final a tu cliente antes de cotizar con nosotros.',
+      },
+      {
+        title: 'Ejecutamos contigo, no en tu lugar.',
+        body: 'Eres parte del proceso de entrega — así aprendes mientras cobras.',
+      },
+      {
+        title: 'Tú cobras a tu cliente, nos pagas el precio white-label acordado.',
+        body: 'El margen entre lo que cobras y lo que nos pagas es tuyo — tú decides cuánto agregar encima.',
+      },
+    ],
+  },
+  pricing: {
+    title: 'Precios',
+    body: 'Trabajamos por proyecto, no por hora. Te sugerimos un precio de venta orientativo para tu cliente, pero lo que decidas agregar por encima del precio white-label es completamente tuyo. A partir de varios proyectos cerrados con nosotros, se desbloquean mejores precios white-label — más margen para ti en cada proyecto siguiente.',
+  },
+  prompt: {
+    title: '¿Listo o no, puedes vender esto hoy?',
+    body: 'No necesitas portafolio, caso de estudio, ni seis meses más de tutoriales. Necesitas un cliente — y alguien que no te deje colgado en el momento que diga que sí.',
+  },
+  cta: { label: 'Recibe respaldo', href: booking.link, booking: true },
+};
+
 /* ───────────────────────── SECCIÓN 3 — FORMULARIO ───────────────────────── */
 export const qualifier = {
   eyebrow: 'Te llevamos directo a lo que te interesa',
@@ -207,15 +544,19 @@ export const qualifier = {
 
 /* ────────────────────────────── SERVICIOS ─────────────────────────────────
    Fuente única para el desplegable «Servicios» del header y la columna
-   homónima del footer. Sólo hay uno mientras no exista el catálogo real. */
+   homónima del footer. Cada uno enlaza a su propia landing (Capa 1, ver
+   docs/TEMP-Instrucciones-Dev-Servicios-y-Connect.md); ninguno abre el
+   calendario directamente desde aquí. */
 export const services = [
-  {
-    id: 'consultoria-ia',
-    label: 'Consultoría IA',
-    icon: 'compass',
-    href: booking.link,
-    booking: true,
-  },
+  { id: 'consultoria-ia', label: 'Consultoría IA', icon: 'compass', href: '/consulta' },
+  { id: 'automatizacion', label: 'Automatización', icon: 'flow', href: '/automatizacion' },
+  { id: 'sitio-web', label: 'Sitio web', icon: 'window', href: '/web' },
+  { id: 'seo-local', label: 'SEO local', icon: 'pin', href: '/seo-local' },
+  { id: 'migracion-de-plataforma', label: 'Migración de plataforma', icon: 'server', href: '/migracion-de-plataforma' },
+  { id: 'redes', label: 'Presencia en redes', icon: 'broadcast', href: '/redes' },
+  { id: 'mantenimiento', label: 'Mantenimiento', icon: 'tools', href: '/mantenimiento' },
+  { id: 'consultas', label: 'Consultas por Internet', icon: 'video', href: '/consultas' },
+  { id: 'whitelabel', label: 'White-label', icon: 'shield', href: '/whitelabel' },
 ];
 
 /* Página /contacto — dos vías, lado a lado: reservar (izquierda) y escribir
