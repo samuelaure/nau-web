@@ -1,0 +1,18 @@
+---
+/* /mantenimiento — landing standalone de servicio (Capa 1), mismo patrón
+   que /consulta: Hero + Manifiesto, sin cuestionario. Ver
+   docs/TEMP-Instrucciones-Dev-Servicios-y-Connect.md. */
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Manifesto from '../components/Manifesto.astro';
+import { heroMantenimiento, manifestoMantenimiento, brand } from '../data/site.js';
+
+const title = `Mantenimiento — ${brand.name}`;
+const description =
+  'Revisión, actualización y soporte continuo de lo que ya tienes en marcha, para que no dependas de un presupuesto nuevo cada vez que algo falla.';
+---
+
+<Base title={title} description={description}>
+  <Hero hero={heroMantenimiento} />
+  <Manifesto manifesto={manifestoMantenimiento} />
+</Base>

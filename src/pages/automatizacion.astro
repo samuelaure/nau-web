@@ -1,0 +1,18 @@
+---
+/* /automatizacion — landing standalone de servicio (Capa 1), mismo patrón
+   que /consulta: Hero + Manifiesto, sin cuestionario. Ver
+   docs/TEMP-Instrucciones-Dev-Servicios-y-Connect.md. */
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Manifesto from '../components/Manifesto.astro';
+import { heroAutomatizacion, manifestoAutomatizacion, brand } from '../data/site.js';
+
+const title = `Automatización — ${brand.name}`;
+const description =
+  'Automatizamos las tareas repetitivas que te quitan tiempo cada semana, integradas con lo que ya usas.';
+---
+
+<Base title={title} description={description}>
+  <Hero hero={heroAutomatizacion} />
+  <Manifesto manifesto={manifestoAutomatizacion} />
+</Base>

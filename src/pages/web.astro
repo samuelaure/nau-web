@@ -1,0 +1,18 @@
+---
+/* /web — landing standalone de servicio (Capa 1), mismo patrón que
+   /consulta: Hero + Manifiesto, sin cuestionario. Ver
+   docs/TEMP-Instrucciones-Dev-Servicios-y-Connect.md. */
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Manifesto from '../components/Manifesto.astro';
+import { heroWeb, manifestoWeb, brand } from '../data/site.js';
+
+const title = `Sitio web — ${brand.name}`;
+const description =
+  'Una web rápida y clara, pensada para que el visitante haga algo concreto: escribir, llamar o reservar.';
+---
+
+<Base title={title} description={description}>
+  <Hero hero={heroWeb} />
+  <Manifesto manifesto={manifestoWeb} />
+</Base>

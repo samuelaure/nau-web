@@ -1,0 +1,18 @@
+---
+/* /migracion-de-plataforma — landing standalone de servicio (Capa 1), mismo
+   patrón que /consulta: Hero + Manifiesto, sin cuestionario. Ver
+   docs/TEMP-Instrucciones-Dev-Servicios-y-Connect.md. */
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Manifesto from '../components/Manifesto.astro';
+import { heroMigracion, manifestoMigracion, brand } from '../data/site.js';
+
+const title = `Migración de plataforma — ${brand.name}`;
+const description =
+  'Migramos tu negocio de plataformas caras a infraestructura propia, sin perder nada en el proceso.';
+---
+
+<Base title={title} description={description}>
+  <Hero hero={heroMigracion} />
+  <Manifesto manifesto={manifestoMigracion} />
+</Base>

@@ -1,0 +1,18 @@
+---
+/* /seo-local — landing standalone de servicio (Capa 1), mismo patrón que
+   /consulta: Hero + Manifiesto, sin cuestionario. Ver
+   docs/TEMP-Instrucciones-Dev-Servicios-y-Connect.md. */
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Manifesto from '../components/Manifesto.astro';
+import { heroSeoLocal, manifestoSeoLocal, brand } from '../data/site.js';
+
+const title = `SEO local — ${brand.name}`;
+const description =
+  'Ficha de Google trabajada de verdad, reseñas gestionadas y presencia constante en el mapa.';
+---
+
+<Base title={title} description={description}>
+  <Hero hero={heroSeoLocal} />
+  <Manifesto manifesto={manifestoSeoLocal} />
+</Base>
