@@ -1,0 +1,202 @@
+---
+/* /whitelabel — audiencia distinta al resto de páginas de servicio: no un
+   negocio final, sino alguien que quiere revender estos servicios. Hero +
+   Manifiesto (con cita de refuerzo) siguen el mismo patrón que /consulta,
+   pero aquí se completan con tres secciones propias — catálogo revendible,
+   cómo funciona el trabajo en conjunto, y precios — antes del cierre final.
+   Ver docs/TEMP-Instrucciones-Dev-Servicios-y-Connect.md, sección 1.1. */
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import { heroWhitelabel, manifestoWhitelabel, whitelabel, services, brand } from '../data/site.js';
+
+const title = `White-label — ${brand.name}`;
+const description =
+  'Respaldo técnico para revender automatización, web, SEO y más — tú vendes, nosotros construimos contigo.';
+
+// El catálogo revendible reutiliza las 7 páginas de servicio de la Capa 1,
+// sin Consultoría IA (ya existía) ni esta misma página.
+const resellable = services.filter((s) => !['consultoria-ia', 'whitelabel'].includes(s.id));
+---
+
+<Base title={title} description={description}>
+  <Hero hero={heroWhitelabel} />
+
+  <section class="wl section section--sunk section--line" aria-label="Por qué revender con 9naŭ">
+    <div class="container">
+      <p class="wl__quote reveal">{manifestoWhitelabel.quote}</p>
+
+      <div class="wl__grid">
+        {manifestoWhitelabel.blocks.map((block) => (
+          <article class="wl__block reveal" id={block.id}>
+            <span class="index wl__index">{block.index}</span>
+            <h2 class="wl__title">{block.title}</h2>
+            <div class="wl__text">
+              {block.paragraphs.map((p) => <p>{p}</p>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="wl-catalog section section--line" aria-labelledby="wl-catalog-title">
+    <div class="container">
+      <h2 class="wl-catalog__title reveal" id="wl-catalog-title">{whitelabel.catalog.title}</h2>
+      <p class="wl-catalog__body reveal">{whitelabel.catalog.body}</p>
+
+      <ul class="wl-catalog__grid">
+        {resellable.map((s) => (
+          <li class="reveal">
+            <a class="wl-catalog__card" href={s.href}>{s.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="wl-how section section--sunk section--line" aria-labelledby="wl-how-title">
+    <div class="container container--narrow">
+      <h2 class="wl-how__title reveal" id="wl-how-title">{whitelabel.how.title}</h2>
+
+      <ol class="wl-how__steps">
+        {whitelabel.how.steps.map((step, i) => (
+          <li class="wl-how__step reveal">
+            <span class="index wl-how__index">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3 class="wl-how__step-title">{step.title}</h3>
+              <p class="wl-how__step-body">{step.body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="wl-pricing section section--line" aria-labelledby="wl-pricing-title">
+    <div class="container container--narrow">
+      <h2 class="wl-pricing__title reveal" id="wl-pricing-title">{whitelabel.pricing.title}</h2>
+      <p class="wl-pricing__body reveal">{whitelabel.pricing.body}</p>
+    </div>
+  </section>
+
+  <section class="wl-prompt section section--sunk section--line" aria-label="Cierre">
+    <div class="container">
+      <div class="wl-prompt__inner reveal">
+        <h2 class="wl-prompt__title">{whitelabel.prompt.title}</h2>
+        <p class="wl-prompt__body">{whitelabel.prompt.body}</p>
+      </div>
+      <div class="wl-prompt__foot reveal">
+        <a
+          class="btn"
+          href={whitelabel.cta.href}
+          data-booking={whitelabel.cta.booking ? '' : undefined}
+          target="_blank"
+          rel="noopener"
+          data-cta="whitelabel-cierre"
+        >{whitelabel.cta.label}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ── Cita + tres bloques (mismo lenguaje visual que Manifesto.astro) ──── */
+  .wl__quote {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.5rem, 1.15rem + 1.8vw, 2.3rem);
+    line-height: 1.3;
+    letter-spacing: var(--ls-display);
+    color: var(--ink);
+    text-align: center;
+    max-width: 26ch;
+    margin-inline: auto;
+    margin-bottom: clamp(3rem, 1.5rem + 5vw, 5.5rem);
+  }
+
+  .wl__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: clamp(2.25rem, 1rem + 3.5vw, 4rem);
+  }
+  @media (min-width: 800px) {
+    .wl__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  .wl__block { position: relative; padding-top: var(--s-5); border-top: 1px solid var(--line-strong); }
+  .wl__index { display: block; margin-bottom: var(--s-5); }
+  .wl__title { font-size: clamp(1.55rem, 1.2rem + 1.5vw, 2.2rem); line-height: 1.2; margin-bottom: var(--s-5); max-width: 22ch; }
+  .wl__text { display: grid; gap: var(--s-4); color: var(--ink-2); max-width: 46ch; }
+  .wl__text p:last-child { color: var(--ink); }
+
+  /* ── Catálogo revendible ───────────────────────────────────────────── */
+  .wl-catalog__title {
+    font-size: clamp(1.7rem, 1.25rem + 2vw, 2.4rem);
+    line-height: 1.15;
+    max-width: 26ch;
+  }
+  .wl-catalog__body { margin-top: var(--s-4); color: var(--ink-2); max-width: 56ch; }
+
+  .wl-catalog__grid {
+    list-style: none;
+    margin: clamp(2rem, 1rem + 3vw, 3rem) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--s-4);
+  }
+
+  .wl-catalog__card {
+    display: flex;
+    align-items: center;
+    min-height: 4.5rem;
+    padding: 1.1rem 1.3rem;
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color var(--dur-fast) var(--ease-out),
+                box-shadow var(--dur-fast) var(--ease-out),
+                transform var(--dur-fast) var(--ease-out);
+  }
+  .wl-catalog__card:hover {
+    border-color: var(--pine);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
+  }
+
+  /* ── Cómo funciona ─────────────────────────────────────────────────── */
+  .wl-how__title {
+    font-size: clamp(1.7rem, 1.25rem + 2vw, 2.4rem);
+    line-height: 1.15;
+    margin-bottom: clamp(2rem, 1rem + 3vw, 3rem);
+  }
+
+  .wl-how__steps { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(1.75rem, 1rem + 2vw, 2.5rem); }
+  .wl-how__step { display: flex; gap: var(--s-5); align-items: baseline; }
+  .wl-how__index { flex: 0 0 auto; }
+  .wl-how__step-title { font-size: 1.1rem; font-weight: 600; margin-bottom: var(--s-2); }
+  .wl-how__step-body { color: var(--ink-2); max-width: 56ch; }
+
+  /* ── Precios ───────────────────────────────────────────────────────── */
+  .wl-pricing__title { font-size: clamp(1.7rem, 1.25rem + 2vw, 2.4rem); line-height: 1.15; }
+  .wl-pricing__body { margin-top: var(--s-4); color: var(--ink-2); max-width: 62ch; }
+
+  /* ── Cierre ────────────────────────────────────────────────────────── */
+  .wl-prompt__inner { text-align: center; }
+  .wl-prompt__title {
+    font-size: clamp(1.7rem, 1.25rem + 2vw, 2.7rem);
+    line-height: 1.15;
+    letter-spacing: var(--ls-display);
+    margin-bottom: var(--s-5);
+    text-wrap: pretty;
+  }
+  .wl-prompt__body { font-size: var(--t-lead); line-height: 1.6; color: var(--ink-2); max-width: 62ch; margin-inline: auto; }
+  .wl-prompt__foot { margin-top: clamp(2.5rem, 1.5rem + 4vw, 4rem); display: flex; justify-content: center; }
+
+  @media (max-width: 640px) {
+    .wl-prompt__foot .btn { width: 100%; }
+  }
+</style>
