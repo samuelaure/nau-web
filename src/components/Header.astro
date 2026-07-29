@@ -1,11 +1,15 @@
 ---
 /* Header — sólo aparece cuando el visitante ya respondió las dos preguntas.
-   El desplegable «Servicios» lista `services` (site.js) — un único ítem
-   mientras no exista el catálogo real, pero el mecanismo ya está listo para
-   crecer sin tocar este archivo. */
+   El desplegable «Servicios» lista `services` (site.js) en dos columnas:
+   los servicios normales a la izquierda, y White-label solo a la derecha
+   — su audiencia es distinta (revender, no contratar), así que se separa
+   visualmente del resto en vez de mezclarse en la misma lista. */
 import Logo from './Logo.astro';
 import { booking, services } from '../data/site.js';
 import { icon } from '../lib/icons.js';
+
+const mainServices = services.filter((s) => s.id !== 'whitelabel');
+const whitelabelService = services.find((s) => s.id === 'whitelabel');
 ---
 
 <header class="hdr" data-header>
@@ -26,19 +30,36 @@ import { icon } from '../lib/icons.js';
             <span class="hdr__caret" aria-hidden="true" set:html={icon('chevron', 14)} />
           </button>
           <div class="hdr__drop" data-dropdown-panel role="menu">
-            {services.map((s) => (
-              <a
-                class="hdr__drop-link"
-                href={s.href}
-                role="menuitem"
-                data-booking={s.booking ? '' : undefined}
-                target={s.booking ? '_blank' : undefined}
-                rel={s.booking ? 'noopener' : undefined}
-              >
-                <span class="hdr__drop-icon" set:html={icon(s.icon, 16)} />
-                <span>{s.label}</span>
-              </a>
-            ))}
+            <div class="hdr__drop-col">
+              {mainServices.map((s) => (
+                <a
+                  class="hdr__drop-link"
+                  href={s.href}
+                  role="menuitem"
+                  data-booking={s.booking ? '' : undefined}
+                  target={s.booking ? '_blank' : undefined}
+                  rel={s.booking ? 'noopener' : undefined}
+                >
+                  <span class="hdr__drop-icon" set:html={icon(s.icon, 16)} />
+                  <span>{s.label}</span>
+                </a>
+              ))}
+            </div>
+            {whitelabelService && (
+              <div class="hdr__drop-col hdr__drop-col--aside">
+                <a
+                  class="hdr__drop-link"
+                  href={whitelabelService.href}
+                  role="menuitem"
+                  data-booking={whitelabelService.booking ? '' : undefined}
+                  target={whitelabelService.booking ? '_blank' : undefined}
+                  rel={whitelabelService.booking ? 'noopener' : undefined}
+                >
+                  <span class="hdr__drop-icon" set:html={icon(whitelabelService.icon, 16)} />
+                  <span>{whitelabelService.label}</span>
+                </a>
+              </div>
+            )}
           </div>
         </li>
         <li class="hdr__item"><a class="hdr__link" href="/contacto">Contacto</a></li>
@@ -169,14 +190,15 @@ import { icon } from '../lib/icons.js';
     position: absolute;
     top: calc(100% + 0.5rem);
     left: 0;
-    min-width: 14rem;
+    min-width: 20rem;
     padding: 0.4rem;
     background: var(--paper-card);
     border: 1px solid var(--line);
     border-radius: var(--r-lg);
     box-shadow: var(--shadow-lg);
-    display: grid;
-    gap: 1px;
+    display: flex;
+    align-items: stretch;
+    gap: 0.4rem;
     opacity: 0;
     visibility: hidden;
     transform: translateY(-6px);
@@ -184,6 +206,22 @@ import { icon } from '../lib/icons.js';
                 transform var(--dur-base) var(--ease-out),
                 visibility var(--dur-base);
     z-index: 1;
+  }
+
+  .hdr__drop-col {
+    display: grid;
+    gap: 1px;
+    align-content: start;
+    flex: 1 1 auto;
+    min-width: 12rem;
+  }
+
+  /* White-label queda aparte: audiencia distinta (revender, no contratar). */
+  .hdr__drop-col--aside {
+    flex: 0 0 auto;
+    min-width: 9rem;
+    padding-left: 0.5rem;
+    border-left: 1px solid var(--line);
   }
 
   .hdr__item--drop [aria-expanded='true'] + .hdr__drop {
@@ -257,7 +295,8 @@ import { icon } from '../lib/icons.js';
     .hdr__link::after { display: none; }
     .hdr__cta { justify-content: center; margin-top: var(--s-2); }
 
-    /* En móvil el desplegable se expande en línea, no como panel flotante. */
+    /* En móvil el desplegable se expande en línea, no como panel flotante,
+       y las dos columnas vuelven a apilarse en una sola lista. */
     .hdr__droptoggle { justify-content: space-between; width: 100%; }
     .hdr__drop {
       position: static;
@@ -269,9 +308,18 @@ import { icon } from '../lib/icons.js';
       box-shadow: none;
       background: var(--paper-sunk);
       transform: none;
+      flex-direction: column;
+      gap: 0;
       display: none;
     }
-    .hdr__item--drop [aria-expanded='true'] + .hdr__drop { display: grid; visibility: visible; }
+    .hdr__item--drop [aria-expanded='true'] + .hdr__drop { display: flex; visibility: visible; }
+    .hdr__drop-col { min-width: 0; }
+    .hdr__drop-col--aside {
+      border-left: none;
+      border-top: 1px solid var(--line-soft);
+      padding-left: 0;
+      padding-top: 1px;
+    }
     .hdr__drop-link { padding-left: 1rem; }
   }
 </style>

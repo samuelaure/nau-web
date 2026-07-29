@@ -598,12 +598,17 @@ export const footer = {
   },
   columns: [
     {
+      // White-label vive en "Agencia" (audiencia distinta: revender, no
+      // contratar), así que no se repite aquí.
       title: 'Servicios',
-      links: services.map((s) => ({ label: s.label, href: s.href, booking: s.booking })),
+      links: services
+        .filter((s) => s.id !== 'whitelabel')
+        .map((s) => ({ label: s.label, href: s.href, booking: s.booking })),
     },
     {
       title: 'Agencia',
       links: [
+        { label: 'White-label', href: services.find((s) => s.id === 'whitelabel').href },
         { label: 'Contacto', href: '/contacto' },
       ],
     },
