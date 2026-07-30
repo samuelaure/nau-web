@@ -1,0 +1,15 @@
+---
+/* Página para referidores de Connect — oculta al público (sin enlaces en
+   header/footer/menús, noindex). Ver docs/TEMP-Instrucciones-Dev-Connect-
+   Expansion.md, sección 2. */
+import Base from '../../layouts/Base.astro';
+import ConnectServiceInfo from '../../components/ConnectServiceInfo.astro';
+import { services, connectServiceInfo, brand } from '../../data/site.js';
+
+const label = services.find((s) => s.id === 'seo-local').label;
+const info = connectServiceInfo['seo-local'];
+---
+
+<Base title={`${label} — Connect — ${brand.name}`} description={info.what} noindex>
+  <ConnectServiceInfo label={label} info={info} />
+</Base>

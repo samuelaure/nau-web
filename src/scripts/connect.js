@@ -165,6 +165,17 @@ export function initConnect() {
       });
 
       li.append(a, btn);
+
+      // Sólo los servicios con página propia para referidores llevan este
+      // enlace (el general no aplica — ver server.js referralLinks()).
+      if (link.moreInfoHref) {
+        const more = document.createElement('a');
+        more.href = link.moreInfoHref;
+        more.textContent = confirmation.dataset.moreInfoLabel;
+        more.className = 'connect-links__more';
+        li.append(more);
+      }
+
       list.appendChild(li);
     });
   }

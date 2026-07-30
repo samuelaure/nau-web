@@ -169,7 +169,9 @@ async function sendReferralEmail({ to, firstName, code, links }) {
   }
 
   const linksHtml = links
-    .map((l) => `<li><a href="${l.href}">${l.href}</a></li>`)
+    .map((l) => `<li><a href="${l.href}">${l.href}</a>${
+      l.moreInfoHref ? ` — <a href="${l.moreInfoHref}">Más información</a>` : ''
+    }</li>`)
     .join('');
 
   const res = await fetch('https://api.resend.com/emails', {
@@ -196,11 +198,26 @@ async function sendReferralEmail({ to, firstName, code, links }) {
   return true;
 }
 
+// Servicios con página propia para referidores (src/pages/connect/*.astro,
+// ver docs/TEMP-Instrucciones-Dev-Connect-Expansion.md). No incluye
+// Consultoría IA ni White-label — quedan fuera del portafolio de Connect.
+const CONNECT_INFO_SLUGS = new Set([
+  'automatizacion', 'web', 'seo-local', 'migracion-de-plataforma',
+  'redes', 'mantenimiento', 'consultas',
+]);
+
 function referralLinks(code) {
   const base = `https://${brandDomain}/${code}`;
   return [
     { label: 'Enlace general', href: base },
-    ...services.map((s) => ({ label: s.label, href: `${base}${s.href}` })),
+    ...services.map((s) => {
+      const slug = s.href.slice(1);
+      return {
+        label: s.label,
+        href: `${base}${s.href}`,
+        moreInfoHref: CONNECT_INFO_SLUGS.has(slug) ? `https://${brandDomain}/connect/${slug}` : null,
+      };
+    }),
   ];
 }
 

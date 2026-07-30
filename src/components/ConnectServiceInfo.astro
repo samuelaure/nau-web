@@ -1,0 +1,86 @@
+---
+/* Contenido compartido de las 7 páginas /connect/[servicio] — para
+   referidores, no para el público (ver docs/TEMP-Instrucciones-Dev-
+   Connect-Expansion.md, sección 2). Cada página delgada en
+   src/pages/connect/ importa esto y le pasa su propio `label` + `info`
+   (de connectServiceInfo en site.js). El layout (Base, con noindex) vive
+   en cada página, no aquí — mismo patrón que Hero/Manifesto. */
+import { connectServicePage, connectResources } from '../data/site.js';
+
+const { label, info } = Astro.props;
+---
+
+<div class="csi">
+  <div class="container container--narrow">
+    <p class="eyebrow">{connectServicePage.kicker}</p>
+    <h1 class="csi__title">{label}</h1>
+
+    <section class="csi__block" aria-labelledby="csi-what">
+      <h2 class="csi__block-title" id="csi-what">{connectServicePage.whatTitle}</h2>
+      <p class="csi__block-body">{info.what}</p>
+    </section>
+
+    <section class="csi__block" aria-labelledby="csi-market">
+      <h2 class="csi__block-title" id="csi-market">{connectServicePage.marketTitle}</h2>
+      <p class="csi__block-body">{info.market}</p>
+    </section>
+
+    <section class="csi__resources" aria-label={connectServicePage.resourcesCta.title}>
+      <h2 class="csi__resources-title">{connectServicePage.resourcesCta.title}</h2>
+      <p class="csi__resources-body">{connectServicePage.resourcesCta.body}</p>
+      <a class="btn" href={connectResources.href}>{connectServicePage.resourcesCta.label}</a>
+    </section>
+
+    <section class="csi__faq" aria-labelledby="csi-faq-title">
+      <h2 class="csi__block-title" id="csi-faq-title">{connectServicePage.faqTitle}</h2>
+      <dl class="csi__faq-list">
+        {info.faq.map((item) => (
+          <div class="csi__faq-item">
+            <dt class="csi__faq-q">{item.q}</dt>
+            <dd class="csi__faq-a">{item.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  </div>
+</div>
+
+<style>
+  .csi { padding-block: clamp(3rem, 2rem + 4vw, 5rem) var(--section-y); }
+
+  .csi__title {
+    font-size: var(--t-h2);
+    margin-top: var(--s-3);
+    margin-bottom: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  }
+
+  .csi__block {
+    padding-top: clamp(1.75rem, 1rem + 2vw, 2.5rem);
+    margin-top: clamp(1.75rem, 1rem + 2vw, 2.5rem);
+    border-top: 1px solid var(--line);
+  }
+  .csi__block:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
+
+  .csi__block-title { font-size: 1.1rem; font-weight: 600; margin-bottom: var(--s-3); }
+  .csi__block-body { color: var(--ink-2); max-width: 62ch; }
+
+  .csi__resources {
+    margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+    padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+    background: var(--paper-sunk);
+    border-radius: var(--r-lg);
+  }
+  .csi__resources-title { font-size: 1.1rem; font-weight: 600; }
+  .csi__resources-body { margin-top: var(--s-2); color: var(--ink-2); }
+  .csi__resources .btn { margin-top: var(--s-5); }
+
+  .csi__faq {
+    margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+    padding-top: clamp(1.75rem, 1rem + 2vw, 2.5rem);
+    border-top: 1px solid var(--line);
+  }
+  .csi__faq-list { margin: clamp(1.5rem, 1rem + 2vw, 2rem) 0 0; display: grid; gap: var(--s-5); }
+  .csi__faq-item { max-width: 62ch; }
+  .csi__faq-q { font-weight: 600; margin-bottom: var(--s-2); }
+  .csi__faq-a { margin: 0; color: var(--ink-2); }
+</style>
