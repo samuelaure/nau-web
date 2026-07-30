@@ -31,7 +31,10 @@ const { manifesto } = Astro.props;
       <p class="mf__prompt-body">{manifesto.prompt.body}</p>
     </div>
 
-    <div class="mf__foot reveal">
+    {/* Sin `reveal`: es el CTA de conversión de la página, no un detalle
+       decorativo — debe estar visible siempre, no depender de que el
+       IntersectionObserver dispare (ver docs/auditoria-diseno.md, punto 4). */}
+    <div class="mf__foot">
       <a
         class="btn"
         href={manifesto.cta.href}

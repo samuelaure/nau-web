@@ -85,7 +85,9 @@ const resellable = services.filter((s) => !['consultoria-ia', 'whitelabel'].incl
         <h2 class="wl-prompt__title">{whitelabel.prompt.title}</h2>
         <p class="wl-prompt__body">{whitelabel.prompt.body}</p>
       </div>
-      <div class="wl-prompt__foot reveal">
+      {/* Sin `reveal`: es el CTA de conversión de la página (ver
+         docs/auditoria-diseno.md, punto 4). */}
+      <div class="wl-prompt__foot">
         <a
           class="btn"
           href={whitelabel.cta.href}

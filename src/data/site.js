@@ -548,16 +548,27 @@ export const qualifier = {
    docs/TEMP-Instrucciones-Dev-Servicios-y-Connect.md); ninguno abre el
    calendario directamente desde aquí. */
 export const services = [
-  { id: 'consultoria-ia', label: 'Consultoría IA', icon: 'compass', href: '/consulta' },
-  { id: 'automatizacion', label: 'Automatización', icon: 'flow', href: '/automatizacion' },
-  { id: 'sitio-web', label: 'Sitio web', icon: 'window', href: '/web' },
-  { id: 'seo-local', label: 'SEO local', icon: 'pin', href: '/seo-local' },
-  { id: 'migracion-de-plataforma', label: 'Migración de plataforma', icon: 'server', href: '/migracion-de-plataforma' },
-  { id: 'redes', label: 'Presencia en redes', icon: 'broadcast', href: '/redes' },
-  { id: 'mantenimiento', label: 'Mantenimiento', icon: 'tools', href: '/mantenimiento' },
-  { id: 'consultas', label: 'Consultas por Internet', icon: 'video', href: '/consultas' },
-  { id: 'whitelabel', label: 'White-label', icon: 'shield', href: '/whitelabel' },
+  { id: 'consultoria-ia', label: 'Consultoría IA', blurb: 'Diagnóstico y acompañamiento estratégico', icon: 'compass', href: '/consulta' },
+  { id: 'automatizacion', label: 'Automatización', blurb: 'Automatiza tareas repetitivas con n8n o Make', icon: 'flow', href: '/automatizacion' },
+  { id: 'sitio-web', label: 'Sitio web', blurb: 'Una web rápida que convierte, no que decora', icon: 'window', href: '/web' },
+  { id: 'seo-local', label: 'SEO local', blurb: 'Aparece cuando te buscan cerca', icon: 'pin', href: '/seo-local' },
+  { id: 'migracion-de-plataforma', label: 'Migración de plataforma', blurb: 'Deja de pagar de más cada mes', icon: 'server', href: '/migracion-de-plataforma' },
+  { id: 'redes', label: 'Presencia en redes', blurb: 'Contenido y publicación constante', icon: 'broadcast', href: '/redes' },
+  { id: 'mantenimiento', label: 'Mantenimiento', blurb: 'Soporte continuo para lo que ya tienes', icon: 'tools', href: '/mantenimiento' },
+  { id: 'consultas', label: 'Consultas por Internet', blurb: 'Agenda, pagos y videoconsulta en un sistema', icon: 'video', href: '/consultas' },
+  { id: 'whitelabel', label: 'White-label', blurb: 'Respaldo técnico para revender estos servicios', icon: 'shield', href: '/whitelabel' },
 ];
+
+/* Entrada del desplegable de Servicios que no vive en `services`: Connect
+   no es un servicio que se contrate, es el programa de referidos. Se
+   mantiene aparte para no mezclar audiencias en la misma lista (ver
+   Header.astro y Footer.astro). */
+export const connectNav = {
+  label: 'Connect',
+  blurb: 'Gana comisión refiriendo lo que ya funciona',
+  icon: 'arrow',
+  href: '/connect',
+};
 
 /* Página /contacto — dos vías, lado a lado: reservar (izquierda) y escribir
    (derecha). */
@@ -644,7 +655,7 @@ export const footer = {
       title: 'Agencia',
       links: [
         { label: 'White-label', href: services.find((s) => s.id === 'whitelabel').href },
-        { label: 'Connect', href: '/connect' },
+        { label: connectNav.label, href: connectNav.href },
         { label: 'Contacto', href: '/contacto' },
       ],
     },

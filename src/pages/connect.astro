@@ -140,37 +140,8 @@ import { connect, brand } from '../data/site.js';
     .cnform__row { grid-template-columns: 1fr; }
   }
 
-  .field { display: grid; gap: 0.5rem; }
-
-  .field__label { font-size: var(--t-xs); font-weight: 500; color: var(--ink-2); }
-
-  .field__input {
-    width: 100%;
-    font: inherit;
-    font-size: var(--t-sm);
-    color: var(--ink);
-    padding: 0.8rem 1rem;
-    background: var(--paper-card);
-    border: 1px solid var(--line);
-    border-radius: var(--r-md);
-    transition: border-color var(--dur-fast) var(--ease-out),
-                box-shadow var(--dur-fast) var(--ease-out);
-  }
-  .field__input::placeholder { color: var(--ink-4); }
-  .field__input:focus {
-    outline: none;
-    border-color: var(--pine);
-    box-shadow: 0 0 0 3px var(--pine-tint);
-  }
-
-  .field--trap {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
+  /* Los estilos de .field* viven en styles/components.css — los comparte
+     con ContactForm.astro (ver docs/auditoria-diseno.md, punto 5). */
 
   .cnform__help { font-size: var(--t-xs); color: var(--ink-3); }
 

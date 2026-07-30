@@ -1,11 +1,14 @@
 ---
 /* Header — sólo aparece cuando el visitante ya respondió las dos preguntas.
    El desplegable «Servicios» lista `services` (site.js) en dos columnas:
-   los servicios normales a la izquierda, y White-label solo a la derecha
-   — su audiencia es distinta (revender, no contratar), así que se separa
-   visualmente del resto en vez de mezclarse en la misma lista. */
+   los servicios normales a la izquierda, y White-label + Connect a la
+   derecha — audiencia distinta (revender / referir, no contratar), así
+   que se separan visualmente del resto en vez de mezclarse en la misma
+   lista. Cada ítem lleva una sublínea de descripción (`blurb`) además del
+   label, para que el desplegable funcione como vitrina y no como lista
+   comprimida (ver docs/auditoria-diseno.md, punto 1). */
 import Logo from './Logo.astro';
-import { booking, services } from '../data/site.js';
+import { booking, services, connectNav } from '../data/site.js';
 import { icon } from '../lib/icons.js';
 
 const mainServices = services.filter((s) => s.id !== 'whitelabel');
@@ -40,8 +43,11 @@ const whitelabelService = services.find((s) => s.id === 'whitelabel');
                   target={s.booking ? '_blank' : undefined}
                   rel={s.booking ? 'noopener' : undefined}
                 >
-                  <span class="hdr__drop-icon" set:html={icon(s.icon, 16)} />
-                  <span>{s.label}</span>
+                  <span class="hdr__drop-icon" set:html={icon(s.icon, 18)} />
+                  <span class="hdr__drop-text">
+                    <span class="hdr__drop-label">{s.label}</span>
+                    <span class="hdr__drop-blurb">{s.blurb}</span>
+                  </span>
                 </a>
               ))}
             </div>
@@ -55,12 +61,18 @@ const whitelabelService = services.find((s) => s.id === 'whitelabel');
                   target={whitelabelService.booking ? '_blank' : undefined}
                   rel={whitelabelService.booking ? 'noopener' : undefined}
                 >
-                  <span class="hdr__drop-icon" set:html={icon(whitelabelService.icon, 16)} />
-                  <span>{whitelabelService.label}</span>
+                  <span class="hdr__drop-icon" set:html={icon(whitelabelService.icon, 18)} />
+                  <span class="hdr__drop-text">
+                    <span class="hdr__drop-label">{whitelabelService.label}</span>
+                    <span class="hdr__drop-blurb">{whitelabelService.blurb}</span>
+                  </span>
                 </a>
-                <a class="hdr__drop-link" href="/connect" role="menuitem">
-                  <span class="hdr__drop-icon" set:html={icon('broadcast', 16)} />
-                  <span>Connect</span>
+                <a class="hdr__drop-link" href={connectNav.href} role="menuitem">
+                  <span class="hdr__drop-icon" set:html={icon(connectNav.icon, 18)} />
+                  <span class="hdr__drop-text">
+                    <span class="hdr__drop-label">{connectNav.label}</span>
+                    <span class="hdr__drop-blurb">{connectNav.blurb}</span>
+                  </span>
                 </a>
               </div>
             )}
@@ -193,16 +205,20 @@ const whitelabelService = services.find((s) => s.id === 'whitelabel');
   .hdr__drop {
     position: absolute;
     top: calc(100% + 0.5rem);
-    left: 0;
-    min-width: 20rem;
-    padding: 0.4rem;
+    /* Ancla por la derecha, no por la izquierda: «Servicios» está cerca del
+       extremo derecho del header (junto a Contacto y el CTA), así que un
+       panel ancho anclado a la izquierda se salía del viewport en
+       pantallas de 1024–1280px (ver docs/auditoria-diseno.md, punto 6). */
+    right: 0;
+    min-width: 34rem;
+    padding: 0.6rem;
     background: var(--paper-card);
     border: 1px solid var(--line);
     border-radius: var(--r-lg);
     box-shadow: var(--shadow-lg);
     display: flex;
     align-items: stretch;
-    gap: 0.4rem;
+    gap: 0.6rem;
     opacity: 0;
     visibility: hidden;
     transform: translateY(-6px);
@@ -214,17 +230,21 @@ const whitelabelService = services.find((s) => s.id === 'whitelabel');
 
   .hdr__drop-col {
     display: grid;
-    gap: 1px;
+    gap: 0.4rem;
     align-content: start;
     flex: 1 1 auto;
-    min-width: 12rem;
+    min-width: 17rem;
   }
 
-  /* White-label queda aparte: audiencia distinta (revender, no contratar). */
+  /* White-label y Connect quedan aparte: audiencia distinta (revender o
+     referir, no contratar). Con sólo dos ítems frente a los ocho de la
+     columna principal, se centran en su propia altura para no flotar con
+     aire de sobra arriba. */
   .hdr__drop-col--aside {
     flex: 0 0 auto;
-    min-width: 9rem;
-    padding-left: 0.5rem;
+    min-width: 15rem;
+    align-content: center;
+    padding-left: 0.6rem;
     border-left: 1px solid var(--line);
   }
 
@@ -236,18 +256,21 @@ const whitelabelService = services.find((s) => s.id === 'whitelabel');
 
   .hdr__drop-link {
     display: flex;
-    align-items: center;
-    gap: 0.65rem;
-    padding: 0.6rem 0.7rem;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
     border-radius: var(--r-md);
-    font-size: var(--t-sm);
     color: var(--ink-2);
     text-decoration: none;
     transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
   }
   .hdr__drop-link:hover { background: var(--paper-sunk); color: var(--ink); }
 
-  .hdr__drop-icon { display: grid; place-items: center; color: var(--pine); flex: 0 0 auto; }
+  .hdr__drop-icon { display: grid; place-items: center; color: var(--pine); flex: 0 0 auto; margin-top: 0.1rem; }
+
+  .hdr__drop-text { display: grid; gap: 0.2rem; }
+  .hdr__drop-label { font-size: var(--t-sm); font-weight: 500; color: var(--ink); }
+  .hdr__drop-blurb { font-size: var(--t-xs); color: var(--ink-3); line-height: 1.4; }
 
   .hdr__cta { padding: 0.6rem 1.1rem; font-size: var(--t-xs); }
 

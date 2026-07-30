@@ -28,3 +28,51 @@
 .toast.is-in { transform: translate(-50%, 0); opacity: 1; }
 .toast--error { background: var(--danger); }
 .toast--ok { background: var(--pine-deep); }
+
+/* ── Campos de formulario ─────────────────────────────────────────────────
+   Única fuente para los dos formularios del sitio (ContactForm.astro y
+   connect.astro) — hasta la ronda de auditoría de julio de 2026 cada uno
+   traía su propia copia idéntica de estas reglas, escopeada. Con dos
+   consumidores ya no tiene sentido duplicarlas (ver
+   docs/auditoria-diseno.md, punto 5). Si aparece un tercer formulario,
+   sigue viviendo aquí. */
+
+.field { display: grid; gap: 0.5rem; }
+
+.field__label {
+  font-size: var(--t-xs);
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.field__input {
+  width: 100%;
+  font: inherit;
+  font-size: var(--t-sm);
+  color: var(--ink);
+  padding: 0.8rem 1rem;
+  background: var(--paper-card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  transition: border-color var(--dur-fast) var(--ease-out),
+              box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.field__input::placeholder { color: var(--ink-4); }
+
+.field__input:focus {
+  outline: none;
+  border-color: var(--pine);
+  box-shadow: 0 0 0 3px var(--pine-tint);
+}
+
+.field__textarea { resize: vertical; min-height: 8rem; line-height: 1.5; }
+
+.field--trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
