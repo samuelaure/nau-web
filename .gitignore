@@ -5,6 +5,10 @@ dist/
 Thumbs.db
 .agent/
 
+# Documentos de trabajo/traspaso — útiles en el día a día, no necesitan
+# vivir en el historial del repo.
+tmp/
+
 # Todos los archivos de entorno salvo el ejemplo versionado.
 .env
 .env.*
