@@ -643,6 +643,7 @@ export const footer = {
       title: 'Agencia',
       links: [
         { label: 'White-label', href: services.find((s) => s.id === 'whitelabel').href },
+        { label: 'Connect', href: '/connect' },
         { label: 'Contacto', href: '/contacto' },
       ],
     },

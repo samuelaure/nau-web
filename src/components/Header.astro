@@ -58,6 +58,10 @@ const whitelabelService = services.find((s) => s.id === 'whitelabel');
                   <span class="hdr__drop-icon" set:html={icon(whitelabelService.icon, 16)} />
                   <span>{whitelabelService.label}</span>
                 </a>
+                <a class="hdr__drop-link" href="/connect" role="menuitem">
+                  <span class="hdr__drop-icon" set:html={icon('broadcast', 16)} />
+                  <span>Connect</span>
+                </a>
               </div>
             )}
           </div>
