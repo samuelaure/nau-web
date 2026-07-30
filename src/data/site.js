@@ -556,7 +556,7 @@ export const services = [
   { id: 'redes', label: 'Presencia en redes', blurb: 'Contenido y publicación constante', icon: 'broadcast', href: '/redes' },
   { id: 'mantenimiento', label: 'Mantenimiento', blurb: 'Soporte continuo para lo que ya tienes', icon: 'tools', href: '/mantenimiento' },
   { id: 'consultas', label: 'Consultas por Internet', blurb: 'Agenda, pagos y videoconsulta en un sistema', icon: 'video', href: '/consultas' },
-  { id: 'whitelabel', label: 'White-label', blurb: 'Respaldo técnico para revender estos servicios', icon: 'shield', href: '/whitelabel' },
+  { id: 'whitelabel', label: 'White-label', blurb: 'Vende bajo tu propia marca y haz crecer tu agencia', icon: 'shield', href: '/whitelabel' },
 ];
 
 /* Entrada del desplegable de Servicios que no vive en `services`: Connect
@@ -564,8 +564,8 @@ export const services = [
    mantiene aparte para no mezclar audiencias en la misma lista (ver
    Header.astro y Footer.astro). */
 export const connectNav = {
-  label: 'Connect',
-  blurb: 'Gana comisión refiriendo lo que ya funciona',
+  label: 'Programa Connect',
+  blurb: 'Gana comisión refiriendo nuestros servicios',
   icon: 'arrow',
   href: '/connect',
 };
@@ -621,6 +621,7 @@ export const connect = {
     codeAvailable: 'Disponible.',
     codeTaken: 'Este código ya está en uso, prueba otro.',
     codeInvalid: 'Usa solo letras y números, sin espacios.',
+    codeError: 'No pudimos comprobar la disponibilidad — puedes intentar registrarte igual.',
     submit: 'Registrarme',
     sending: 'Registrando…',
     error: 'No pudimos completar el registro. Inténtalo de nuevo o escríbenos a contacto@9nau.com.',

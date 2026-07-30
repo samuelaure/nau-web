@@ -27,14 +27,18 @@ import { connect, brand } from '../data/site.js';
         </div>
       </header>
 
+      {/* Sin `novalidate`, a propósito: los cinco campos son obligatorios
+         para registrarse (nombre, apellido, email, WhatsApp, código) y el
+         navegador ya los bloquea con "required" — no hace falta duplicar
+         esa validación en JS. */}
       <form
         class="cnform"
         id="connect-form"
-        novalidate
         data-code-checking={connect.form.codeChecking}
         data-code-available={connect.form.codeAvailable}
         data-code-taken={connect.form.codeTaken}
         data-code-invalid={connect.form.codeInvalid}
+        data-code-error={connect.form.codeError}
       >
         <div class="cnform__row">
           <div class="field">
@@ -153,6 +157,10 @@ import { connect, brand } from '../data/site.js';
   .cnform__code-status[data-state='taken'],
   .cnform__code-status[data-state='invalid'] { color: #b3432e; }
   .cnform__code-status[data-state='checking'] { color: var(--ink-3); }
+  /* El servicio no respondió — distinto de "código tomado" (ver
+     connect.js): no es un error del visitante, así que se marca en tono
+     neutro, no en rojo. */
+  .cnform__code-status[data-state='error'] { color: var(--ink-3); }
 
   .cnform__error { font-size: var(--t-sm); color: #b3432e; }
 

@@ -34,6 +34,7 @@ export function initConnect() {
     available: form.dataset.codeAvailable,
     taken: form.dataset.codeTaken,
     invalid: form.dataset.codeInvalid,
+    error: form.dataset.codeError,
   };
 
   let codeTouched = false;
@@ -79,9 +80,15 @@ export function initConnect() {
       const res = await fetch(`/api/connect/check?code=${encodeURIComponent(value)}`);
       const data = await res.json();
       if (codeInput.value !== value || lastCheckedValue !== value) return; // ya cambió
-      setStatus(data.available ? copy.available : copy.taken, data.available ? 'available' : 'taken');
+
+      if (data.available) return setStatus(copy.available, 'available');
+      // "unavailable" es el servicio caído/sin responder, no un código
+      // tomado — mostrar "ya está en uso" ahí sería un falso negativo.
+      if (data.reason === 'unavailable') return setStatus(copy.error, 'error');
+      if (data.reason === 'invalid_format') return setStatus(copy.invalid, 'invalid');
+      setStatus(copy.taken, 'taken');
     } catch {
-      setStatus('', '');
+      setStatus(copy.error, 'error');
     }
   }
 
