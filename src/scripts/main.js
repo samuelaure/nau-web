@@ -5,7 +5,9 @@ import { initConsent } from './consent.js';
 import { initQualifier } from './qualifier.js';
 import { initBooking } from './booking.js';
 import { initUI } from './ui.js';
-import { writeState } from './store.js';
+import { initContactForm } from './contact.js';
+import { initConnect } from './connect.js';
+import { writeState, readReferral } from './store.js';
 
 // 1. Capa base de analítica (sin cookies) — debe estar viva antes que nada
 //    para no perder el primer pageview.
@@ -22,7 +24,15 @@ if (niche && goal) {
   setContext({ niche, goal });
 }
 
+// 3b. Código de referido (9naŭ Connect) vigente: se adjunta a partir de aquí
+//     a todo evento de analítica — así cualquier conversión posterior queda
+//     atribuida sin tener que repetirlo en cada punto de llamada.
+const referralCode = readReferral();
+if (referralCode) setContext({ referralCode });
+
 // 4. Interacción.
 initQualifier();
 initBooking();
 initUI();
+initContactForm();
+initConnect();

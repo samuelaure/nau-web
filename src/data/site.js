@@ -587,6 +587,40 @@ export const contact = {
   },
 };
 
+/* ─────────────────────────── 9naŭ Connect — /connect ────────────────────
+   Programa de referidos: registro + código propio + enlaces listos para
+   compartir, todo en la misma página, sin cuenta ni sesión (MVP, ver
+   docs/TEMP-Instrucciones-Dev-Connect.md). */
+export const connect = {
+  eyebrow: '9naŭ Connect',
+  title: 'Gana refiriendo lo que ya funciona',
+  subhead:
+    'Si conoces gente que necesita esto, te pagamos por conectarlos con nosotros. Sin vender tú, sin dar la cara técnica — solo conectar.',
+  body: 'No es venta en frío. Es identificar cuando alguien de tu red tiene el problema que resolvemos, y ponerlos en contacto. Tú te llevas comisión; nosotros hacemos el resto.',
+  cta: 'Registrarme',
+  form: {
+    firstName: 'Nombre',
+    lastName: 'Apellido',
+    email: 'Email',
+    whatsapp: 'WhatsApp',
+    code: 'Tu código de referido',
+    codeHelp: 'Se sugiere solo a partir de tu nombre. Puedes cambiarlo.',
+    codeChecking: 'Comprobando…',
+    codeAvailable: 'Disponible.',
+    codeTaken: 'Este código ya está en uso, prueba otro.',
+    codeInvalid: 'Usa solo letras y números, sin espacios.',
+    submit: 'Registrarme',
+    sending: 'Registrando…',
+    error: 'No pudimos completar el registro. Inténtalo de nuevo o escríbenos a contacto@9nau.com.',
+  },
+  confirmation: {
+    title: '¡Listo! Estos son tus enlaces',
+    body: 'Ganas 1/6 del valor de cada proyecto que cierres a través de tus enlaces. Te los enviamos también por email.',
+    copy: 'Copiar',
+    copied: 'Copiado',
+  },
+};
+
 /* ──────────────────────────────── FOOTER ────────────────────────────────── */
 export const footer = {
   blurb:

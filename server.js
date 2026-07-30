@@ -4,7 +4,15 @@
    Sirve el sitio estático que genera Astro en dist/ y expone la pequeña API
    que el HTML estático no puede resolver por sí solo:
 
-     POST /api/contact  → reenvía la consulta a Zazŭ (Telegram al admin)
+     POST /api/contact          → reenvía la consulta a Zazŭ (Telegram al admin)
+     GET  /api/connect/check    → disponibilidad de un código de referido
+     POST /api/connect/register → alta de un referidor (9naŭ Connect)
+     GET  /:code, /:code/:svc   → resuelve un enlace de referido y redirige
+
+   9naŭ Connect vive en un servicio aparte, con su propia base de datos, en
+   el VPS de Hetzner (ver connect-service/ y
+   docs/TEMP-Instrucciones-Dev-Connect.md) — este servidor sólo le habla por
+   HTTP con un secreto compartido, igual que ya hace con Zazŭ.
 
    El candado de precios (POST /api/unlock, GET /api/prices) se retiró el 25
    de julio de 2026 junto con el catálogo de ofertas — no queda nada que
@@ -15,11 +23,13 @@ import express from 'express';
 import compression from 'compression';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { services, brand } from './src/data/site.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = process.env.PORT || 3000;
 const DIST = path.join(__dirname, 'dist');
+const brandDomain = brand.domain;
 
 app.set('trust proxy', 1);
 app.use(compression());
@@ -85,7 +95,7 @@ const clean = (v, max = 500) => String(v ?? '').trim().slice(0, max);
 
 /** Consulta general — mantiene la integración que ya existía. */
 app.post('/api/contact', rateLimit({ windowMs: 60_000, max: 5 }), async (req, res) => {
-  const { name, email, message, service, company_website } = req.body || {};
+  const { name, email, message, service, company_website, referralCode } = req.body || {};
 
   if (company_website) return res.status(200).json({ ok: true }); // bot
 
@@ -99,6 +109,9 @@ app.post('/api/contact', rateLimit({ windowMs: 60_000, max: 5 }), async (req, re
       email: clean(email, 160),
       service: clean(service, 120) || 'contacto',
       message: clean(message, 2000),
+      // Atribución de 9naŭ Connect, si el visitante llegó por un enlace de
+      // referido vigente (ver /:code más abajo y store.js en el cliente).
+      ...(clean(referralCode, 40) ? { referralCode: clean(referralCode, 40) } : {}),
     });
     if (!result.ok && !result.skipped) {
       return res.status(502).json({ error: 'No pudimos entregar el mensaje.' });
@@ -106,6 +119,151 @@ app.post('/api/contact', rateLimit({ windowMs: 60_000, max: 5 }), async (req, re
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error('[contact] fallo:', err);
+    return res.status(500).json({ error: 'Error interno.' });
+  }
+});
+
+/* ── 9naŭ Connect ────────────────────────────────────────────────────────── */
+
+// Nunca disponibles como código de referido: coinciden con rutas reales del
+// sitio. Mantener en sincronía con las páginas de src/pages/ (ver
+// docs/TEMP-Instrucciones-Dev-Connect.md, sección 1, punto 4).
+const RESERVED_CODES = new Set([
+  'legal', 'contacto', 'connect', 'consulta', 'web', 'automatizacion',
+  'seo-local', 'migracion-de-plataforma', 'redes', 'mantenimiento',
+  'consultas', 'whitelabel',
+]);
+
+// Slugs de servicio válidos como segundo nivel de un enlace de referido
+// (9nau.com/CODIGO/servicio) — mismo listado que alimenta el menú de
+// Servicios (ver src/data/site.js → services), sin el slash inicial.
+const REFERRAL_SERVICE_SLUGS = new Set([
+  'consulta', 'automatizacion', 'web', 'seo-local', 'migracion-de-plataforma',
+  'redes', 'mantenimiento', 'consultas', 'whitelabel',
+]);
+
+const CODE_RE = /^[a-z0-9]{3,30}$/;
+
+async function callConnectService(path, { method = 'GET', body } = {}) {
+  const base = process.env.CONNECT_SERVICE_URL;
+  const secret = process.env.CONNECT_SERVICE_SECRET;
+  if (!base || !secret) {
+    console.warn('[connect] CONNECT_SERVICE_URL o CONNECT_SERVICE_SECRET sin configurar.');
+    return { ok: false, skipped: true, status: 503, data: null };
+  }
+
+  const res = await fetch(`${base}${path}`, {
+    method,
+    headers: { 'Content-Type': 'application/json', 'x-connect-secret': secret },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+  const data = await res.json().catch(() => null);
+  return { ok: res.ok, skipped: false, status: res.status, data };
+}
+
+async function sendReferralEmail({ to, firstName, code, links }) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    console.warn('[connect] RESEND_API_KEY sin configurar; no se envía el email.');
+    return false;
+  }
+
+  const linksHtml = links
+    .map((l) => `<li><a href="${l.href}">${l.href}</a></li>`)
+    .join('');
+
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: process.env.RESEND_FROM || '9naŭ <connect@9nau.com>',
+      to,
+      subject: 'Tus enlaces de referido de 9naŭ Connect',
+      html: `
+        <p>Hola ${firstName},</p>
+        <p>Tu código es <strong>${code}</strong>. Ganas 1/6 del valor de cada proyecto
+        que cierres a través de tus enlaces:</p>
+        <ul>${linksHtml}</ul>
+        <p>— 9naŭ</p>
+      `,
+    }),
+  });
+
+  if (!res.ok) {
+    console.error('[connect] Resend respondió', res.status, await res.text().catch(() => ''));
+    return false;
+  }
+  return true;
+}
+
+function referralLinks(code) {
+  const base = `https://${brandDomain}/${code}`;
+  return [
+    { label: 'Enlace general', href: base },
+    ...services.map((s) => ({ label: s.label, href: `${base}${s.href}` })),
+  ];
+}
+
+/** Disponibilidad de un código mientras se escribe el formulario de /connect. */
+app.get('/api/connect/check', rateLimit({ windowMs: 60_000, max: 30 }), async (req, res) => {
+  const code = clean(req.query.code, 40).toLowerCase();
+
+  if (!CODE_RE.test(code)) return res.json({ available: false, reason: 'invalid_format' });
+  if (RESERVED_CODES.has(code)) return res.json({ available: false, reason: 'reserved' });
+
+  const result = await callConnectService(`/codes/${encodeURIComponent(code)}/availability`);
+  if (result.skipped) return res.status(503).json({ available: false, reason: 'unavailable' });
+  return res.status(result.status).json(result.data || { available: false });
+});
+
+/** Alta de un nuevo referidor. */
+app.post('/api/connect/register', rateLimit({ windowMs: 60_000, max: 5 }), async (req, res) => {
+  const { firstName, lastName, email, whatsapp, code, company_website } = req.body || {};
+
+  if (company_website) return res.status(200).json({ ok: true }); // bot
+
+  const codeClean = clean(code, 40).toLowerCase();
+
+  if (!clean(firstName) || !clean(lastName) || !isEmail(email) || !clean(whatsapp)) {
+    return res.status(400).json({ error: 'Faltan campos obligatorios.' });
+  }
+  if (!CODE_RE.test(codeClean)) {
+    return res.status(400).json({ error: 'Código inválido.' });
+  }
+  if (RESERVED_CODES.has(codeClean)) {
+    return res.status(409).json({ error: 'code_taken' });
+  }
+
+  try {
+    const result = await callConnectService('/referrals', {
+      method: 'POST',
+      body: {
+        firstName: clean(firstName, 80),
+        lastName: clean(lastName, 80),
+        email: clean(email, 160),
+        whatsapp: clean(whatsapp, 40),
+        code: codeClean,
+      },
+    });
+
+    if (result.skipped) return res.status(503).json({ error: 'No pudimos completar el registro.' });
+    if (!result.ok) return res.status(result.status).json(result.data || { error: 'register_failed' });
+
+    const links = referralLinks(codeClean);
+
+    const [emailSent] = await Promise.all([
+      sendReferralEmail({ to: clean(email, 160), firstName: clean(firstName, 80), code: codeClean, links }),
+      forwardToZazu({
+        name: `${clean(firstName, 80)} ${clean(lastName, 80)}`,
+        email: clean(email, 160),
+        service: 'connect',
+        message: `[Connect] Nuevo registro — código: ${codeClean} · WhatsApp: ${clean(whatsapp, 40)}`,
+      }).catch((err) => console.error('[connect] fallo al avisar a Zazŭ:', err)),
+    ]);
+
+    return res.status(201).json({ ok: true, code: codeClean, links, emailSent });
+  } catch (err) {
+    console.error('[connect] fallo al registrar:', err);
     return res.status(500).json({ error: 'Error interno.' });
   }
 });
@@ -129,6 +287,41 @@ app.use(
     },
   })
 );
+
+/* ── Enlaces de referido ─────────────────────────────────────────────────
+   Sólo llegan aquí las rutas de 1 o 2 segmentos que no coinciden con
+   ningún archivo/página real (el middleware estático de arriba ya las
+   habría servido). Si el código no existe, sigue como cualquier URL
+   desconocida — sin atribución, sin error visible. */
+
+function referralRedirectPage(code, target) {
+  return `<!doctype html><html><head><meta charset="utf-8"><title>9naŭ</title></head><body><script>
+    try { localStorage.setItem('nau.ref', JSON.stringify({ code: ${JSON.stringify(code)}, ts: Date.now() })); } catch (e) {}
+    location.replace(${JSON.stringify(target)});
+  </script></body></html>`;
+}
+
+app.get('/:code([a-z0-9]{3,30})', async (req, res, next) => {
+  const code = req.params.code.toLowerCase();
+  if (RESERVED_CODES.has(code)) return next();
+
+  const result = await callConnectService(`/codes/${encodeURIComponent(code)}`).catch(() => null);
+  if (!result?.ok || !result.data?.exists) return next();
+
+  res.type('html').send(referralRedirectPage(code, '/'));
+});
+
+app.get('/:code([a-z0-9]{3,30})/:service([a-z-]{2,40})', async (req, res, next) => {
+  const code = req.params.code.toLowerCase();
+  const service = req.params.service.toLowerCase();
+  if (RESERVED_CODES.has(code)) return next();
+
+  const result = await callConnectService(`/codes/${encodeURIComponent(code)}`).catch(() => null);
+  if (!result?.ok || !result.data?.exists) return next();
+
+  const target = REFERRAL_SERVICE_SLUGS.has(service) ? `/${service}` : '/';
+  res.type('html').send(referralRedirectPage(code, target));
+});
 
 // 404: el sitio es estático, cualquier ruta desconocida vuelve a la portada.
 app.use((_req, res) => {

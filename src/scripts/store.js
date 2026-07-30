@@ -67,3 +67,40 @@ export function clearState() {
     /* noop */
   }
 }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Código de referido — 9naŭ Connect
+   ───────────────────────────────────────────────────────────────────────────
+   Misma idea que el estado de arriba (funcional, no analítico, 30 días de
+   TTL), pero en su propia clave: no es la misma cosa que la selección de
+   nicho+objetivo y no debe pisarla. Lo escribe el redirect servidor de
+   /CODIGO(/servicio) (ver server.js) y lo lee cualquier conversión que deba
+   atribuirse (contacto, analítica) mientras el código siga vigente.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+export const REF_KEY = 'nau.ref';
+const REF_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+
+/** @returns {string|null} */
+export function readReferral() {
+  let raw;
+  try {
+    raw = localStorage.getItem(REF_KEY);
+  } catch {
+    return null;
+  }
+  if (!raw) return null;
+
+  let r;
+  try {
+    r = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+
+  const valid =
+    r && typeof r === 'object' && typeof r.code === 'string' && typeof r.ts === 'number' &&
+    Date.now() - r.ts < REF_TTL_MS;
+
+  return valid ? r.code : null;
+}

@@ -1,0 +1,214 @@
+---
+/* /connect — 9naŭ Connect: landing + registro + confirmación in-place.
+   Standalone (bare), mismo patrón de barra superior que /contacto. MVP sin
+   cuenta ni sesión: ver docs/TEMP-Instrucciones-Dev-Connect.md. El panel del
+   referidor (login, balance) es una fase posterior, fuera de alcance aquí. */
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import { connect, brand } from '../data/site.js';
+---
+
+<Base title={`Connect — ${brand.name}`} description={connect.subhead} bare>
+  <div class="cnpage">
+    <div class="container container--narrow">
+      <div class="cnpage__top">
+        <Logo href="/" />
+        <a class="cnpage__back" href="/">← Volver al inicio</a>
+      </div>
+
+      <header class="cnpage__head">
+        <p class="eyebrow">{connect.eyebrow}</p>
+        <h1 class="cnpage__title">{connect.title}</h1>
+        <p class="cnpage__subhead">{connect.subhead}</p>
+        <p class="cnpage__body">{connect.body}</p>
+      </header>
+
+      <form
+        class="cnform"
+        id="connect-form"
+        novalidate
+        data-code-checking={connect.form.codeChecking}
+        data-code-available={connect.form.codeAvailable}
+        data-code-taken={connect.form.codeTaken}
+        data-code-invalid={connect.form.codeInvalid}
+      >
+        <div class="cnform__row">
+          <div class="field">
+            <label class="field__label" for="cn-first">{connect.form.firstName}</label>
+            <input class="field__input" id="cn-first" name="firstName" type="text"
+                   autocomplete="given-name" required placeholder="Alex" />
+          </div>
+          <div class="field">
+            <label class="field__label" for="cn-last">{connect.form.lastName}</label>
+            <input class="field__input" id="cn-last" name="lastName" type="text"
+                   autocomplete="family-name" required placeholder="Rivera" />
+          </div>
+        </div>
+
+        <div class="cnform__row">
+          <div class="field">
+            <label class="field__label" for="cn-email">{connect.form.email}</label>
+            <input class="field__input" id="cn-email" name="email" type="email"
+                   autocomplete="email" required placeholder="tu@email.com" />
+          </div>
+          <div class="field">
+            <label class="field__label" for="cn-whatsapp">{connect.form.whatsapp}</label>
+            <input class="field__input" id="cn-whatsapp" name="whatsapp" type="tel"
+                   autocomplete="tel" required placeholder="+34 600 000 000" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="cn-code">{connect.form.code}</label>
+          <input class="field__input" id="cn-code" name="code" type="text"
+                 autocomplete="off" required placeholder="alexrivera"
+                 pattern="[a-z0-9]{3,30}" maxlength="30" />
+          <p class="cnform__help">{connect.form.codeHelp}</p>
+          <p class="cnform__code-status" data-code-status></p>
+        </div>
+
+        <div class="field field--trap" aria-hidden="true">
+          <label for="cn-website">No rellenar</label>
+          <input id="cn-website" name="company_website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <button class="btn btn--full btn--lg" type="submit" data-sending={connect.form.sending}>
+          {connect.cta}
+        </button>
+
+        <p class="cnform__error" data-connect-error hidden>{connect.form.error}</p>
+      </form>
+
+      <div
+        class="cnconfirm"
+        data-connect-confirmation
+        data-copy-label={connect.confirmation.copy}
+        data-copied-label={connect.confirmation.copied}
+        hidden
+      >
+        <h2 class="cnconfirm__title">{connect.confirmation.title}</h2>
+        <p class="cnconfirm__body">{connect.confirmation.body}</p>
+        <ul class="connect-links" data-links-list></ul>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .cnpage { padding-block: var(--s-7) var(--section-y); }
+
+  .cnpage__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding-bottom: var(--s-6);
+    border-bottom: 1px solid var(--line);
+  }
+  .cnpage__back { font-size: var(--t-sm); color: var(--ink-3); text-decoration: none; }
+  .cnpage__back:hover { color: var(--ink); }
+
+  .cnpage__head { padding-block: clamp(2.5rem, 1.5rem + 3vw, 4rem) 0; }
+  .cnpage__title { font-size: var(--t-h2); margin-top: var(--s-3); max-width: 20ch; }
+  .cnpage__subhead { margin-top: var(--s-4); font-size: var(--t-lead); color: var(--ink-2); }
+  .cnpage__body { margin-top: var(--s-4); color: var(--ink-2); max-width: 62ch; }
+
+  /* ── Formulario ────────────────────────────────────────────────────── */
+  .cnform {
+    margin-top: clamp(2.5rem, 1.5rem + 4vw, 4rem);
+    display: grid;
+    gap: var(--s-5);
+  }
+
+  .cnform__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--s-5);
+  }
+  @media (max-width: 560px) {
+    .cnform__row { grid-template-columns: 1fr; }
+  }
+
+  .field { display: grid; gap: 0.5rem; }
+
+  .field__label { font-size: var(--t-xs); font-weight: 500; color: var(--ink-2); }
+
+  .field__input {
+    width: 100%;
+    font: inherit;
+    font-size: var(--t-sm);
+    color: var(--ink);
+    padding: 0.8rem 1rem;
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+    transition: border-color var(--dur-fast) var(--ease-out),
+                box-shadow var(--dur-fast) var(--ease-out);
+  }
+  .field__input::placeholder { color: var(--ink-4); }
+  .field__input:focus {
+    outline: none;
+    border-color: var(--pine);
+    box-shadow: 0 0 0 3px var(--pine-tint);
+  }
+
+  .field--trap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .cnform__help { font-size: var(--t-xs); color: var(--ink-3); }
+
+  .cnform__code-status {
+    font-size: var(--t-xs);
+    min-height: 1.2em;
+  }
+  .cnform__code-status[data-state='available'] { color: var(--pine); }
+  .cnform__code-status[data-state='taken'],
+  .cnform__code-status[data-state='invalid'] { color: #b3432e; }
+  .cnform__code-status[data-state='checking'] { color: var(--ink-3); }
+
+  .cnform__error { font-size: var(--t-sm); color: #b3432e; }
+
+  /* ── Confirmación ──────────────────────────────────────────────────── */
+  .cnconfirm { margin-top: clamp(2.5rem, 1.5rem + 4vw, 4rem); }
+  .cnconfirm__title { font-size: var(--t-h2); }
+  .cnconfirm__body { margin-top: var(--s-4); color: var(--ink-2); max-width: 62ch; }
+
+  .connect-links {
+    list-style: none;
+    margin: var(--s-6) 0 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s-3);
+  }
+
+  /* Los <li> de esta lista los inserta connect.js en cliente — sin :global
+     el scoping de Astro no les aplicaría nada. */
+  :global(.connect-links__item) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding: 0.9rem 1.1rem;
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-md);
+  }
+  :global(.connect-links__url) {
+    font-size: var(--t-sm);
+    color: var(--ink);
+    text-decoration: none;
+    word-break: break-all;
+  }
+  :global(.connect-links__url:hover) { color: var(--pine); }
+  :global(.connect-links__copy) {
+    flex: 0 0 auto;
+    font-size: var(--t-xs);
+    padding: 0.45rem 0.9rem;
+  }
+</style>
