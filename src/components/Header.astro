@@ -210,16 +210,20 @@ const whitelabelService = services.find((s) => s.id === 'whitelabel');
        cualquiera de los dos lados lo dejaba flotando lejos del trigger
        (ver docs/auditoria-diseno.md, punto 6 — y la corrección de eso). */
     left: 50%;
-    min-width: 27rem;
-    max-width: min(30rem, calc(100vw - 2 * var(--gutter)));
-    padding: 0.6rem;
+    width: max-content;
+    max-width: min(46rem, calc(100vw - 2 * var(--gutter)));
+    /* Alto de la ventana menos header + margen — si el contenido no cabe,
+       el panel hace scroll interno en vez de salirse por abajo. */
+    max-height: calc(100vh - 6rem);
+    overflow-y: auto;
+    padding: 1rem;
     background: var(--paper-card);
     border: 1px solid var(--line);
     border-radius: var(--r-lg);
     box-shadow: var(--shadow-lg);
     display: flex;
     align-items: stretch;
-    gap: 0.6rem;
+    gap: 2rem;
     opacity: 0;
     visibility: hidden;
     transform: translate(-50%, -6px);
@@ -233,17 +237,17 @@ const whitelabelService = services.find((s) => s.id === 'whitelabel');
     display: grid;
     gap: 0.35rem;
     align-content: start;
-    flex: 1 1 auto;
-    min-width: 15rem;
+    flex: 0 0 auto;
+    width: 19rem;
   }
 
   /* White-label y Connect quedan aparte: audiencia distinta (revender o
-     referir, no contratar). */
+     referir, no contratar). Ancho fijo (no sólo mínimo) para que el texto
+     envuelva dentro de la columna en vez de salirse del contenedor. */
   .hdr__drop-col--aside {
-    flex: 0 0 auto;
-    min-width: 11rem;
+    width: 15rem;
     align-content: start;
-    padding-left: 0.6rem;
+    padding-left: 1.5rem;
     border-left: 1px solid var(--line);
   }
 
@@ -267,7 +271,11 @@ const whitelabelService = services.find((s) => s.id === 'whitelabel');
 
   .hdr__drop-icon { display: grid; place-items: center; color: var(--pine); flex: 0 0 auto; margin-top: 0.1rem; }
 
-  .hdr__drop-text { display: grid; gap: 0.2rem; }
+  /* min-width:0 es necesario: un hijo de flex row se dimensiona por su
+     contenido (min-width:auto por defecto) y el texto puede salirse de la
+     columna en vez de envolver dentro de ella — es lo que causaba el
+     desborde reportado. */
+  .hdr__drop-text { display: grid; gap: 0.2rem; min-width: 0; }
   .hdr__drop-label { font-size: var(--t-sm); font-weight: 500; color: var(--ink); }
   .hdr__drop-blurb { font-size: var(--t-xs); color: var(--ink-3); line-height: 1.4; }
 
@@ -326,7 +334,11 @@ const whitelabelService = services.find((s) => s.id === 'whitelabel');
     .hdr__droptoggle { justify-content: space-between; width: 100%; }
     .hdr__drop {
       position: static;
+      width: auto;
       min-width: 0;
+      max-width: none;
+      max-height: none;
+      overflow-y: visible;
       padding: 0;
       border: none;
       border-bottom: 1px solid var(--line-soft);
@@ -339,8 +351,9 @@ const whitelabelService = services.find((s) => s.id === 'whitelabel');
       display: none;
     }
     .hdr__item--drop [aria-expanded='true'] + .hdr__drop { display: flex; visibility: visible; transform: none; }
-    .hdr__drop-col { min-width: 0; }
+    .hdr__drop-col { width: auto; min-width: 0; }
     .hdr__drop-col--aside {
+      width: auto;
       border-left: none;
       border-top: 1px solid var(--line-soft);
       padding-left: 0;
