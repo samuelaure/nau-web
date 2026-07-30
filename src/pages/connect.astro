@@ -21,6 +21,10 @@ import { connect, brand } from '../data/site.js';
         <h1 class="cnpage__title">{connect.title}</h1>
         <p class="cnpage__subhead">{connect.subhead}</p>
         <p class="cnpage__body">{connect.body}</p>
+
+        <div class="cnpage__hero-cta">
+          <a class="btn btn--lg" href="#connect-form">{connect.ctaHero}</a>
+        </div>
       </header>
 
       <form
@@ -109,9 +113,16 @@ import { connect, brand } from '../data/site.js';
   .cnpage__back:hover { color: var(--ink); }
 
   .cnpage__head { padding-block: clamp(2.5rem, 1.5rem + 3vw, 4rem) 0; }
-  .cnpage__title { font-size: var(--t-h2); margin-top: var(--s-3); max-width: 20ch; }
-  .cnpage__subhead { margin-top: var(--s-4); font-size: var(--t-lead); color: var(--ink-2); }
+  .cnpage__title {
+    font-size: var(--t-display);
+    line-height: 1.03;
+    letter-spacing: -0.028em;
+    margin-top: var(--s-5);
+    max-width: 18ch;
+  }
+  .cnpage__subhead { margin-top: var(--s-6); font-size: var(--t-lead); line-height: 1.55; color: var(--ink-2); max-width: 62ch; }
   .cnpage__body { margin-top: var(--s-4); color: var(--ink-2); max-width: 62ch; }
+  .cnpage__hero-cta { margin-top: var(--s-7); }
 
   /* ── Formulario ────────────────────────────────────────────────────── */
   .cnform {

@@ -597,6 +597,7 @@ export const connect = {
   subhead:
     'Si conoces gente que necesita esto, te pagamos por conectarlos con nosotros. Sin vender tú, sin dar la cara técnica — solo conectar.',
   body: 'No es venta en frío. Es identificar cuando alguien de tu red tiene el problema que resolvemos, y ponerlos en contacto. Tú te llevas comisión; nosotros hacemos el resto.',
+  ctaHero: 'Regístrate y obtén tu enlace de referido',
   cta: 'Registrarme',
   form: {
     firstName: 'Nombre',
