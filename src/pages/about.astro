@@ -1,0 +1,114 @@
+---
+/* /about — About Us, enlazada desde el footer ("Quiénes somos"). Ver
+   docs/TEMP-Instrucciones-Dev-About-y-Disclaimer.md, sección 1. Hero
+   reutiliza el componente compartido; el resto (historia, fundador,
+   valores, cierre) es markup propio de esta página. */
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import { about, brand } from '../data/site.js';
+---
+
+<Base title={`Quiénes somos — ${brand.name}`} description={about.hero.subhead}>
+  <Hero hero={about.hero} />
+
+  <section class="ab-story section section--sunk section--line" aria-labelledby="ab-story-title">
+    <div class="container container--narrow">
+      <h2 class="ab-story__title" id="ab-story-title">{about.story.title}</h2>
+      <div class="ab-story__text">
+        {about.story.paragraphs.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="ab-founder section section--line" aria-label="Fundador">
+    <div class="container container--narrow">
+      <blockquote class="ab-founder__quote">
+        <p>“{about.founder.quote}”</p>
+      </blockquote>
+      <p class="ab-founder__byline">
+        <strong>{about.founder.name}</strong> — {about.founder.role}
+      </p>
+    </div>
+  </section>
+
+  <section class="ab-values section section--sunk section--line" aria-labelledby="ab-values-title">
+    <div class="container container--narrow">
+      <h2 class="ab-values__title" id="ab-values-title">{about.values.title}</h2>
+      <div class="ab-values__grid">
+        {about.values.items.map((item) => (
+          <div class="ab-values__item">
+            <h3 class="ab-values__item-title">{item.title}</h3>
+            <p class="ab-values__item-body">{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="ab-closing section section--line" aria-label="Cierre">
+    <div class="container container--narrow">
+      <div class="ab-closing__inner">
+        <h2 class="ab-closing__title">{about.closing.title}</h2>
+        <p class="ab-closing__body">{about.closing.body}</p>
+        <a
+          class="btn btn--lg"
+          href={about.closing.cta.href}
+          data-booking={about.closing.cta.booking ? '' : undefined}
+          target="_blank"
+          rel="noopener"
+          data-cta="about-cierre"
+        >{about.closing.cta.label}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ab-story__title,
+  .ab-values__title { font-size: var(--t-h2); line-height: 1.15; max-width: 24ch; }
+
+  .ab-story__text {
+    margin-top: clamp(1.75rem, 1rem + 2vw, 2.5rem);
+    display: grid;
+    gap: var(--s-4);
+    color: var(--ink-2);
+    max-width: 62ch;
+  }
+  .ab-story__text p:last-child { color: var(--ink); }
+
+  .ab-founder__quote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1.4rem, 1.1rem + 1.5vw, 2rem);
+    line-height: 1.4;
+    letter-spacing: var(--ls-display);
+    color: var(--ink);
+    max-width: 52ch;
+  }
+  .ab-founder__byline { margin-top: var(--s-5); font-size: var(--t-sm); color: var(--ink-3); }
+  .ab-founder__byline strong { color: var(--ink); font-weight: 600; }
+
+  .ab-values__grid {
+    margin-top: clamp(2rem, 1rem + 3vw, 3rem);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.75rem, 1rem + 2vw, 2.5rem);
+  }
+  @media (max-width: 700px) {
+    .ab-values__grid { grid-template-columns: 1fr; }
+  }
+  .ab-values__item-title { font-size: 1.05rem; font-weight: 600; margin-bottom: var(--s-2); }
+  .ab-values__item-body { color: var(--ink-2); }
+
+  .ab-closing__inner { text-align: center; }
+  .ab-closing__title {
+    font-size: clamp(1.7rem, 1.25rem + 2vw, 2.4rem);
+    line-height: 1.15;
+    letter-spacing: var(--ls-display);
+    max-width: 32ch;
+    margin-inline: auto;
+  }
+  .ab-closing__body { margin-top: var(--s-4); color: var(--ink-2); max-width: 52ch; margin-inline: auto; }
+  .ab-closing__inner .btn { margin-top: var(--s-6); }
+</style>

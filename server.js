@@ -183,7 +183,7 @@ async function sendReferralEmail({ to, firstName, code, links }) {
       subject: 'Tus enlaces de referido de 9naŭ Connect',
       html: `
         <p>Hola ${firstName},</p>
-        <p>Tu código es <strong>${code}</strong>. Ganas 1/6 del valor de cada proyecto
+        <p>Tu código es <strong>${code}</strong>. Ganas comisión por cada proyecto
         que cierres a través de tus enlaces:</p>
         <ul>${linksHtml}</ul>
         <p>— 9naŭ</p>

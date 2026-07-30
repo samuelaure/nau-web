@@ -1,14 +1,14 @@
 ---
-/* Área de Recursos — para referidores, enlazada desde /connect ("Qué
-   incluye el programa", punto 04) y desde cada página de servicio
-   (ConnectServiceInfo.astro). Sin login. No lleva noindex porque sí está
-   enlazada desde una página pública (/connect) — ver
-   docs/TEMP-Instrucciones-Dev-Connect-Expansion.md, sección 3. */
+/* Área de Recursos — sólo para referidores: se llega desde el email/
+   confirmación de registro y desde cada página de servicio
+   (ConnectServiceInfo.astro). Ya no se enlaza desde la landing pública de
+   /connect, así que lleva `noindex` igual que las 7 páginas de servicio —
+   ver docs/TEMP-Instrucciones-Dev-Connect-Expansion.md, sección 3. */
 import Base from '../../layouts/Base.astro';
 import { connectResources, brand } from '../../data/site.js';
 ---
 
-<Base title={`${connectResources.title} — Connect — ${brand.name}`} description={connectResources.title}>
+<Base title={`${connectResources.title} — Connect — ${brand.name}`} description={connectResources.title} noindex>
   <div class="cnres">
     <div class="container container--narrow">
       <p class="eyebrow">{connectResources.eyebrow}</p>

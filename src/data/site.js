@@ -598,6 +598,85 @@ export const contact = {
   },
 };
 
+/* ──────────────────────────── About Us — /about ──────────────────────────
+   Enlazada desde el footer como "Quiénes somos". Sin cifras ni resultados
+   numéricos inventados — mismo criterio ya aplicado al retirar el trust
+   badge de "10+ años sirviendo a..." del Hero de home (ver
+   docs/TEMP-Instrucciones-Dev-About-y-Disclaimer.md). */
+export const about = {
+  hero: {
+    eyebrow: 'Quiénes somos',
+    headline: 'Somos 9naŭ — tu socio de crecimiento tecnológico',
+    subhead:
+      'Ayudamos a negocios a dejar de perder ventas por falta de sistema, y a dejar de pagar por tecnología que nunca usan. Sin humo, sin promesas vacías — solo diagnóstico, ejecución y acompañamiento real.',
+    cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
+  },
+  story: {
+    title: 'La historia detrás de 9naŭ',
+    paragraphs: [
+      '9naŭ nació de una frustración — la de ver, una y otra vez, el mismo patrón: negocios que compran una automatización, un sitio web o una integración, y terminan sin usarla. No porque la herramienta fuera mala, sino porque nadie se detuvo a entender el negocio antes de venderle algo.',
+      'Después de ver demasiados negocios pagar por soluciones que nunca resolvieron nada, decidimos construir algo distinto.',
+      'Hoy, 9naŭ es un equipo enfocado en tecnología y crecimiento que trata cada proyecto como si fuera propio. Diagnosticamos antes de proponer, y no consideramos terminado un trabajo hasta que el sistema está realmente en uso — no solo entregado.',
+      'Porque tu resultado es, literalmente, el nuestro.',
+    ],
+  },
+  founder: {
+    quote:
+      'Creo que todo negocio merece tecnología que realmente funcione para él — que no le quede grande ni que le sobre. Fundé 9naŭ después de más de 10 años moviéndome entre tecnología, negocios, ventas y comunicación, viendo el mismo error repetirse una y otra vez: implementar antes de entender. Mi misión es simple — que ningún cliente vuelva a pagar por algo que no usa.',
+    name: 'Samuel',
+    role: 'Fundador',
+  },
+  values: {
+    title: 'Nuestros valores',
+    items: [
+      {
+        title: 'Diagnóstico primero',
+        body: 'No proponemos nada sin entender el negocio primero. Ninguna herramienta corrige un proceso mal diseñado.',
+      },
+      {
+        title: 'Compromiso real',
+        body: 'No desaparecemos después de la entrega. Un sistema nuevo implica hábitos nuevos, y nos quedamos hasta que el cambio se sostiene.',
+      },
+      {
+        title: 'Ejecución ágil',
+        body: 'Sistemas simples, sin exceso. Construimos rápido y sin fricciones innecesarias.',
+      },
+      {
+        title: 'Transparencia sin cajas negras',
+        body: 'Sabes qué estamos haciendo, por qué, y qué esperar en cada paso — sin letra pequeña.',
+      },
+    ],
+  },
+  closing: {
+    title: '¿Listo para trabajar con un equipo al que sí le importa?',
+    body: 'Empieza con un diagnóstico y hablemos de cómo podemos ayudar a tu negocio a crecer.',
+    cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
+  },
+};
+
+/* Versión corta en /connect (sección 2 del documento) — entre el Hero y
+   "Qué incluye el programa", enlaza a /about para quien quiera más
+   detalle. */
+export const connectAbout = {
+  eyebrow: 'Quién está detrás',
+  title: 'Vas a referir el trabajo de un equipo real, no una promesa vacía',
+  body: '9naŭ está liderado por Samuel, fundador con más de 10 años entre tecnología, negocios, ventas y comunicación. Cada servicio que refieres pasa por el mismo estándar: diagnóstico antes de vender, y acompañamiento hasta que el cliente lo use de verdad.',
+  linkLabel: 'Conoce más sobre nosotros',
+  href: '/about',
+};
+
+/* Descargo de responsabilidad sobre ingresos (sección 3 del documento) —
+   en /connect, justo debajo del formulario. Sin banner de "borrador
+   pendiente de revisión legal": esta pieza se publica tal cual. */
+export const connectDisclaimer = {
+  title: 'Descargo de responsabilidad sobre ingresos',
+  paragraphs: [
+    'La comisión que puedes ganar en el programa 9naŭ Connect varía según el servicio referido y las condiciones acordadas para cada caso — no existe un porcentaje único ni garantizado para todos los referidos. Las cifras o ejemplos que puedan mencionarse en este sitio son ilustrativos, no una promesa de ingreso.',
+    'No garantizamos un monto mínimo de ganancias, una cantidad de referidos, ni un tiempo determinado para generar tu primera comisión. Los resultados dependen enteramente de tu propio esfuerzo, tu red de contactos y factores fuera de nuestro control. El desempeño de otros referidores no es indicativo de lo que tú puedas obtener.',
+    'Participar en el programa es gratuito y no requiere ninguna compra ni inversión inicial.',
+  ],
+};
+
 /* ─────────────────────────── 9naŭ Connect — /connect ────────────────────
    Programa de referidos: registro + código propio + enlaces listos para
    compartir, todo en la misma página, sin cuenta ni sesión (MVP, ver
@@ -628,7 +707,7 @@ export const connect = {
   },
   confirmation: {
     title: '¡Listo! Estos son tus enlaces',
-    body: 'Ganas 1/6 del valor de cada proyecto que cierres a través de tus enlaces. Te los enviamos también por email.',
+    body: 'Ganas comisión por cada proyecto que cierres a través de tus enlaces. Te los enviamos también por email.',
     copy: 'Copiar',
     copied: 'Copiado',
     moreInfo: 'Más información',
@@ -641,23 +720,23 @@ export const connect = {
     items: [
       {
         index: '01',
-        title: 'Información de cada servicio, lista para compartir.',
-        body: 'Cada servicio tiene su propia página con lo que es y en qué términos explicarlo — no necesitas saber de tecnología para venderlo.',
+        title: 'Tu propio código de referido.',
+        body: 'Cada venta que cierres queda identificada como tuya — de ahí salen tus enlaces, uno por cada servicio y uno general.',
       },
       {
         index: '02',
-        title: 'Tu enlace de referido, para cada servicio y para el general.',
-        body: 'Vinculado a ti desde el momento en que lo compartes.',
+        title: 'Qué es cada servicio y qué problema resuelve.',
+        body: 'Para que puedas explicárselo con claridad a quien refieras, sin necesidad de saber de tecnología.',
       },
       {
         index: '03',
-        title: 'El mercado de cada servicio.',
-        body: 'Qué tipo de negocio o persona suele necesitarlo, para que sepas a quién presentárselo.',
+        title: 'A quién le sirve cada servicio.',
+        body: 'Para que sepas exactamente a quién presentárselo.',
       },
       {
         index: '04',
         title: 'Guías para conseguir a quién referir.',
-        body: 'Un área de recursos con los primeros pasos para encontrar tu primera venta.',
+        body: 'Un área de recursos con los primeros pasos para encontrar tu primera o tu décima venta.',
       },
     ],
   },
@@ -665,7 +744,7 @@ export const connect = {
   faq: [
     {
       q: '¿Cómo y cuándo cobro mi comisión?',
-      a: 'Ganas 1/6 del valor de cada proyecto cerrado a través de tus enlaces. Para retirar, necesitas verificarte primero — puedes hacerlo en cualquier momento agendando una llamada breve.',
+      a: 'Ganas comisión por cada proyecto cerrado a través de tus enlaces — el porcentaje varía según el servicio y el acuerdo. Para retirar, necesitas verificarte primero — puedes hacerlo en cualquier momento agendando una llamada breve.',
     },
     {
       q: '¿Necesito experiencia en ventas o en tecnología?',
@@ -800,6 +879,7 @@ export const footer = {
     {
       title: 'Agencia',
       links: [
+        { label: 'Quiénes somos', href: '/about' },
         { label: 'White-label', href: services.find((s) => s.id === 'whitelabel').href },
         { label: connectNav.label, href: connectNav.href },
         { label: 'Contacto', href: '/contacto' },

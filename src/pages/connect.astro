@@ -5,7 +5,8 @@
    referidor (login, balance) es una fase posterior, fuera de alcance aquí. */
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
-import { connect, connectResources, brand } from '../data/site.js';
+import { connect, connectAbout, connectDisclaimer, brand } from '../data/site.js';
+import { icon } from '../lib/icons.js';
 ---
 
 <Base title={`Connect — ${brand.name}`} description={connect.subhead} bare>
@@ -27,6 +28,15 @@ import { connect, connectResources, brand } from '../data/site.js';
         </div>
       </header>
 
+      {/* Entre el Hero y "Qué incluye el programa" — ver
+         docs/TEMP-Instrucciones-Dev-About-y-Disclaimer.md, sección 2. */}
+      <section class="cnabout" aria-labelledby="cnabout-title">
+        <p class="eyebrow">{connectAbout.eyebrow}</p>
+        <h2 class="cnabout__title" id="cnabout-title">{connectAbout.title}</h2>
+        <p class="cnabout__body">{connectAbout.body}</p>
+        <a class="link" href={connectAbout.href}>{connectAbout.linkLabel} →</a>
+      </section>
+
       {/* Entre el hero y el formulario — ver
          docs/TEMP-Instrucciones-Dev-Connect-Expansion.md, sección 1.1. */}
       <section class="cnincludes" aria-labelledby="cnincludes-title">
@@ -36,13 +46,7 @@ import { connect, connectResources, brand } from '../data/site.js';
             <div class="cnincludes__item">
               <span class="index cnincludes__index">{item.index}</span>
               <h3 class="cnincludes__item-title">{item.title}</h3>
-              <p class="cnincludes__item-body">
-                {item.index === '04' ? (
-                  <>
-                    Un <a class="link" href={connectResources.href}>área de recursos</a> con los primeros pasos para encontrar tu primera venta.
-                  </>
-                ) : item.body}
-              </p>
+              <p class="cnincludes__item-body">{item.body}</p>
             </div>
           ))}
         </div>
@@ -108,6 +112,13 @@ import { connect, connectResources, brand } from '../data/site.js';
         <p class="cnform__error" data-connect-error hidden>{connect.form.error}</p>
       </form>
 
+      {/* Justo debajo del formulario, sin banner de borrador — ver
+         docs/TEMP-Instrucciones-Dev-About-y-Disclaimer.md, sección 3. */}
+      <aside class="cndisclaimer" aria-labelledby="cndisclaimer-title">
+        <h2 class="cndisclaimer__title" id="cndisclaimer-title">{connectDisclaimer.title}</h2>
+        {connectDisclaimer.paragraphs.map((p) => <p class="cndisclaimer__body">{p}</p>)}
+      </aside>
+
       <div
         class="cnconfirm"
         data-connect-confirmation
@@ -121,17 +132,21 @@ import { connect, connectResources, brand } from '../data/site.js';
         <ul class="connect-links" data-links-list></ul>
       </div>
 
-      {/* Después del formulario/confirmación — sección 1.2 del documento. */}
+      {/* Después del formulario/confirmación — sección 1.2 del documento.
+         <details>/<summary> nativos: acordeón accesible y sin JS. */}
       <section class="cnfaq" aria-labelledby="cnfaq-title">
         <h2 class="cnfaq__title" id="cnfaq-title">Preguntas frecuentes</h2>
-        <dl class="cnfaq__list">
+        <div class="cnfaq__list">
           {connect.faq.map((item) => (
-            <div class="cnfaq__item">
-              <dt class="cnfaq__q">{item.q}</dt>
-              <dd class="cnfaq__a">{item.a}</dd>
-            </div>
+            <details class="cnfaq__item">
+              <summary class="cnfaq__q">
+                {item.q}
+                <span class="cnfaq__chevron" set:html={icon('chevron', 18)} />
+              </summary>
+              <p class="cnfaq__a">{item.a}</p>
+            </details>
           ))}
-        </dl>
+        </div>
       </section>
     </div>
   </div>
@@ -162,6 +177,24 @@ import { connect, connectResources, brand } from '../data/site.js';
   .cnpage__subhead { margin-top: var(--s-6); font-size: var(--t-lead); line-height: 1.55; color: var(--ink-2); max-width: 62ch; }
   .cnpage__body { margin-top: var(--s-4); color: var(--ink-2); max-width: 62ch; }
   .cnpage__hero-cta { margin-top: var(--s-7); }
+
+  /* ── Quién está detrás ────────────────────────────────────────────────── */
+  .cnabout {
+    margin-top: clamp(3rem, 1.5rem + 5vw, 5rem);
+    padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+  }
+  .cnabout__title {
+    font-size: 1.3rem;
+    font-family: var(--font-display);
+    letter-spacing: var(--ls-display);
+    margin-top: var(--s-3);
+    max-width: 32ch;
+  }
+  .cnabout__body { margin-top: var(--s-4); color: var(--ink-2); max-width: 62ch; }
+  .cnabout .link { display: inline-block; margin-top: var(--s-5); }
 
   /* ── Qué incluye el programa ─────────────────────────────────────────── */
   .cnincludes {
@@ -219,6 +252,17 @@ import { connect, connectResources, brand } from '../data/site.js';
 
   .cnform__error { font-size: var(--t-sm); color: #b3432e; }
 
+  /* ── Descargo de responsabilidad sobre ingresos ──────────────────────── */
+  .cndisclaimer {
+    margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+    padding-top: clamp(1.5rem, 1rem + 2vw, 2rem);
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: var(--s-3);
+  }
+  .cndisclaimer__title { font-size: var(--t-xs); font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: var(--ls-caps); }
+  .cndisclaimer__body { font-size: var(--t-xs); line-height: 1.6; color: var(--ink-4); max-width: 68ch; margin: 0; }
+
   /* ── Confirmación ──────────────────────────────────────────────────── */
   .cnconfirm { margin-top: clamp(2.5rem, 1.5rem + 4vw, 4rem); }
   .cnconfirm__title { font-size: var(--t-h2); }
@@ -273,9 +317,46 @@ import { connect, connectResources, brand } from '../data/site.js';
     padding-top: clamp(2rem, 1.3rem + 2vw, 3rem);
     border-top: 1px solid var(--line);
   }
-  .cnfaq__title { font-size: var(--t-h2); }
-  .cnfaq__list { margin: clamp(2rem, 1rem + 3vw, 3rem) 0 0; display: grid; gap: var(--s-6); }
-  .cnfaq__item { max-width: 62ch; }
-  .cnfaq__q { font-weight: 600; margin-bottom: var(--s-2); }
-  .cnfaq__a { margin: 0; color: var(--ink-2); }
+  .cnfaq__title { font-size: var(--t-h2); text-align: center; }
+
+  .cnfaq__list {
+    margin: clamp(2rem, 1rem + 3vw, 3rem) auto 0;
+    max-width: 62ch;
+    display: grid;
+    gap: var(--s-3);
+  }
+
+  .cnfaq__item {
+    background: var(--paper-card);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 0 var(--s-5);
+  }
+
+  .cnfaq__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding-block: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+  .cnfaq__q::-webkit-details-marker { display: none; }
+
+  .cnfaq__chevron {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    color: var(--ink-4);
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+  .cnfaq__item[open] .cnfaq__chevron { transform: rotate(180deg); }
+
+  .cnfaq__a {
+    margin: 0;
+    padding-bottom: 1.05rem;
+    color: var(--ink-2);
+  }
 </style>
