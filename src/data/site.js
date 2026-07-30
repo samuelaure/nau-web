@@ -631,7 +631,152 @@ export const connect = {
     body: 'Ganas 1/6 del valor de cada proyecto que cierres a través de tus enlaces. Te los enviamos también por email.',
     copy: 'Copiar',
     copied: 'Copiado',
+    moreInfo: 'Más información',
   },
+  /* Entre el hero y el formulario (ver
+     docs/TEMP-Instrucciones-Dev-Connect-Expansion.md, sección 1.1). El
+     punto 04 enlaza al Área de Recursos (connectResources.href). */
+  programIncludes: {
+    title: 'Qué incluye el programa',
+    items: [
+      {
+        index: '01',
+        title: 'Información de cada servicio, lista para compartir.',
+        body: 'Cada servicio tiene su propia página con lo que es y en qué términos explicarlo — no necesitas saber de tecnología para venderlo.',
+      },
+      {
+        index: '02',
+        title: 'Tu enlace de referido, para cada servicio y para el general.',
+        body: 'Vinculado a ti desde el momento en que lo compartes.',
+      },
+      {
+        index: '03',
+        title: 'El mercado de cada servicio.',
+        body: 'Qué tipo de negocio o persona suele necesitarlo, para que sepas a quién presentárselo.',
+      },
+      {
+        index: '04',
+        title: 'Guías para conseguir a quién referir.',
+        body: 'Un área de recursos con los primeros pasos para encontrar tu primera venta.',
+      },
+    ],
+  },
+  /* Después del formulario/confirmación (sección 1.2 del documento). */
+  faq: [
+    {
+      q: '¿Cómo y cuándo cobro mi comisión?',
+      a: 'Ganas 1/6 del valor de cada proyecto cerrado a través de tus enlaces. Para retirar, necesitas verificarte primero — puedes hacerlo en cualquier momento agendando una llamada breve.',
+    },
+    {
+      q: '¿Necesito experiencia en ventas o en tecnología?',
+      a: 'No. Solo necesitas identificar quién podría necesitar el servicio y compartir tu enlace.',
+    },
+    {
+      q: '¿Cómo sé si una venta quedó atribuida a mí?',
+      a: 'En cuanto la persona usa tu enlace y contacta con nosotros, queda vinculada a ti.',
+    },
+    {
+      q: '¿Puedo referir más de un servicio?',
+      a: 'Sí — tienes un enlace por cada servicio y uno general.',
+    },
+    {
+      q: '¿Tiene algún costo unirme al programa?',
+      a: 'No, el registro es gratuito.',
+    },
+  ],
+};
+
+/* ───────────── Páginas de servicio para referidores — /connect/[servicio] ──
+   Ocultas al público (sin enlaces en header/footer/menús, noindex): se llega
+   sólo desde el email de confirmación, la pantalla de confirmación en vivo, o
+   el Área de Recursos. No incluye White-label (no es parte del portafolio de
+   Connect) ni Consultoría IA (fuera de esta ronda — ver documento, sección
+   6). Mismos slugs que las páginas públicas de servicio. */
+export const connectServiceInfo = {
+  automatizacion: {
+    what: 'Construimos sistemas que hacen solas las tareas repetitivas de un negocio: confirmaciones, seguimientos, entrada de datos, avisos. Usamos n8n, Make o desarrollo a medida, según lo que el negocio necesite.',
+    market: 'Dueños de negocio que repiten la misma tarea manual muchas veces por semana. Equipos pequeños sin nadie dedicado a "operaciones". Negocios que ya usan varias herramientas, pero desconectadas entre sí.',
+    faq: [
+      { q: '¿Qué tan técnico tengo que ser para explicar esto?', a: 'No hace falta nada — con esta descripción alcanza. La parte técnica la resolvemos nosotros en la conversación con el cliente.' },
+      { q: '¿Sirve para cualquier tipo de negocio?', a: 'Sirve para cualquiera que repita tareas manuales con frecuencia — el rubro no importa tanto como la repetición.' },
+    ],
+  },
+  web: {
+    what: 'Diseñamos y construimos sitios web pensados para generar una acción concreta — que te escriban, llamen o reserven — no solo para verse bien.',
+    market: 'Negocios sin sitio web propio. Negocios con un sitio viejo, lento, o que ya no representa lo que hacen hoy. Cualquiera que dependa de que lo encuentren online para vender.',
+    faq: [
+      { q: '¿Y si el negocio ya tiene web?', a: 'También aplica — muchas veces el problema no es no tener sitio, sino tener uno que no convierte.' },
+    ],
+  },
+  'seo-local': {
+    what: 'Trabajamos la ficha de Google del negocio y su posicionamiento local para que aparezca cuando alguien busca cerca de su zona.',
+    market: 'Negocios con ubicación física o zona de servicio — tiendas, clínicas, talleres, restaurantes, oficios. Cualquiera que dependa de clientes de su ciudad o barrio.',
+    faq: [
+      { q: '¿Aplica a negocios 100% online?', a: 'No — este servicio es específico para negocios con presencia física o zona de servicio definida.' },
+    ],
+  },
+  'migracion-de-plataforma': {
+    what: 'Migramos negocios de plataformas caras tipo Kajabi a infraestructura propia, manteniendo todo funcionando igual, pero pagando mucho menos cada mes.',
+    market: 'Creadores de cursos, infoproductores, cualquier negocio digital pagando una cuota mensual alta por una plataforma todo-en-uno.',
+    faq: [
+      { q: '¿Cómo sé si alguien paga de más por su plataforma?', a: 'Si paga una mensualidad fija por una suite todo-en-uno (cursos, membresías, comunidad), probablemente aplica.' },
+    ],
+  },
+  redes: {
+    what: 'Gestionamos las redes sociales de un negocio de forma constante — contenido, calendario, publicación — para que no desaparezcan entre publicación y publicación.',
+    market: 'Negocios que empezaron sus redes y las abandonaron. Negocios que saben que necesitan presencia, pero no tienen tiempo de sostenerla.',
+    faq: [
+      { q: '¿Cada cuánto publican?', a: 'Se define con cada cliente según el plan acordado.' },
+    ],
+  },
+  mantenimiento: {
+    what: 'Damos soporte y mantenimiento continuo a sitios, sistemas y automatizaciones que ya están funcionando — revisamos, actualizamos y resolvemos antes de que algo falle.',
+    market: 'Cualquier negocio con un sitio, sistema o automatización ya en marcha (nuestro o de otro proveedor) que no tiene quién lo cuide.',
+    faq: [
+      { q: '¿Solo cubre lo que ustedes construyeron?', a: 'No — también damos soporte a sistemas existentes, con una revisión inicial previa.' },
+    ],
+  },
+  consultas: {
+    what: 'Montamos el sistema completo para que un profesional atienda a distancia — agenda, pagos y videoconsulta funcionando como un solo flujo.',
+    market: 'Profesionales independientes — médicos, terapeutas, abogados, consultores — que quieren atender a distancia, o ya lo hacen con herramientas sueltas y desordenadas.',
+    faq: [
+      { q: '¿Sirve para cualquier profesión?', a: 'Aplica a cualquier profesional que atienda por citas y quiera (o ya intente) hacerlo a distancia.' },
+    ],
+  },
+};
+
+/* Copy común de las páginas /connect/[servicio] (título/CTA hacia el Área de
+   Recursos) — el contenido específico de cada una vive en
+   connectServiceInfo. */
+export const connectServicePage = {
+  kicker: 'Para referidores',
+  whatTitle: 'Qué es',
+  marketTitle: 'A quién se lo puedes ofrecer',
+  faqTitle: 'Preguntas frecuentes',
+  resourcesCta: {
+    title: '¿Ya tienes a quién ofrecérselo?',
+    body: 'El Área de Recursos tiene los primeros pasos para encontrar tu primera venta.',
+    label: 'Ir al Área de Recursos',
+  },
+};
+
+/* ───────────── Área de Recursos — /connect/recursos ─────────────────────── */
+export const connectResources = {
+  href: '/connect/recursos',
+  eyebrow: 'Para referidores',
+  title: 'Primeros pasos para tu primera venta',
+  steps: [
+    {
+      index: '01',
+      title: 'Elige un servicio.',
+      body: 'Antes de compartir nada, elige un servicio del catálogo y entra a su página de información (la recibiste en tu correo de confirmación). Ahí verás de qué se trata y qué tipo de negocio o persona suele necesitarlo.',
+    },
+    {
+      index: '02',
+      title: 'Dónde conseguir personas a quién referir.',
+      body: 'Empieza por tu propia red de contactos: familia, amigos, conocidos. Piensa en quién de tu círculo tiene un negocio o una necesidad que encaje con el perfil del servicio que elegiste, y ofréceselo directamente.',
+    },
+  ],
 };
 
 /* ──────────────────────────────── FOOTER ────────────────────────────────── */

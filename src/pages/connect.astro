@@ -5,7 +5,7 @@
    referidor (login, balance) es una fase posterior, fuera de alcance aquí. */
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
-import { connect, brand } from '../data/site.js';
+import { connect, connectResources, brand } from '../data/site.js';
 ---
 
 <Base title={`Connect — ${brand.name}`} description={connect.subhead} bare>
@@ -26,6 +26,27 @@ import { connect, brand } from '../data/site.js';
           <a class="btn btn--lg" href="#connect-form">{connect.ctaHero}</a>
         </div>
       </header>
+
+      {/* Entre el hero y el formulario — ver
+         docs/TEMP-Instrucciones-Dev-Connect-Expansion.md, sección 1.1. */}
+      <section class="cnincludes" aria-labelledby="cnincludes-title">
+        <h2 class="cnincludes__title" id="cnincludes-title">{connect.programIncludes.title}</h2>
+        <div class="cnincludes__grid">
+          {connect.programIncludes.items.map((item) => (
+            <div class="cnincludes__item">
+              <span class="index cnincludes__index">{item.index}</span>
+              <h3 class="cnincludes__item-title">{item.title}</h3>
+              <p class="cnincludes__item-body">
+                {item.index === '04' ? (
+                  <>
+                    Un <a class="link" href={connectResources.href}>área de recursos</a> con los primeros pasos para encontrar tu primera venta.
+                  </>
+                ) : item.body}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* Sin `novalidate`, a propósito: los cinco campos son obligatorios
          para registrarse (nombre, apellido, email, WhatsApp, código) y el
@@ -92,12 +113,26 @@ import { connect, brand } from '../data/site.js';
         data-connect-confirmation
         data-copy-label={connect.confirmation.copy}
         data-copied-label={connect.confirmation.copied}
+        data-more-info-label={connect.confirmation.moreInfo}
         hidden
       >
         <h2 class="cnconfirm__title">{connect.confirmation.title}</h2>
         <p class="cnconfirm__body">{connect.confirmation.body}</p>
         <ul class="connect-links" data-links-list></ul>
       </div>
+
+      {/* Después del formulario/confirmación — sección 1.2 del documento. */}
+      <section class="cnfaq" aria-labelledby="cnfaq-title">
+        <h2 class="cnfaq__title" id="cnfaq-title">Preguntas frecuentes</h2>
+        <dl class="cnfaq__list">
+          {connect.faq.map((item) => (
+            <div class="cnfaq__item">
+              <dt class="cnfaq__q">{item.q}</dt>
+              <dd class="cnfaq__a">{item.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
     </div>
   </div>
 </Base>
@@ -127,6 +162,26 @@ import { connect, brand } from '../data/site.js';
   .cnpage__subhead { margin-top: var(--s-6); font-size: var(--t-lead); line-height: 1.55; color: var(--ink-2); max-width: 62ch; }
   .cnpage__body { margin-top: var(--s-4); color: var(--ink-2); max-width: 62ch; }
   .cnpage__hero-cta { margin-top: var(--s-7); }
+
+  /* ── Qué incluye el programa ─────────────────────────────────────────── */
+  .cnincludes {
+    margin-top: clamp(3rem, 1.5rem + 5vw, 5rem);
+    padding-top: clamp(2rem, 1.3rem + 2vw, 3rem);
+    border-top: 1px solid var(--line);
+  }
+  .cnincludes__title { font-size: var(--t-h2); line-height: 1.15; max-width: 20ch; }
+  .cnincludes__grid {
+    margin-top: clamp(2rem, 1rem + 3vw, 3rem);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.75rem, 1rem + 2vw, 2.5rem);
+  }
+  @media (max-width: 700px) {
+    .cnincludes__grid { grid-template-columns: 1fr; }
+  }
+  .cnincludes__index { display: block; margin-bottom: var(--s-3); }
+  .cnincludes__item-title { font-size: 1.05rem; font-weight: 600; margin-bottom: var(--s-2); }
+  .cnincludes__item-body { color: var(--ink-2); }
 
   /* ── Formulario ────────────────────────────────────────────────────── */
   .cnform {
@@ -182,7 +237,7 @@ import { connect, brand } from '../data/site.js';
   :global(.connect-links__item) {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    flex-wrap: wrap;
     gap: var(--s-4);
     padding: 0.9rem 1.1rem;
     background: var(--paper-card);
@@ -190,6 +245,7 @@ import { connect, brand } from '../data/site.js';
     border-radius: var(--r-md);
   }
   :global(.connect-links__url) {
+    flex: 1 1 auto;
     font-size: var(--t-sm);
     color: var(--ink);
     text-decoration: none;
@@ -201,4 +257,25 @@ import { connect, brand } from '../data/site.js';
     font-size: var(--t-xs);
     padding: 0.45rem 0.9rem;
   }
+  :global(.connect-links__more) {
+    flex: 0 0 auto;
+    font-size: var(--t-xs);
+    color: var(--ink-3);
+    text-decoration: none;
+    padding: 0.45rem 0.4rem;
+    white-space: nowrap;
+  }
+  :global(.connect-links__more:hover) { color: var(--pine); }
+
+  /* ── FAQ ───────────────────────────────────────────────────────────── */
+  .cnfaq {
+    margin-top: clamp(3rem, 1.5rem + 5vw, 5rem);
+    padding-top: clamp(2rem, 1.3rem + 2vw, 3rem);
+    border-top: 1px solid var(--line);
+  }
+  .cnfaq__title { font-size: var(--t-h2); }
+  .cnfaq__list { margin: clamp(2rem, 1rem + 3vw, 3rem) 0 0; display: grid; gap: var(--s-6); }
+  .cnfaq__item { max-width: 62ch; }
+  .cnfaq__q { font-weight: 600; margin-bottom: var(--s-2); }
+  .cnfaq__a { margin: 0; color: var(--ink-2); }
 </style>
