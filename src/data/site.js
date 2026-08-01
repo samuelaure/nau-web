@@ -414,7 +414,7 @@ export const manifestoMantenimiento = {
    "seriedad profesional" (ver docs/TEMP-Instrucciones-Dev-Consultas-
    ElProfe.md, sección 1, actualizada). */
 export const heroConsultas = {
-  eyebrow: 'Consultas por Internet',
+  eyebrow: 'Pasa Consultas por Internet',
   headline: 'Vive de lo que sabes, sin depender de un consultorio',
   subhead:
     'Llevas tiempo pensando en pasar tus consultas a internet, pero no sabes por dónde empezar. Montamos el sistema completo (agenda, pagos y videoconsulta en un solo flujo) para que puedas ejercer desde tu casa, o desde cualquier parte del mundo, bajo tus propios términos.',
@@ -423,7 +423,7 @@ export const heroConsultas = {
 
 /* Cita de refuerzo, justo debajo del Hero. */
 export const consultasQuote =
-  'Decide tu horario. Aumenta tus ingresos. Ejerce donde quieras, con un sistema que funciona, no con herramientas sueltas.';
+  'Decide tu horario, aumenta tus ingresos y ejerce donde quieras con un sistema que funciona creado para ti.';
 
 /* Bloque de confianza personal, sólo en /consultas. Va al final de la
    página, en el mismo lugar y con el mismo estilo que "Quiénes somos"
@@ -431,6 +431,7 @@ export const consultasQuote =
 export const consultasTrust = {
   title: 'Me presento',
   body: 'Soy Samuel Aure, ingeniero de software, con más de 10 años de experiencia en tecnología, negocios y comunicación. Seré el encargado de desarrollar tu sistema de consultas y acompañarte durante todo el proceso.',
+  image: { src: '/samuel-aure.jpeg', alt: 'Samuel Aure' },
 };
 
 export const manifestoConsultas = {
@@ -455,7 +456,7 @@ export const manifestoConsultas = {
     },
   ],
   prompt: {
-    title: '¿Ya intentaste armar esto solo con herramientas gratuitas?',
+    title: '¿Ya intentaste armar esto solo y usando herramientas gratuitas?',
     body: 'Sabemos cómo termina esa historia. Hagámoslo bien desde el principio.',
   },
   cta: { label: 'Empieza por un diagnóstico', href: booking.link, booking: true },
