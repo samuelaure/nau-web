@@ -22,6 +22,7 @@
 import express from 'express';
 import compression from 'compression';
 import path from 'node:path';
+import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { services, brand } from './src/data/site.js';
 
@@ -131,7 +132,7 @@ app.post('/api/contact', rateLimit({ windowMs: 60_000, max: 5 }), async (req, re
 const RESERVED_CODES = new Set([
   'legal', 'contacto', 'connect', 'consulta', 'web', 'automatizacion',
   'seo-local', 'migracion-de-plataforma', 'redes', 'mantenimiento',
-  'consultas', 'whitelabel',
+  'consultas', 'whitelabel', 'profesional',
 ]);
 
 // Slugs de servicio válidos como segundo nivel de un enlace de referido
@@ -316,6 +317,30 @@ function referralRedirectPage(code, target) {
     try { localStorage.setItem('nau.ref', JSON.stringify({ code: ${JSON.stringify(code)}, ts: Date.now() })); } catch (e) {}
     location.replace(${JSON.stringify(target)});
   </script></body></html>`;
+}
+
+/* ── Rutas de campaña ────────────────────────────────────────────────────
+   Excepciones para material de marketing con un enlace propio: sirven el
+   HTML de una página real ya existente (una sola fuente de contenido, la
+   de esa página) bajo otra URL, sin redirigir, con la atribución de un
+   referido ya inyectada. Para agregar otra: un objeto más en este arreglo. */
+const CAMPAIGN_ROUTES = [
+  { path: '/profesional', code: 'elprofe', page: 'consultas' },
+];
+
+for (const { path: routePath, code, page } of CAMPAIGN_ROUTES) {
+  let cachedHtml = null;
+  app.get(routePath, async (_req, res) => {
+    if (cachedHtml === null) {
+      cachedHtml = readFileSync(path.join(DIST, page, 'index.html'), 'utf8');
+    }
+
+    const result = await callConnectService(`/codes/${encodeURIComponent(code)}`).catch(() => null);
+    if (!result?.ok || !result.data?.exists) return res.type('html').send(cachedHtml);
+
+    const inject = `<script>try{localStorage.setItem('nau.ref',JSON.stringify({code:${JSON.stringify(code)},ts:Date.now()}));}catch(e){}</script>`;
+    res.type('html').send(cachedHtml.replace('</head>', `${inject}</head>`));
+  });
 }
 
 app.get('/:code([a-z0-9]{3,30})', async (req, res, next) => {
