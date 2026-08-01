@@ -21,13 +21,16 @@ import { about, brand, booking } from '../data/site.js';
   </section>
 
   <section class="ab-founder section section--line" aria-label="Fundador">
-    <div class="container container--narrow">
-      <blockquote class="ab-founder__quote">
-        <p>“{about.founder.quote}”</p>
-      </blockquote>
-      <p class="ab-founder__byline">
-        <strong>{about.founder.name}</strong>, {about.founder.role}
-      </p>
+    <div class="container container--narrow ab-founder__inner">
+      <img class="ab-founder__photo" src="/samuel-aure.jpeg" alt={about.founder.name} width="240" height="300" loading="lazy" />
+      <div>
+        <blockquote class="ab-founder__quote">
+          <p>“{about.founder.quote}”</p>
+        </blockquote>
+        <p class="ab-founder__byline">
+          <strong>{about.founder.name}</strong>, {about.founder.role}
+        </p>
+      </div>
     </div>
   </section>
 
@@ -79,6 +82,21 @@ import { about, brand, booking } from '../data/site.js';
   }
   .ab-story__text p:last-child { color: var(--ink); }
 
+  .ab-founder__inner {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(1.75rem, 1rem + 2vw, 3rem);
+    align-items: center;
+  }
+  .ab-founder__photo {
+    width: clamp(11rem, 6rem + 16vw, 18rem);
+    height: clamp(13.75rem, 7.5rem + 20vw, 22.5rem);
+    object-fit: cover;
+    border-radius: var(--r-lg);
+  }
+  @media (max-width: 560px) {
+    .ab-founder__inner { grid-template-columns: 1fr; justify-items: start; }
+  }
   .ab-founder__quote {
     margin: 0;
     font-family: var(--font-display);

@@ -7,7 +7,8 @@
 
    Admite `title`/`body` opcionales para reusar el mismo estilo con otro
    contenido (ver /consultas: "Me presento" en vez de "Quiénes somos", en
-   el mismo lugar donde iría este bloque).
+   el mismo lugar donde iría este bloque). `image` es opcional: sólo
+   /consultas la pasa (foto de Samuel junto al texto de "Me presento").
 
    Se usa en /connect (envuelto en su propia sección con fondo, entre el
    Hero y "Qué incluye el programa") y al final de las páginas de
@@ -16,17 +17,38 @@
    aboutBlock, no se duplica el texto en ningún lugar. */
 import { aboutBlock } from '../data/site.js';
 
-const { title = aboutBlock.title, body = aboutBlock.body } = Astro.props;
+const { title = aboutBlock.title, body = aboutBlock.body, image } = Astro.props;
 ---
 
-<div class="abblock">
-  <h2 class="abblock__title">{title}</h2>
-  <p class="abblock__body">{body}</p>
-  <a class="btn btn--ghost abblock__cta" href={aboutBlock.href}>{aboutBlock.linkLabel}</a>
+<div class:list={['abblock', { 'abblock--with-image': image }]}>
+  {image && (
+    <img class="abblock__photo" src={image.src} alt={image.alt} width="240" height="300" loading="lazy" />
+  )}
+  <div class="abblock__content">
+    <h2 class="abblock__title">{title}</h2>
+    <p class="abblock__body">{body}</p>
+    <a class="btn btn--ghost abblock__cta" href={aboutBlock.href}>{aboutBlock.linkLabel}</a>
+  </div>
 </div>
 
 <style>
   .abblock__title { font-size: var(--t-h2); line-height: 1.15; max-width: 26ch; }
   .abblock__body { margin-top: var(--s-4); color: var(--ink-2); max-width: 62ch; font-size: var(--t-lead); }
   .abblock__cta { margin-top: var(--s-6); }
+
+  .abblock--with-image {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(1.75rem, 1rem + 2vw, 3rem);
+    align-items: center;
+  }
+  .abblock__photo {
+    width: clamp(11rem, 6rem + 16vw, 18rem);
+    height: clamp(13.75rem, 7.5rem + 20vw, 22.5rem);
+    object-fit: cover;
+    border-radius: var(--r-lg);
+  }
+  @media (max-width: 560px) {
+    .abblock--with-image { grid-template-columns: 1fr; justify-items: start; }
+  }
 </style>
