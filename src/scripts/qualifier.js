@@ -23,7 +23,7 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 import { icon } from '../lib/icons.js';
-import { writeState } from './store.js';
+import { writeState, readReferral } from './store.js';
 import { track, setContext } from './analytics.js';
 import { mountInlineBooking } from './booking.js';
 
@@ -224,7 +224,7 @@ class Qualifier {
     setContext({ niche: niche.id, goal: goal.id });
     track('qualifier_complete', { niche: niche.id, goal: goal.id });
 
-    mountInlineBooking(this.resolved);
+    mountInlineBooking(this.resolved, readReferral());
 
     // Ancla visual: dejamos el calendario justo donde estaba el formulario.
     const anchorTop = this.root.getBoundingClientRect().top;

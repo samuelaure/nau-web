@@ -14,7 +14,6 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import LegalBar from '../components/LegalBar.astro';
 import CookieBanner from '../components/CookieBanner.astro';
-import BookingDialog from '../components/BookingDialog.astro';
 
 const {
   title = seo.defaultTitle,
@@ -117,7 +116,6 @@ const analyticsConfig = {
     <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
     <CookieBanner />
-    <BookingDialog />
 
     <script>
       import '../scripts/main.js';

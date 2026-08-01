@@ -1,22 +1,24 @@
 ---
-/* Cierre del cuestionario — calendario embebido in-place, sin texto: sólo el
-   calendario, tal cual.
+/* Cierre del cuestionario — formulario de Fillout embebido in-place, sin
+   texto: sólo el formulario, tal cual.
    En «/» se imprime oculto y qualifier.js lo trae desde abajo cuando el
    visitante responde las dos preguntas, ocupando exactamente el sitio del
-   formulario. El iframe de Google se inserta bajo demanda (booking.js →
-   mountInlineBooking), así que a Google no se le contacta hasta este punto.
+   formulario. El div empieza SIN los atributos `data-fillout-*`: el script
+   de embed de Fillout los lee una sola vez, de forma síncrona, al cargarse
+   (no vuelve a escanear el DOM), así que booking.js se los añade recién al
+   llegar a este punto (mountInlineBooking) e inyecta su propio script en
+   ese momento — así a Fillout no se le contacta hasta que el visitante
+   llega aquí.
 
    Es la etapa interina mientras no existen páginas de industria reales: el
    día que existan, responder llevará a una de ellas en vez de mostrar esto
    aquí mismo (ver comentario en src/pages/index.astro). */
-import { booking } from '../data/site.js';
-
 const { hidden = false } = Astro.props;
 ---
 
 <div class="rc" data-resolved-content hidden={hidden}>
   <section class="bkc">
-    <div class="bkc__frame" data-booking-inline data-embed={booking.embed}>
+    <div class="bkc__frame" data-booking-inline>
       <div class="bkc__loading" data-booking-inline-loading aria-hidden="true"></div>
     </div>
   </section>
@@ -53,8 +55,8 @@ const { hidden = false } = Astro.props;
     border-radius: var(--r-lg);
     overflow: hidden;
     box-shadow: var(--shadow-md);
-    /* Blanco, no crema: el calendario de Google usa fondo blanco para los
-       huecos de hora y el contraste con crema chirriaba. */
+    /* Blanco, no crema: el formulario usa fondo blanco y el contraste con
+       crema chirriaba. */
     background: #ffffff;
   }
 

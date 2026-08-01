@@ -8,7 +8,7 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import AboutBlock from '../components/AboutBlock.astro';
-import { heroWhitelabel, manifestoWhitelabel, whitelabel, services, brand } from '../data/site.js';
+import { heroWhitelabel, manifestoWhitelabel, whitelabel, services, brand, booking } from '../data/site.js';
 
 const title = `White-label: ${brand.name}`;
 const description =
@@ -92,7 +92,10 @@ const resellable = services.filter((s) => !['consultoria-ia', 'whitelabel'].incl
         <a
           class="btn"
           href={whitelabel.cta.href}
-          data-booking={whitelabel.cta.booking ? '' : undefined}
+          data-fillout-id={whitelabel.cta.booking ? booking.filloutId : undefined}
+          data-fillout-embed-type={whitelabel.cta.booking ? 'popup' : undefined}
+          data-fillout-dynamic-resize={whitelabel.cta.booking ? '' : undefined}
+          data-fillout-inherit-parameters={whitelabel.cta.booking ? '' : undefined}
           target="_blank"
           rel="noopener"
           data-cta="whitelabel-cierre"

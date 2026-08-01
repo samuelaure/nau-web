@@ -1,6 +1,7 @@
 ---
 /* Recibe el contenido por props: home y /consulta comparten este componente
    con textos distintos (ver src/data/site.js → heroHome / heroConsulta). */
+import { booking } from '../data/site.js';
 const { hero } = Astro.props;
 ---
 
@@ -21,7 +22,10 @@ const { hero } = Astro.props;
       <a
         class="btn btn--lg"
         href={hero.cta.href}
-        data-booking={hero.cta.booking ? '' : undefined}
+        data-fillout-id={hero.cta.booking ? booking.filloutId : undefined}
+        data-fillout-embed-type={hero.cta.booking ? 'popup' : undefined}
+        data-fillout-dynamic-resize={hero.cta.booking ? '' : undefined}
+        data-fillout-inherit-parameters={hero.cta.booking ? '' : undefined}
         target="_blank"
         rel="noopener"
         data-cta="hero"

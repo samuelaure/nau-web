@@ -2,11 +2,18 @@
 /* Footer completo — visible desde el principio en todas las páginas no
    "bare" (ver Base.astro). */
 import Logo from './Logo.astro';
-import { footer } from '../data/site.js';
+import { footer, booking } from '../data/site.js';
 
 const linkAttrs = (l) =>
   l.booking
-    ? { 'data-booking': '', target: '_blank', rel: 'noopener' }
+    ? {
+        'data-fillout-id': booking.filloutId,
+        'data-fillout-embed-type': 'popup',
+        'data-fillout-dynamic-resize': '',
+        'data-fillout-inherit-parameters': '',
+        target: '_blank',
+        rel: 'noopener',
+      }
     : l.external
       ? { target: '_blank', rel: 'noopener noreferrer' }
       : {};
@@ -20,7 +27,10 @@ const linkAttrs = (l) =>
       <a
         class="btn btn--on-deep ft__cta"
         href={footer.cta.href}
-        data-booking={footer.cta.booking ? '' : undefined}
+        data-fillout-id={footer.cta.booking ? booking.filloutId : undefined}
+        data-fillout-embed-type={footer.cta.booking ? 'popup' : undefined}
+        data-fillout-dynamic-resize={footer.cta.booking ? '' : undefined}
+        data-fillout-inherit-parameters={footer.cta.booking ? '' : undefined}
         target="_blank"
         rel="noopener"
         data-cta="footer"

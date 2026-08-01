@@ -1,94 +1,94 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   Reserva de cita — popup con iframe cargado bajo demanda
+   Reserva de cita — formulario de Fillout (popup + versión inline)
    ───────────────────────────────────────────────────────────────────────────
-   Cualquier CTA con [data-booking] abre el modal en vez de navegar. El iframe
-   de Google se inserta la PRIMERA vez que se abre y se conserva después, así
-   que a Google sólo se le contacta cuando el visitante decide reservar.
+   Cada CTA de reserva es un <a href={booking.link}> real (funciona sin JS),
+   con los atributos data-fillout-* de Fillout puestos directamente encima
+   (ver Hero.astro, Manifesto.astro, Footer.astro, Header.astro, etc.). El
+   script de Fillout (server.fillout.com/embed/v1) hace, para cada elemento
+   con data-fillout-embed-type="popup" que NO sea un <div> vacío, esto:
+   `element.onclick = onclick` — sin preventDefault(). Como nuestros CTA
+   son <a href> (para el respaldo sin JS), un click dispararía A LA VEZ el
+   popup de Fillout Y la navegación al href. Por eso interceptamos el click
+   nosotros en fase de CAPTURA (antes de que corra el onclick del objetivo,
+   que va en fase de burbuja) y llamamos preventDefault() ahí — el popup de
+   Fillout sigue abriéndose con normalidad, solo se cancela la navegación.
 
-   Sin JavaScript, esos mismos CTA son enlaces normales al calendario público
-   (target _blank), así que la reserva sigue siendo posible.
+   El código de referido se pasa como el parámetro de URL `code` que espera
+   el formulario. Fillout arma el src del iframe UNA SOLA VEZ, de forma
+   síncrona, al ejecutarse su script (no relee los atributos después), así
+   que hay que escribir `data-code` en cada disparador ANTES de inyectar
+   ese script — ver initBooking().
    ═══════════════════════════════════════════════════════════════════════════ */
 
+import { booking } from '../data/site.js';
 import { track } from './analytics.js';
-import { lockScroll, unlockScroll } from './ui.js';
 
-let dialog = null;
-let frameHost = null;
-let injected = false;
+const FILLOUT_SCRIPT_SRC = 'https://server.fillout.com/embed/v1/';
 
-export function initBooking() {
-  dialog = document.getElementById('booking-dialog');
-  if (!dialog) return;
+function loadFilloutScript() {
+  const script = document.createElement('script');
+  script.src = FILLOUT_SCRIPT_SRC;
+  document.body.appendChild(script);
+}
 
-  frameHost = dialog.querySelector('[data-booking-frame]');
+export function initBooking(referralCode) {
+  const popupTriggers = document.querySelectorAll('[data-fillout-embed-type="popup"]');
 
-  // Interceptar cualquier disparador de reserva (incluye los inyectados luego).
-  document.addEventListener('click', (e) => {
-    const trigger = e.target.closest('[data-booking]');
-    if (!trigger) return;
-    // Respetar la apertura en pestaña nueva (Ctrl/Cmd/click central).
-    if (e.metaKey || e.ctrlKey || e.button === 1) return;
-    e.preventDefault();
-    open(trigger.getAttribute('data-cta') || 'booking');
-  });
+  // Tiene que pasar ANTES de inyectar el script de Fillout: arma el iframe
+  // (con su src ya resuelto) al ejecutarse, no al hacer click.
+  if (referralCode) {
+    popupTriggers.forEach((el) => {
+      el.dataset.code = referralCode;
+    });
+  }
 
-  dialog.addEventListener('click', (e) => {
-    // Clic en el fondo (fuera del panel) cierra.
-    if (e.target === dialog) dialog.close();
-  });
-  dialog.querySelectorAll('[data-booking-close]').forEach((b) =>
-    b.addEventListener('click', () => dialog.close())
+  document.addEventListener(
+    'click',
+    (e) => {
+      const trigger = e.target.closest('[data-fillout-embed-type="popup"]');
+      if (!trigger) return;
+      // Respetar la apertura en pestaña nueva (Ctrl/Cmd/click central).
+      if (e.metaKey || e.ctrlKey || e.button === 1) return;
+      e.preventDefault();
+      track('booking_open', { source: trigger.getAttribute('data-cta') || 'booking' });
+    },
+    true // fase de captura: corre antes que el onclick que asigna Fillout
   );
 
-  // Al cerrar (Esc, fondo o botón), devolver el scroll a la página.
-  dialog.addEventListener('close', unlockScroll);
-}
-
-function open(source) {
-  if (!dialog) return;
-  ensureFrame();
-  track('booking_open', { source });
-  lockScroll();
-  if (typeof dialog.showModal === 'function') dialog.showModal();
-  else dialog.setAttribute('open', ''); // navegadores muy viejos
-}
-
-/** Inserta el iframe la primera vez; después lo reutiliza. */
-function ensureFrame() {
-  if (injected || !frameHost) return;
-  const src = dialog.getAttribute('data-embed');
-  if (!src) return;
-
-  const iframe = createCalendarFrame(src, frameHost.querySelector('[data-booking-loading]'));
-  frameHost.appendChild(iframe);
-  injected = true;
+  if (popupTriggers.length > 0) loadFilloutScript();
 }
 
 /**
- * Monta el calendario embebido EN LÍNEA (no en el popup) — lo que aparece
- * donde estaba el formulario al terminar el cuestionario. Se puede llamar
- * varias veces sin duplicar el iframe (queda marcado en el propio elemento).
+ * Monta el formulario embebido EN LÍNEA (no en el popup) — lo que aparece
+ * donde estaba el formulario al terminar el cuestionario. El div empieza sin
+ * atributos data-fillout-*; se los añadimos aquí, en el momento exacto en
+ * que el visitante llega a este punto, y se inyecta una instancia nueva del
+ * script de Fillout para que lo recoja (su escaneo del DOM es síncrono y una
+ * sola vez, no vuelve a mirar solo). Así a Fillout no se le contacta hasta
+ * este punto. Se puede llamar varias veces sin duplicar el formulario (queda
+ * marcado en el propio elemento).
  */
-export function mountInlineBooking(scope = document) {
+export function mountInlineBooking(scope = document, referralCode) {
   const host = scope.querySelector('[data-booking-inline]');
   if (!host || host.dataset.mounted) return;
-
-  const src = host.getAttribute('data-embed');
-  if (!src) return;
-
-  const iframe = createCalendarFrame(src, host.querySelector('[data-booking-inline-loading]'));
-  host.appendChild(iframe);
   host.dataset.mounted = '1';
-}
 
-function createCalendarFrame(src, loadingEl) {
-  const iframe = document.createElement('iframe');
-  iframe.src = src;
-  iframe.title = 'Calendario de reservas';
-  iframe.loading = 'lazy';
-  iframe.setAttribute('frameborder', '0');
-  // El iframe puede navegar dentro de sí mismo y abrir la confirmación.
-  iframe.allow = 'clipboard-write';
-  iframe.addEventListener('load', () => loadingEl?.remove());
-  return iframe;
+  host.dataset.filloutId = booking.filloutId;
+  host.dataset.filloutEmbedType = 'standard';
+  host.dataset.filloutDynamicResize = '';
+  host.dataset.filloutInheritParameters = '';
+  if (referralCode) host.dataset.code = referralCode;
+
+  const loadingEl = host.querySelector('[data-booking-inline-loading]');
+  if (loadingEl) {
+    const observer = new MutationObserver(() => {
+      const iframe = host.querySelector('iframe');
+      if (!iframe) return;
+      observer.disconnect();
+      iframe.addEventListener('load', () => loadingEl.remove());
+    });
+    observer.observe(host, { childList: true, subtree: true });
+  }
+
+  loadFilloutScript();
 }

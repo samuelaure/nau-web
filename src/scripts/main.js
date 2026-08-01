@@ -32,7 +32,7 @@ if (referralCode) setContext({ referralCode });
 
 // 4. Interacción.
 initQualifier();
-initBooking();
+initBooking(referralCode);
 initUI();
 initContactForm();
 initConnect();

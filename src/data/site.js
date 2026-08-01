@@ -42,19 +42,20 @@ export const brand = {
 };
 
 /* ─────────────────────────────── RESERVA DE CITA ────────────────────────────
-   Página de reservas de Google (Appointment Schedule). No es secreta, así que
-   puede viajar al cliente.
-   · link  — enlace público corto; sirve de fallback sin JavaScript.
-   · embed — la MISMA agenda con ?gv=true, la única versión que Google permite
-             incrustar en un iframe. Se carga sólo al abrir el popup, así que
-             a Google no se le contacta hasta que el visitante decide reservar.
-   ─────────────────────────────────────────────────────────────────────────── */
+   Formulario de Fillout (reemplaza el Appointment Schedule de Google Calendar).
+   · filloutId — identificador del formulario, usado por el script de embed
+                  (server.fillout.com) para construir el popup/inline.
+   · link       — enlace público; sirve de fallback sin JavaScript y de
+                  atributo `href` real en cada CTA (booking.js intercepta el
+                  click cuando hay JS, ver ese archivo).
+   El formulario espera el código de referido en el parámetro `code` de la
+   URL; booking.js lo escribe como `data-code` en cada disparador antes de
+   que el script de Fillout construya el iframe (ver src/scripts/booking.js). */
 export const booking = {
-  link: 'https://calendar.app.google/qADnpTeh7vDa6Cua7',
-  embed:
-    'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Ne-5cyHyqnt1Dt0XzEqvOSeesHYmaOIQSIieR-D_L7KIF9ecmf4b4OoYevL39NEwlIs1Iqi4T?gv=true',
+  filloutId: '6m6sZW5pa4us',
+  link: 'https://nau9.fillout.com/hablemos',
   label: 'Reserva el diagnóstico',
-  fallback: 'Abrir el calendario en una pestaña nueva',
+  fallback: 'Abrir el formulario en una pestaña nueva',
 };
 
 /* Título/descripción por defecto — es lo que ve home (/), que no pasa los

@@ -41,7 +41,10 @@ const whitelabelService = services.find((s) => s.id === 'whitelabel');
                   class="hdr__drop-link"
                   href={s.href}
                   role="menuitem"
-                  data-booking={s.booking ? '' : undefined}
+                  data-fillout-id={s.booking ? booking.filloutId : undefined}
+                  data-fillout-embed-type={s.booking ? 'popup' : undefined}
+                  data-fillout-dynamic-resize={s.booking ? '' : undefined}
+                  data-fillout-inherit-parameters={s.booking ? '' : undefined}
                   target={s.booking ? '_blank' : undefined}
                   rel={s.booking ? 'noopener' : undefined}
                 >
@@ -60,7 +63,10 @@ const whitelabelService = services.find((s) => s.id === 'whitelabel');
                   class="hdr__drop-link"
                   href={whitelabelService.href}
                   role="menuitem"
-                  data-booking={whitelabelService.booking ? '' : undefined}
+                  data-fillout-id={whitelabelService.booking ? booking.filloutId : undefined}
+                  data-fillout-embed-type={whitelabelService.booking ? 'popup' : undefined}
+                  data-fillout-dynamic-resize={whitelabelService.booking ? '' : undefined}
+                  data-fillout-inherit-parameters={whitelabelService.booking ? '' : undefined}
                   target={whitelabelService.booking ? '_blank' : undefined}
                   rel={whitelabelService.booking ? 'noopener' : undefined}
                 >
@@ -87,7 +93,10 @@ const whitelabelService = services.find((s) => s.id === 'whitelabel');
       <a
         class="btn hdr__cta"
         href={booking.link}
-        data-booking
+        data-fillout-id={booking.filloutId}
+        data-fillout-embed-type="popup"
+        data-fillout-dynamic-resize
+        data-fillout-inherit-parameters
         target="_blank"
         rel="noopener"
         data-cta="header"

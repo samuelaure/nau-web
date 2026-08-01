@@ -5,7 +5,7 @@
    valores, cierre) es markup propio de esta página. */
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import { about, brand } from '../data/site.js';
+import { about, brand, booking } from '../data/site.js';
 ---
 
 <Base title={`Quiénes somos: ${brand.name}`} description={about.hero.subhead}>
@@ -53,7 +53,10 @@ import { about, brand } from '../data/site.js';
         <a
           class="btn btn--lg"
           href={about.closing.cta.href}
-          data-booking={about.closing.cta.booking ? '' : undefined}
+          data-fillout-id={about.closing.cta.booking ? booking.filloutId : undefined}
+          data-fillout-embed-type={about.closing.cta.booking ? 'popup' : undefined}
+          data-fillout-dynamic-resize={about.closing.cta.booking ? '' : undefined}
+          data-fillout-inherit-parameters={about.closing.cta.booking ? '' : undefined}
           target="_blank"
           rel="noopener"
           data-cta="about-cierre"

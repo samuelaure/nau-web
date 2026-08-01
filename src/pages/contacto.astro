@@ -37,7 +37,10 @@ import { icon } from '../lib/icons.js';
             <a
               class="btn btn--lg cbook__cta"
               href={booking.link}
-              data-booking
+              data-fillout-id={booking.filloutId}
+              data-fillout-embed-type="popup"
+              data-fillout-dynamic-resize
+              data-fillout-inherit-parameters
               target="_blank"
               rel="noopener"
               data-cta="contacto-reservar"

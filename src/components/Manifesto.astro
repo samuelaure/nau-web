@@ -7,6 +7,7 @@
    lo llevan va literalmente al final de la página, en su propia sección,
    después de este componente (ver docs/TEMP-Instrucciones-Dev-About-y-
    Disclaimer.md, sección 2). */
+import { booking } from '../data/site.js';
 const { manifesto } = Astro.props;
 ---
 
@@ -42,7 +43,10 @@ const { manifesto } = Astro.props;
       <a
         class="btn"
         href={manifesto.cta.href}
-        data-booking={manifesto.cta.booking ? '' : undefined}
+        data-fillout-id={manifesto.cta.booking ? booking.filloutId : undefined}
+        data-fillout-embed-type={manifesto.cta.booking ? 'popup' : undefined}
+        data-fillout-dynamic-resize={manifesto.cta.booking ? '' : undefined}
+        data-fillout-inherit-parameters={manifesto.cta.booking ? '' : undefined}
         target="_blank"
         rel="noopener"
         data-cta="manifiesto"
