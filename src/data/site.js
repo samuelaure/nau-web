@@ -60,9 +60,9 @@ export const booking = {
 /* Título/descripción por defecto — es lo que ve home (/), que no pasa los
    suyos propios a Base porque coinciden con esto. */
 export const seo = {
-  defaultTitle: '9naŭ — Sé el negocio que responde primero',
+  defaultTitle: '9naŭ, sé el negocio que responde primero',
   defaultDescription:
-    'Construimos los sistemas para que tu negocio responda en minutos, cotice al instante y avise a tu equipo — antes de que el cliente llame a la competencia.',
+    'Construimos los sistemas para que tu negocio responda en minutos, cotice al instante y avise a tu equipo, antes de que el cliente llame a la competencia.',
 };
 
 /* ─────────────────────────────── SECCIÓN 1 — HERO ───────────────────────── */
@@ -82,7 +82,7 @@ export const heroHome = {
   eyebrow: 'Servimos a profesionales, contratistas y comercios...',
   headline: 'Sé el negocio que responde primero',
   subhead:
-    'Construimos los sistemas para que tu negocio responda en minutos, cotice al instante y avise a tu equipo — antes de que el cliente llame a la competencia.',
+    'Construimos los sistemas para que tu negocio responda en minutos, cotice al instante y avise a tu equipo, antes de que el cliente llame a la competencia.',
   cta: {
     label: 'Obtén un diagnóstico',
     href: booking.link,
@@ -117,7 +117,7 @@ export const manifestoHome = {
       index: '03',
       title: 'Te llevas una visión actual de tu negocio con nuevas perspectivas.',
       paragraphs: [
-        'Un diagnóstico no es una lista de tareas — es ver tu negocio con ojos nuevos: qué está funcionando, qué se quedó atrás, y qué deberías estar haciendo ya.',
+        'Un diagnóstico no es una lista de tareas, es ver tu negocio con ojos nuevos: qué está funcionando, qué se quedó atrás, y qué deberías estar haciendo ya.',
         'Esa claridad es tuya, la ejecutes con nosotros o no.',
       ],
     },
@@ -197,7 +197,7 @@ export const heroAutomatizacion = {
   eyebrow: 'Automatización de procesos',
   headline: 'Deja de hacer a mano lo que un sistema puede hacer por ti',
   subhead:
-    'Confirmaciones, seguimientos, tareas repetitivas — automatizamos lo que te quita tiempo cada semana, con n8n, Make o desarrollo a medida.',
+    'Confirmaciones, seguimientos, tareas repetitivas: automatizamos lo que te quita tiempo cada semana, con n8n, Make o desarrollo a medida.',
   cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
 };
 
@@ -219,7 +219,7 @@ export const manifestoAutomatizacion = {
       id: 'visible',
       index: '03',
       title: 'Diseñado para fallar de forma visible.',
-      paragraphs: ['Si algo se rompe, te enteras — no se rompe en silencio, semanas después.'],
+      paragraphs: ['Si algo se rompe, te enteras: no se rompe en silencio, semanas después.'],
     },
   ],
   prompt: {
@@ -233,7 +233,7 @@ export const heroWeb = {
   eyebrow: 'Sitio web',
   headline: 'Una web que trabaja, no que decora',
   subhead:
-    'Rápida, clara y pensada para que el visitante haga algo concreto — escribir, llamar o reservar.',
+    'Rápida, clara y pensada para que el visitante haga algo concreto: escribir, llamar o reservar.',
   cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
 };
 
@@ -269,7 +269,7 @@ export const heroSeoLocal = {
   eyebrow: 'SEO local',
   headline: 'Aparece cuando te buscan cerca',
   subhead:
-    'Ficha de Google trabajada de verdad, reseñas gestionadas, y presencia constante en el mapa — no una ficha rellenada una vez y olvidada.',
+    'Ficha de Google trabajada de verdad, reseñas gestionadas, y presencia constante en el mapa, no una ficha rellenada una vez y olvidada.',
   cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
 };
 
@@ -291,7 +291,7 @@ export const manifestoSeoLocal = {
       id: 'medible',
       index: '03',
       title: 'Resultados medibles cada mes.',
-      paragraphs: ['Búsquedas, llamadas, solicitudes de ruta — sabes exactamente qué está funcionando.'],
+      paragraphs: ['Búsquedas, llamadas, solicitudes de ruta: sabes exactamente qué está funcionando.'],
     },
   ],
   prompt: {
@@ -315,7 +315,7 @@ export const manifestoMigracion = {
       id: 'sin-perder',
       index: '01',
       title: 'Sin perder nada en el proceso.',
-      paragraphs: ['Contenido, usuarios, pagos — todo se migra y se verifica antes de dar de baja lo anterior.'],
+      paragraphs: ['Contenido, usuarios, pagos: todo se migra y se verifica antes de dar de baja lo anterior.'],
     },
     {
       id: 'ahorro',
@@ -341,7 +341,7 @@ export const heroRedes = {
   eyebrow: 'Presencia en redes',
   headline: 'Presencia constante, sin que tú la lleves',
   subhead:
-    'Calendario de contenido, producción y publicación mensual — para que tu negocio no desaparezca entre publicación y publicación.',
+    'Calendario de contenido, producción y publicación mensual, para que tu negocio no desaparezca entre publicación y publicación.',
   cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
 };
 
@@ -377,7 +377,7 @@ export const heroMantenimiento = {
   eyebrow: 'Mantenimiento',
   headline: 'Lo que se implementa y no se acompaña, se abandona',
   subhead:
-    'Revisión, actualización y soporte continuo de lo que ya tienes en marcha — para que no dependas de un presupuesto nuevo cada vez que algo falla.',
+    'Revisión, actualización y soporte continuo de lo que ya tienes en marcha, para que no dependas de un presupuesto nuevo cada vez que algo falla.',
   cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
 };
 
@@ -409,12 +409,27 @@ export const manifestoMantenimiento = {
   cta: { label: 'Empieza por un diagnóstico', href: booking.link, booking: true },
 };
 
+/* Contenido revisado — ángulo de libertad/estilo de vida en vez de sólo
+   "seriedad profesional" (ver docs/TEMP-Instrucciones-Dev-Consultas-
+   ElProfe.md, sección 1, actualizada). */
 export const heroConsultas = {
   eyebrow: 'Consultas por Internet',
-  headline: 'Atiende desde donde estés, sin perder seriedad',
+  headline: 'Vive de lo que sabes, sin depender de un consultorio',
   subhead:
-    'Agenda, pagos y videoconsulta funcionando como un solo sistema — no como cinco herramientas sueltas.',
+    'Llevas tiempo pensando en pasar tus consultas a internet, pero no sabes por dónde empezar. Montamos el sistema completo (agenda, pagos y videoconsulta en un solo flujo) para que puedas ejercer desde tu casa, o desde cualquier parte del mundo, bajo tus propios términos.',
   cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
+};
+
+/* Cita de refuerzo, justo debajo del Hero. */
+export const consultasQuote =
+  'Decide tu horario. Aumenta tus ingresos. Ejerce donde quieras, con un sistema que funciona, no con herramientas sueltas.';
+
+/* Bloque de confianza personal, sólo en /consultas. Va al final de la
+   página, en el mismo lugar y con el mismo estilo que "Quiénes somos"
+   (AboutBlock), en vez del bloque genérico. */
+export const consultasTrust = {
+  title: 'Me presento',
+  body: 'Soy Samuel Aure, ingeniero de software, con más de 10 años de experiencia en tecnología, negocios y comunicación. Seré el encargado de desarrollar tu sistema de consultas y acompañarte durante todo el proceso.',
 };
 
 export const manifestoConsultas = {
@@ -426,16 +441,16 @@ export const manifestoConsultas = {
       paragraphs: ['Se acaban los mensajes de ida y vuelta para encontrar un hueco.'],
     },
     {
-      id: 'confidencialidad',
+      id: 'ejerce-donde-estes',
       index: '02',
-      title: 'Pensado para tu confidencialidad.',
-      paragraphs: ['Privacidad y tratamiento de datos contemplados desde el diseño.'],
+      title: 'Ejerce desde donde estés.',
+      paragraphs: ['Ya sea desde casa, viajando o en otro país, el sistema es el mismo, y tus pacientes o clientes reciben la misma experiencia profesional siempre.'],
     },
     {
-      id: 'ensenamos',
+      id: 'tus-terminos',
       index: '03',
-      title: 'Te enseñamos a usarlo.',
-      paragraphs: ['No entregamos accesos y desaparecemos — hay traspaso y acompañamiento.'],
+      title: 'El sistema se adapta a tus términos, no al revés.',
+      paragraphs: ['Tú decides tu disponibilidad, tus tarifas y cómo quieres atender. Construimos el sistema alrededor de cómo tú quieres trabajar.'],
     },
   ],
   prompt: {
@@ -452,7 +467,7 @@ export const heroWhitelabel = {
   eyebrow: 'White-label / Technical Backup',
   headline: 'Respaldo técnico para quienes quieren empezar a ganar dinero hoy',
   subhead:
-    'Vende primero. Aprende la habilidad mientras ya te está generando ingresos — nosotros construimos detrás de ti.',
+    'Vende primero. Aprende la habilidad mientras ya te está generando ingresos, nosotros construimos detrás de ti.',
   cta: { label: 'Hablemos', href: booking.link, booking: true },
 };
 
@@ -472,7 +487,7 @@ export const manifestoWhitelabel = {
       index: '02',
       title: 'Es más fácil encontrar quien entregue que quien compre.',
       paragraphs: [
-        'Una vez tienes el cliente, el delivery lo resolvemos contigo. Nadie te puede regalar el cliente — eso es lo que vale la pena perseguir primero.',
+        'Una vez tienes el cliente, el delivery lo resolvemos contigo. Nadie te puede regalar el cliente: eso es lo que vale la pena perseguir primero.',
       ],
     },
     {
@@ -480,7 +495,7 @@ export const manifestoWhitelabel = {
       index: '03',
       title: 'Te quedas en la construcción. Así es como la habilidad se queda contigo.',
       paragraphs: [
-        'No desaparecemos con tu proyecto — eres parte de cada entrega. La próxima vez lo haces solo, y ya sabes exactamente qué quiere el mercado, porque lo vendiste antes de construirlo.',
+        'No desaparecemos con tu proyecto, eres parte de cada entrega. La próxima vez lo haces solo, y ya sabes exactamente qué quiere el mercado, porque lo vendiste antes de construirlo.',
       ],
     },
   ],
@@ -490,7 +505,7 @@ export const manifestoWhitelabel = {
 export const whitelabel = {
   catalog: {
     title: 'Todo lo que hacemos, tú lo puedes vender',
-    body: 'El mismo catálogo que ya ves en el resto del sitio. Tú pones la cara y cierras la venta — nosotros ejecutamos detrás.',
+    body: 'El mismo catálogo que ya ves en el resto del sitio. Tú pones la cara y cierras la venta, nosotros ejecutamos detrás.',
   },
   how: {
     title: 'El proceso, paso a paso',
@@ -501,25 +516,25 @@ export const whitelabel = {
       },
       {
         title: 'Cotizamos el proyecto juntos, antes de que le des precio a tu cliente.',
-        body: 'Nos traes el alcance, te decimos el precio white-label real, y desde ahí defines cuánto le vas a cobrar tú. Este paso es obligatorio — nunca prometas un precio final a tu cliente antes de cotizar con nosotros.',
+        body: 'Nos traes el alcance, te decimos el precio white-label real, y desde ahí defines cuánto le vas a cobrar tú. Este paso es obligatorio: nunca prometas un precio final a tu cliente antes de cotizar con nosotros.',
       },
       {
         title: 'Ejecutamos contigo, no en tu lugar.',
-        body: 'Eres parte del proceso de entrega — así aprendes mientras cobras.',
+        body: 'Eres parte del proceso de entrega, así aprendes mientras cobras.',
       },
       {
         title: 'Tú cobras a tu cliente, nos pagas el precio white-label acordado.',
-        body: 'El margen entre lo que cobras y lo que nos pagas es tuyo — tú decides cuánto agregar encima.',
+        body: 'El margen entre lo que cobras y lo que nos pagas es tuyo: tú decides cuánto agregar encima.',
       },
     ],
   },
   pricing: {
     title: 'Precios',
-    body: 'Trabajamos por proyecto, no por hora. Te sugerimos un precio de venta orientativo para tu cliente, pero lo que decidas agregar por encima del precio white-label es completamente tuyo. A partir de varios proyectos cerrados con nosotros, se desbloquean mejores precios white-label — más margen para ti en cada proyecto siguiente.',
+    body: 'Trabajamos por proyecto, no por hora. Te sugerimos un precio de venta orientativo para tu cliente, pero lo que decidas agregar por encima del precio white-label es completamente tuyo. A partir de varios proyectos cerrados con nosotros, se desbloquean mejores precios white-label, más margen para ti en cada proyecto siguiente.',
   },
   prompt: {
     title: '¿Listo o no, puedes vender esto hoy?',
-    body: 'No necesitas portafolio, caso de estudio, ni seis meses más de tutoriales. Necesitas un cliente — y alguien que no te deje colgado en el momento que diga que sí.',
+    body: 'No necesitas portafolio, caso de estudio, ni seis meses más de tutoriales. Necesitas un cliente, y alguien que no te deje colgado en el momento que diga que sí.',
   },
   cta: { label: 'Recibe respaldo', href: booking.link, booking: true },
 };
@@ -606,23 +621,23 @@ export const contact = {
 export const about = {
   hero: {
     eyebrow: 'Quiénes somos',
-    headline: 'Somos 9naŭ — tu socio de crecimiento tecnológico',
+    headline: 'Somos 9naŭ, tu socio de crecimiento tecnológico',
     subhead:
-      'Ayudamos a negocios a dejar de perder ventas por falta de sistema, y a dejar de pagar por tecnología que nunca usan. Sin humo, sin promesas vacías — solo diagnóstico, ejecución y acompañamiento real.',
+      'Ayudamos a negocios a dejar de perder ventas por falta de sistema, y a dejar de pagar por tecnología que nunca usan. Sin humo, sin promesas vacías: solo diagnóstico, ejecución y acompañamiento real.',
     cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
   },
   story: {
     title: 'La historia detrás de 9naŭ',
     paragraphs: [
-      '9naŭ nació de una frustración — la de ver, una y otra vez, el mismo patrón: negocios que compran una automatización, un sitio web o una integración, y terminan sin usarla. No porque la herramienta fuera mala, sino porque nadie se detuvo a entender el negocio antes de venderle algo.',
+      '9naŭ nació de una frustración, la de ver, una y otra vez, el mismo patrón: negocios que compran una automatización, un sitio web o una integración, y terminan sin usarla. No porque la herramienta fuera mala, sino porque nadie se detuvo a entender el negocio antes de venderle algo.',
       'Después de ver demasiados negocios pagar por soluciones que nunca resolvieron nada, decidimos construir algo distinto.',
-      'Hoy, 9naŭ es un equipo enfocado en tecnología y crecimiento que trata cada proyecto como si fuera propio. Diagnosticamos antes de proponer, y no consideramos terminado un trabajo hasta que el sistema está realmente en uso — no solo entregado.',
+      'Hoy, 9naŭ es un equipo enfocado en tecnología y crecimiento que trata cada proyecto como si fuera propio. Diagnosticamos antes de proponer, y no consideramos terminado un trabajo hasta que el sistema está realmente en uso, no solo entregado.',
       'Porque tu resultado es, literalmente, el nuestro.',
     ],
   },
   founder: {
     quote:
-      'Creo que todo negocio merece tecnología que realmente funcione para él — que no le quede grande ni que le sobre. Fundé 9naŭ después de más de 10 años moviéndome entre tecnología, negocios, ventas y comunicación, viendo el mismo error repetirse una y otra vez: implementar antes de entender. Mi misión es simple — que ningún cliente vuelva a pagar por algo que no usa.',
+      'Creo que todo negocio merece tecnología que realmente funcione para él, que no le quede grande ni que le sobre. Fundé 9naŭ después de más de 10 años moviéndome entre tecnología, negocios, ventas y comunicación, viendo el mismo error repetirse una y otra vez: implementar antes de entender. Mi misión es simple: que ningún cliente vuelva a pagar por algo que no usa.',
     name: 'Samuel',
     role: 'Fundador',
   },
@@ -643,7 +658,7 @@ export const about = {
       },
       {
         title: 'Transparencia sin cajas negras',
-        body: 'Sabes qué estamos haciendo, por qué, y qué esperar en cada paso — sin letra pequeña.',
+        body: 'Sabes qué estamos haciendo, por qué, y qué esperar en cada paso, sin letra pequeña.',
       },
     ],
   },
@@ -654,13 +669,14 @@ export const about = {
   },
 };
 
-/* Versión corta en /connect (sección 2 del documento) — entre el Hero y
-   "Qué incluye el programa", enlaza a /about para quien quiera más
-   detalle. */
-export const connectAbout = {
-  eyebrow: 'Quién está detrás',
-  title: 'Vas a referir el trabajo de un equipo real, no una promesa vacía',
-  body: '9naŭ está liderado por Samuel, fundador con más de 10 años entre tecnología, negocios, ventas y comunicación. Cada servicio que refieres pasa por el mismo estándar: diagnóstico antes de vender, y acompañamiento hasta que el cliente lo use de verdad.',
+/* Bloque "Quiénes somos" corto y reusable — un solo componente
+   (AboutBlock.astro), usado en /connect (entre el Hero y "Qué incluye el
+   programa") y al final de las 15 páginas de servicio (8 públicas + 7
+   para referidores), justo antes de su CTA final. Enlaza a /about para
+   quien quiera más detalle. */
+export const aboutBlock = {
+  title: 'Quiénes somos',
+  body: '9naŭ es la consultora de tecnología detrás de este y cada servicio del sitio. Liderada por Samuel, con más de 10 años entre tecnología, negocios y comunicación, diagnosticamos antes de proponer: no vendemos herramientas, resolvemos el problema real, y no lo damos por terminado hasta que el sistema funciona en tu día a día.',
   linkLabel: 'Conoce más sobre nosotros',
   href: '/about',
 };
@@ -671,7 +687,7 @@ export const connectAbout = {
 export const connectDisclaimer = {
   title: 'Descargo de responsabilidad sobre ingresos',
   paragraphs: [
-    'La comisión que puedes ganar en el programa 9naŭ Connect varía según el servicio referido y las condiciones acordadas para cada caso — no existe un porcentaje único ni garantizado para todos los referidos. Las cifras o ejemplos que puedan mencionarse en este sitio son ilustrativos, no una promesa de ingreso.',
+    'La comisión que puedes ganar en el programa 9naŭ Connect varía según el servicio referido y las condiciones acordadas para cada caso: no existe un porcentaje único ni garantizado para todos los referidos. Las cifras o ejemplos que puedan mencionarse en este sitio son ilustrativos, no una promesa de ingreso.',
     'No garantizamos un monto mínimo de ganancias, una cantidad de referidos, ni un tiempo determinado para generar tu primera comisión. Los resultados dependen enteramente de tu propio esfuerzo, tu red de contactos y factores fuera de nuestro control. El desempeño de otros referidores no es indicativo de lo que tú puedas obtener.',
     'Participar en el programa es gratuito y no requiere ninguna compra ni inversión inicial.',
   ],
@@ -685,9 +701,10 @@ export const connect = {
   eyebrow: '9naŭ Connect',
   title: 'Gana refiriendo lo que ya funciona',
   subhead:
-    'Si conoces gente que necesita esto, te pagamos por conectarlos con nosotros. Sin vender tú, sin dar la cara técnica — solo conectar.',
+    'Si conoces gente que necesita esto, te pagamos por conectarlos con nosotros. Sin vender tú, sin dar la cara técnica: solo conectar.',
   body: 'No es venta en frío. Es identificar cuando alguien de tu red tiene el problema que resolvemos, y ponerlos en contacto. Tú te llevas comisión; nosotros hacemos el resto.',
   ctaHero: 'Regístrate y obtén tu enlace de referido',
+  registerTitle: 'Obtén tu código de referido',
   cta: 'Registrarme',
   form: {
     firstName: 'Nombre',
@@ -700,7 +717,7 @@ export const connect = {
     codeAvailable: 'Disponible.',
     codeTaken: 'Este código ya está en uso, prueba otro.',
     codeInvalid: 'Usa solo letras y números, sin espacios.',
-    codeError: 'No pudimos comprobar la disponibilidad — puedes intentar registrarte igual.',
+    codeError: 'No pudimos comprobar la disponibilidad, puedes intentar registrarte igual.',
     submit: 'Registrarme',
     sending: 'Registrando…',
     error: 'No pudimos completar el registro. Inténtalo de nuevo o escríbenos a contacto@9nau.com.',
@@ -721,7 +738,7 @@ export const connect = {
       {
         index: '01',
         title: 'Tu propio código de referido.',
-        body: 'Cada venta que cierres queda identificada como tuya — de ahí salen tus enlaces, uno por cada servicio y uno general.',
+        body: 'Cada venta que cierres queda identificada como tuya: de ahí salen tus enlaces, uno por cada servicio y uno general.',
       },
       {
         index: '02',
@@ -744,7 +761,7 @@ export const connect = {
   faq: [
     {
       q: '¿Cómo y cuándo cobro mi comisión?',
-      a: 'Ganas comisión por cada proyecto cerrado a través de tus enlaces — el porcentaje varía según el servicio y el acuerdo. Para retirar, necesitas verificarte primero — puedes hacerlo en cualquier momento agendando una llamada breve.',
+      a: 'Ganas comisión por cada proyecto cerrado a través de tus enlaces, el porcentaje varía según el servicio y el acuerdo. Para retirar, necesitas verificarte primero, puedes hacerlo en cualquier momento agendando una llamada breve.',
     },
     {
       q: '¿Necesito experiencia en ventas o en tecnología?',
@@ -756,7 +773,7 @@ export const connect = {
     },
     {
       q: '¿Puedo referir más de un servicio?',
-      a: 'Sí — tienes un enlace por cada servicio y uno general.',
+      a: 'Sí, tienes un enlace por cada servicio y uno general.',
     },
     {
       q: '¿Tiene algún costo unirme al programa?',
@@ -776,22 +793,22 @@ export const connectServiceInfo = {
     what: 'Construimos sistemas que hacen solas las tareas repetitivas de un negocio: confirmaciones, seguimientos, entrada de datos, avisos. Usamos n8n, Make o desarrollo a medida, según lo que el negocio necesite.',
     market: 'Dueños de negocio que repiten la misma tarea manual muchas veces por semana. Equipos pequeños sin nadie dedicado a "operaciones". Negocios que ya usan varias herramientas, pero desconectadas entre sí.',
     faq: [
-      { q: '¿Qué tan técnico tengo que ser para explicar esto?', a: 'No hace falta nada — con esta descripción alcanza. La parte técnica la resolvemos nosotros en la conversación con el cliente.' },
-      { q: '¿Sirve para cualquier tipo de negocio?', a: 'Sirve para cualquiera que repita tareas manuales con frecuencia — el rubro no importa tanto como la repetición.' },
+      { q: '¿Qué tan técnico tengo que ser para explicar esto?', a: 'No hace falta nada, con esta descripción alcanza. La parte técnica la resolvemos nosotros en la conversación con el cliente.' },
+      { q: '¿Sirve para cualquier tipo de negocio?', a: 'Sirve para cualquiera que repita tareas manuales con frecuencia, el rubro no importa tanto como la repetición.' },
     ],
   },
   web: {
-    what: 'Diseñamos y construimos sitios web pensados para generar una acción concreta — que te escriban, llamen o reserven — no solo para verse bien.',
+    what: 'Diseñamos y construimos sitios web pensados para generar una acción concreta (que te escriban, llamen o reserven), no solo para verse bien.',
     market: 'Negocios sin sitio web propio. Negocios con un sitio viejo, lento, o que ya no representa lo que hacen hoy. Cualquiera que dependa de que lo encuentren online para vender.',
     faq: [
-      { q: '¿Y si el negocio ya tiene web?', a: 'También aplica — muchas veces el problema no es no tener sitio, sino tener uno que no convierte.' },
+      { q: '¿Y si el negocio ya tiene web?', a: 'También aplica: muchas veces el problema no es no tener sitio, sino tener uno que no convierte.' },
     ],
   },
   'seo-local': {
     what: 'Trabajamos la ficha de Google del negocio y su posicionamiento local para que aparezca cuando alguien busca cerca de su zona.',
-    market: 'Negocios con ubicación física o zona de servicio — tiendas, clínicas, talleres, restaurantes, oficios. Cualquiera que dependa de clientes de su ciudad o barrio.',
+    market: 'Negocios con ubicación física o zona de servicio: tiendas, clínicas, talleres, restaurantes, oficios. Cualquiera que dependa de clientes de su ciudad o barrio.',
     faq: [
-      { q: '¿Aplica a negocios 100% online?', a: 'No — este servicio es específico para negocios con presencia física o zona de servicio definida.' },
+      { q: '¿Aplica a negocios 100% online?', a: 'No, este servicio es específico para negocios con presencia física o zona de servicio definida.' },
     ],
   },
   'migracion-de-plataforma': {
@@ -802,22 +819,22 @@ export const connectServiceInfo = {
     ],
   },
   redes: {
-    what: 'Gestionamos las redes sociales de un negocio de forma constante — contenido, calendario, publicación — para que no desaparezcan entre publicación y publicación.',
+    what: 'Gestionamos las redes sociales de un negocio de forma constante (contenido, calendario, publicación) para que no desaparezcan entre publicación y publicación.',
     market: 'Negocios que empezaron sus redes y las abandonaron. Negocios que saben que necesitan presencia, pero no tienen tiempo de sostenerla.',
     faq: [
       { q: '¿Cada cuánto publican?', a: 'Se define con cada cliente según el plan acordado.' },
     ],
   },
   mantenimiento: {
-    what: 'Damos soporte y mantenimiento continuo a sitios, sistemas y automatizaciones que ya están funcionando — revisamos, actualizamos y resolvemos antes de que algo falle.',
+    what: 'Damos soporte y mantenimiento continuo a sitios, sistemas y automatizaciones que ya están funcionando: revisamos, actualizamos y resolvemos antes de que algo falle.',
     market: 'Cualquier negocio con un sitio, sistema o automatización ya en marcha (nuestro o de otro proveedor) que no tiene quién lo cuide.',
     faq: [
-      { q: '¿Solo cubre lo que ustedes construyeron?', a: 'No — también damos soporte a sistemas existentes, con una revisión inicial previa.' },
+      { q: '¿Solo cubre lo que ustedes construyeron?', a: 'No, también damos soporte a sistemas existentes, con una revisión inicial previa.' },
     ],
   },
   consultas: {
-    what: 'Montamos el sistema completo para que un profesional atienda a distancia — agenda, pagos y videoconsulta funcionando como un solo flujo.',
-    market: 'Profesionales independientes — médicos, terapeutas, abogados, consultores — que quieren atender a distancia, o ya lo hacen con herramientas sueltas y desordenadas.',
+    what: 'Montamos el sistema completo para que un profesional atienda a distancia: agenda, pagos y videoconsulta funcionando como un solo flujo.',
+    market: 'Profesionales independientes (médicos, terapeutas, abogados, consultores) que quieren atender a distancia, o ya lo hacen con herramientas sueltas y desordenadas.',
     faq: [
       { q: '¿Sirve para cualquier profesión?', a: 'Aplica a cualquier profesional que atienda por citas y quiera (o ya intente) hacerlo a distancia.' },
     ],
@@ -861,7 +878,7 @@ export const connectResources = {
 /* ──────────────────────────────── FOOTER ────────────────────────────────── */
 export const footer = {
   blurb:
-    'Construimos los sistemas para que tu negocio responda en minutos, cotice al instante y avise a tu equipo — antes de que el cliente llame a la competencia.',
+    'Construimos los sistemas para que tu negocio responda en minutos, cotice al instante y avise a tu equipo, antes de que el cliente llame a la competencia.',
   cta: {
     label: 'Obtén un diagnóstico',
     href: booking.link,

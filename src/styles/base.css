@@ -91,7 +91,10 @@ p { text-wrap: pretty; }
 a { color: inherit; }
 
 strong, b { font-weight: 600; color: var(--ink); }
-em { font-style: italic; }
+/* Sin cursiva en todo el sitio: la tipografía actual no queda bien en
+   itálica. <em> sigue marcando énfasis semántico, sólo que sin inclinar
+   el texto. */
+em { font-style: normal; }
 
 ::selection { background: var(--pine); color: #fff; }
 

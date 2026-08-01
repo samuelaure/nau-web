@@ -1,18 +1,54 @@
 ---
 /* /consultas — landing standalone de servicio (Capa 1), mismo patrón que
    /consulta: Hero + Manifiesto, sin cuestionario. Ver
-   docs/TEMP-Instrucciones-Dev-Servicios-y-Connect.md. */
+   docs/TEMP-Instrucciones-Dev-Servicios-y-Connect.md.
+   Orden específico de esta página (ver docs/TEMP-Instrucciones-Dev-
+   Consultas-ElProfe.md): Hero → cita de refuerzo (sección propia) →
+   Manifiesto (bloques + cierre) → "Me presento" al final, en el lugar y
+   con el estilo de "Quiénes somos" (AboutBlock), en vez del bloque
+   genérico. */
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Manifesto from '../components/Manifesto.astro';
-import { heroConsultas, manifestoConsultas, brand } from '../data/site.js';
+import AboutBlock from '../components/AboutBlock.astro';
+import { heroConsultas, consultasQuote, manifestoConsultas, consultasTrust, brand } from '../data/site.js';
 
-const title = `Consultas por Internet — ${brand.name}`;
+const title = `Consultas por Internet: ${brand.name}`;
 const description =
-  'Agenda, pagos y videoconsulta funcionando como un solo sistema, para atender desde donde estés sin perder seriedad.';
+  'Monta tu sistema de consultas por internet y ejerce bajo tus propios términos, desde donde estés.';
 ---
 
 <Base title={title} description={description}>
   <Hero hero={heroConsultas} />
+
+  {/* Cita de refuerzo, en su propia sección — ver
+     docs/TEMP-Instrucciones-Dev-Consultas-ElProfe.md, sección 1. */}
+  <section class="csquote section section--line" aria-label="Cita">
+    <div class="container container--narrow">
+      <p class="csquote__text">"{consultasQuote}"</p>
+    </div>
+  </section>
+
   <Manifesto manifesto={manifestoConsultas} />
+
+  {/* "Me presento" en vez de "Quiénes somos", mismo estilo, al final de
+     la página. */}
+  <section class="pgabout section section--line" aria-label={consultasTrust.title}>
+    <div class="container container--narrow">
+      <AboutBlock title={consultasTrust.title} body={consultasTrust.body} />
+    </div>
+  </section>
 </Base>
+
+<style>
+  .csquote__text {
+    font-family: var(--font-display);
+    font-size: clamp(1.3rem, 1.05rem + 1.2vw, 1.8rem);
+    line-height: 1.4;
+    letter-spacing: var(--ls-display);
+    color: var(--ink);
+    text-align: center;
+    max-width: 40ch;
+    margin-inline: auto;
+  }
+</style>

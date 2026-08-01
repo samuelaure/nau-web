@@ -5,11 +5,12 @@
    referidor (login, balance) es una fase posterior, fuera de alcance aquí. */
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
-import { connect, connectAbout, connectDisclaimer, brand } from '../data/site.js';
+import AboutBlock from '../components/AboutBlock.astro';
+import { connect, connectDisclaimer, brand } from '../data/site.js';
 import { icon } from '../lib/icons.js';
 ---
 
-<Base title={`Connect — ${brand.name}`} description={connect.subhead} bare>
+<Base title={`Connect: ${brand.name}`} description={connect.subhead} bare>
   <div class="cnpage">
     <div class="container container--narrow">
       <div class="cnpage__top">
@@ -27,30 +28,38 @@ import { icon } from '../lib/icons.js';
           <a class="btn btn--lg" href="#connect-form">{connect.ctaHero}</a>
         </div>
       </header>
+    </div>
+  </div>
 
-      {/* Entre el Hero y "Qué incluye el programa" — ver
-         docs/TEMP-Instrucciones-Dev-About-y-Disclaimer.md, sección 2. */}
-      <section class="cnabout" aria-labelledby="cnabout-title">
-        <p class="eyebrow">{connectAbout.eyebrow}</p>
-        <h2 class="cnabout__title" id="cnabout-title">{connectAbout.title}</h2>
-        <p class="cnabout__body">{connectAbout.body}</p>
-        <a class="link" href={connectAbout.href}>{connectAbout.linkLabel} →</a>
-      </section>
+  {/* Sección propia, con su propio fondo — ver
+     docs/TEMP-Instrucciones-Dev-About-y-Disclaimer.md, sección 2. */}
+  <section class="cnabout section section--sunk section--line" aria-label="Quiénes somos">
+    <div class="container container--narrow">
+      <AboutBlock />
+    </div>
+  </section>
 
-      {/* Entre el hero y el formulario — ver
-         docs/TEMP-Instrucciones-Dev-Connect-Expansion.md, sección 1.1. */}
-      <section class="cnincludes" aria-labelledby="cnincludes-title">
-        <h2 class="cnincludes__title" id="cnincludes-title">{connect.programIncludes.title}</h2>
-        <div class="cnincludes__grid">
-          {connect.programIncludes.items.map((item) => (
-            <div class="cnincludes__item">
-              <span class="index cnincludes__index">{item.index}</span>
-              <h3 class="cnincludes__item-title">{item.title}</h3>
-              <p class="cnincludes__item-body">{item.body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+  {/* Ver docs/TEMP-Instrucciones-Dev-Connect-Expansion.md, sección 1.1. */}
+  <section class="cnincludes section section--line" aria-labelledby="cnincludes-title">
+    <div class="container container--narrow">
+      <h2 class="cnincludes__title" id="cnincludes-title">{connect.programIncludes.title}</h2>
+      <div class="cnincludes__grid">
+        {connect.programIncludes.items.map((item) => (
+          <div class="cnincludes__item">
+            <span class="index cnincludes__index">{item.index}</span>
+            <h3 class="cnincludes__item-title">{item.title}</h3>
+            <p class="cnincludes__item-body">{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Sección propia del formulario, separada de "Qué incluye el
+     programa". */}
+  <section class="cnregister section section--sunk section--line" aria-labelledby="cnregister-title">
+    <div class="container container--narrow">
+      <h2 class="cnregister__title" id="cnregister-title">{connect.registerTitle}</h2>
 
       {/* Sin `novalidate`, a propósito: los cinco campos son obligatorios
          para registrarse (nombre, apellido, email, WhatsApp, código) y el
@@ -115,7 +124,7 @@ import { icon } from '../lib/icons.js';
       {/* Justo debajo del formulario, sin banner de borrador — ver
          docs/TEMP-Instrucciones-Dev-About-y-Disclaimer.md, sección 3. */}
       <aside class="cndisclaimer" aria-labelledby="cndisclaimer-title">
-        <h2 class="cndisclaimer__title" id="cndisclaimer-title">{connectDisclaimer.title}</h2>
+        <h3 class="cndisclaimer__title" id="cndisclaimer-title">{connectDisclaimer.title}</h3>
         {connectDisclaimer.paragraphs.map((p) => <p class="cndisclaimer__body">{p}</p>)}
       </aside>
 
@@ -127,29 +136,31 @@ import { icon } from '../lib/icons.js';
         data-more-info-label={connect.confirmation.moreInfo}
         hidden
       >
-        <h2 class="cnconfirm__title">{connect.confirmation.title}</h2>
+        <h3 class="cnconfirm__title">{connect.confirmation.title}</h3>
         <p class="cnconfirm__body">{connect.confirmation.body}</p>
         <ul class="connect-links" data-links-list></ul>
       </div>
-
-      {/* Después del formulario/confirmación — sección 1.2 del documento.
-         <details>/<summary> nativos: acordeón accesible y sin JS. */}
-      <section class="cnfaq" aria-labelledby="cnfaq-title">
-        <h2 class="cnfaq__title" id="cnfaq-title">Preguntas frecuentes</h2>
-        <div class="cnfaq__list">
-          {connect.faq.map((item) => (
-            <details class="cnfaq__item">
-              <summary class="cnfaq__q">
-                {item.q}
-                <span class="cnfaq__chevron" set:html={icon('chevron', 18)} />
-              </summary>
-              <p class="cnfaq__a">{item.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
     </div>
-  </div>
+  </section>
+
+  {/* Sección propia, separada del registro — ver sección 1.2 del
+     documento. <details>/<summary> nativos: acordeón accesible y sin JS. */}
+  <section class="cnfaq section section--line" aria-labelledby="cnfaq-title">
+    <div class="container container--narrow">
+      <h2 class="cnfaq__title" id="cnfaq-title">Preguntas frecuentes</h2>
+      <div class="cnfaq__list">
+        {connect.faq.map((item) => (
+          <details class="cnfaq__item">
+            <summary class="cnfaq__q">
+              {item.q}
+              <span class="cnfaq__chevron" set:html={icon('chevron', 18)} />
+            </summary>
+            <p class="cnfaq__a">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
 </Base>
 
 <style>
@@ -178,30 +189,7 @@ import { icon } from '../lib/icons.js';
   .cnpage__body { margin-top: var(--s-4); color: var(--ink-2); max-width: 62ch; }
   .cnpage__hero-cta { margin-top: var(--s-7); }
 
-  /* ── Quién está detrás ────────────────────────────────────────────────── */
-  .cnabout {
-    margin-top: clamp(3rem, 1.5rem + 5vw, 5rem);
-    padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
-    background: var(--paper-card);
-    border: 1px solid var(--line);
-    border-radius: var(--r-lg);
-  }
-  .cnabout__title {
-    font-size: 1.3rem;
-    font-family: var(--font-display);
-    letter-spacing: var(--ls-display);
-    margin-top: var(--s-3);
-    max-width: 32ch;
-  }
-  .cnabout__body { margin-top: var(--s-4); color: var(--ink-2); max-width: 62ch; }
-  .cnabout .link { display: inline-block; margin-top: var(--s-5); }
-
   /* ── Qué incluye el programa ─────────────────────────────────────────── */
-  .cnincludes {
-    margin-top: clamp(3rem, 1.5rem + 5vw, 5rem);
-    padding-top: clamp(2rem, 1.3rem + 2vw, 3rem);
-    border-top: 1px solid var(--line);
-  }
   .cnincludes__title { font-size: var(--t-h2); line-height: 1.15; max-width: 20ch; }
   .cnincludes__grid {
     margin-top: clamp(2rem, 1rem + 3vw, 3rem);
@@ -217,8 +205,10 @@ import { icon } from '../lib/icons.js';
   .cnincludes__item-body { color: var(--ink-2); }
 
   /* ── Formulario ────────────────────────────────────────────────────── */
+  .cnregister__title { font-size: var(--t-h2); line-height: 1.15; max-width: 22ch; }
+
   .cnform {
-    margin-top: clamp(2.5rem, 1.5rem + 4vw, 4rem);
+    margin-top: clamp(2rem, 1.3rem + 2vw, 3rem);
     display: grid;
     gap: var(--s-5);
   }
@@ -253,15 +243,17 @@ import { icon } from '../lib/icons.js';
   .cnform__error { font-size: var(--t-sm); color: #b3432e; }
 
   /* ── Descargo de responsabilidad sobre ingresos ──────────────────────── */
+  /* El bloque va centrado en la sección (ancho acotado, margin-inline:auto),
+     pero el texto del cuerpo va justificado, no centrado línea a línea. */
   .cndisclaimer {
-    margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
-    padding-top: clamp(1.5rem, 1rem + 2vw, 2rem);
-    border-top: 1px solid var(--line);
+    margin-top: var(--s-5);
+    max-width: 48rem;
+    margin-inline: auto;
     display: grid;
-    gap: var(--s-3);
+    gap: var(--s-2);
   }
-  .cndisclaimer__title { font-size: var(--t-xs); font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: var(--ls-caps); }
-  .cndisclaimer__body { font-size: var(--t-xs); line-height: 1.6; color: var(--ink-4); max-width: 68ch; margin: 0; }
+  .cndisclaimer__title { font-size: var(--t-micro); font-weight: 600; color: var(--ink-3); text-transform: uppercase; letter-spacing: var(--ls-caps); text-align: center; }
+  .cndisclaimer__body { font-size: var(--t-micro); line-height: 1.55; color: var(--ink-4); margin: 0; text-align: justify; }
 
   /* ── Confirmación ──────────────────────────────────────────────────── */
   .cnconfirm { margin-top: clamp(2.5rem, 1.5rem + 4vw, 4rem); }
@@ -312,11 +304,6 @@ import { icon } from '../lib/icons.js';
   :global(.connect-links__more:hover) { color: var(--pine); }
 
   /* ── FAQ ───────────────────────────────────────────────────────────── */
-  .cnfaq {
-    margin-top: clamp(3rem, 1.5rem + 5vw, 5rem);
-    padding-top: clamp(2rem, 1.3rem + 2vw, 3rem);
-    border-top: 1px solid var(--line);
-  }
   .cnfaq__title { font-size: var(--t-h2); text-align: center; }
 
   .cnfaq__list {

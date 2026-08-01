@@ -10,6 +10,6 @@ const label = services.find((s) => s.id === 'seo-local').label;
 const info = connectServiceInfo['seo-local'];
 ---
 
-<Base title={`${label} — Connect — ${brand.name}`} description={info.what} noindex>
+<Base title={`${label}: Connect: ${brand.name}`} description={info.what} noindex>
   <ConnectServiceInfo label={label} info={info} />
 </Base>

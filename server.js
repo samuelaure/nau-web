@@ -170,7 +170,7 @@ async function sendReferralEmail({ to, firstName, code, links }) {
 
   const linksHtml = links
     .map((l) => `<li><a href="${l.href}">${l.href}</a>${
-      l.moreInfoHref ? ` — <a href="${l.moreInfoHref}">Más información</a>` : ''
+      l.moreInfoHref ? ` (<a href="${l.moreInfoHref}">Más información</a>)` : ''
     }</li>`)
     .join('');
 
@@ -186,7 +186,7 @@ async function sendReferralEmail({ to, firstName, code, links }) {
         <p>Tu código es <strong>${code}</strong>. Ganas comisión por cada proyecto
         que cierres a través de tus enlaces:</p>
         <ul>${linksHtml}</ul>
-        <p>— 9naŭ</p>
+        <p>Un saludo, 9naŭ</p>
       `,
     }),
   });

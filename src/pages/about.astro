@@ -8,7 +8,7 @@ import Hero from '../components/Hero.astro';
 import { about, brand } from '../data/site.js';
 ---
 
-<Base title={`Quiénes somos — ${brand.name}`} description={about.hero.subhead}>
+<Base title={`Quiénes somos: ${brand.name}`} description={about.hero.subhead}>
   <Hero hero={about.hero} />
 
   <section class="ab-story section section--sunk section--line" aria-labelledby="ab-story-title">
@@ -26,7 +26,7 @@ import { about, brand } from '../data/site.js';
         <p>“{about.founder.quote}”</p>
       </blockquote>
       <p class="ab-founder__byline">
-        <strong>{about.founder.name}</strong> — {about.founder.role}
+        <strong>{about.founder.name}</strong>, {about.founder.role}
       </p>
     </div>
   </section>
@@ -79,7 +79,6 @@ import { about, brand } from '../data/site.js';
   .ab-founder__quote {
     margin: 0;
     font-family: var(--font-display);
-    font-style: italic;
     font-size: clamp(1.4rem, 1.1rem + 1.5vw, 2rem);
     line-height: 1.4;
     letter-spacing: var(--ls-display);

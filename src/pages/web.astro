@@ -5,9 +5,10 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Manifesto from '../components/Manifesto.astro';
+import AboutBlock from '../components/AboutBlock.astro';
 import { heroWeb, manifestoWeb, brand } from '../data/site.js';
 
-const title = `Sitio web — ${brand.name}`;
+const title = `Sitio web: ${brand.name}`;
 const description =
   'Una web rápida y clara, pensada para que el visitante haga algo concreto: escribir, llamar o reservar.';
 ---
@@ -15,4 +16,12 @@ const description =
 <Base title={title} description={description}>
   <Hero hero={heroWeb} />
   <Manifesto manifesto={manifestoWeb} />
+
+  {/* Literalmente al final, justo antes del footer — ver
+     docs/TEMP-Instrucciones-Dev-About-y-Disclaimer.md, sección 2. */}
+  <section class="pgabout section section--line" aria-label="Quiénes somos">
+    <div class="container container--narrow">
+      <AboutBlock />
+    </div>
+  </section>
 </Base>

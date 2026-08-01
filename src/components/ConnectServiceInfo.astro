@@ -5,6 +5,7 @@
    src/pages/connect/ importa esto y le pasa su propio `label` + `info`
    (de connectServiceInfo en site.js). El layout (Base, con noindex) vive
    en cada página, no aquí — mismo patrón que Hero/Manifesto. */
+import AboutBlock from './AboutBlock.astro';
 import { connectServicePage, connectResources } from '../data/site.js';
 
 const { label, info } = Astro.props;
@@ -44,6 +45,15 @@ const { label, info } = Astro.props;
     </section>
   </div>
 </div>
+
+{/* Literalmente al final, justo antes del footer, en su propia sección
+   con fondo propio — ver docs/TEMP-Instrucciones-Dev-About-y-
+   Disclaimer.md, sección 2. */}
+<section class="csi-about section section--sunk section--line" aria-label="Quiénes somos">
+  <div class="container container--narrow">
+    <AboutBlock />
+  </div>
+</section>
 
 <style>
   .csi { padding-block: clamp(3rem, 2rem + 4vw, 5rem) var(--section-y); }

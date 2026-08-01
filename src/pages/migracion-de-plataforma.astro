@@ -5,9 +5,10 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Manifesto from '../components/Manifesto.astro';
+import AboutBlock from '../components/AboutBlock.astro';
 import { heroMigracion, manifestoMigracion, brand } from '../data/site.js';
 
-const title = `Migración de plataforma — ${brand.name}`;
+const title = `Migración de plataforma: ${brand.name}`;
 const description =
   'Migramos tu negocio de plataformas caras a infraestructura propia, sin perder nada en el proceso.';
 ---
@@ -15,4 +16,12 @@ const description =
 <Base title={title} description={description}>
   <Hero hero={heroMigracion} />
   <Manifesto manifesto={manifestoMigracion} />
+
+  {/* Literalmente al final, justo antes del footer — ver
+     docs/TEMP-Instrucciones-Dev-About-y-Disclaimer.md, sección 2. */}
+  <section class="pgabout section section--line" aria-label="Quiénes somos">
+    <div class="container container--narrow">
+      <AboutBlock />
+    </div>
+  </section>
 </Base>

@@ -32,7 +32,7 @@ export const niches = [
       },
       {
         id: 'diagnostico',
-        label: 'No lo tengo claro — quiero un diagnóstico',
+        label: 'No lo tengo claro, quiero un diagnóstico',
         short: 'Quiero un diagnóstico',
       },
     ],
@@ -56,7 +56,7 @@ export const niches = [
       },
       {
         id: 'diagnostico',
-        label: 'No lo tengo claro — quiero un diagnóstico',
+        label: 'No lo tengo claro, quiero un diagnóstico',
         short: 'Quiero un diagnóstico',
       },
     ],
@@ -80,7 +80,7 @@ export const niches = [
       },
       {
         id: 'diagnostico',
-        label: 'No lo tengo claro — quiero un diagnóstico',
+        label: 'No lo tengo claro, quiero un diagnóstico',
         short: 'Quiero un diagnóstico',
       },
     ],
