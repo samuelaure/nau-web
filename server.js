@@ -33,6 +33,16 @@ const DIST = path.join(__dirname, 'dist');
 const brandDomain = brand.domain;
 
 app.set('trust proxy', 1);
+
+// www.DOMINIO nunca es el host canónico: redirige a DOMINIO conservando la
+// ruta y la query string (ej. www.9nau.com/profesional → 9nau.com/profesional).
+app.use((req, res, next) => {
+  if (req.hostname === `www.${brandDomain}`) {
+    return res.redirect(301, `https://${brandDomain}${req.originalUrl}`);
+  }
+  next();
+});
+
 app.use(compression());
 app.use(express.json({ limit: '32kb' }));
 
