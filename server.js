@@ -1,15 +1,15 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   9naŭ — servidor
+   naŭ — servidor
    ───────────────────────────────────────────────────────────────────────────
    Sirve el sitio estático que genera Astro en dist/ y expone la pequeña API
    que el HTML estático no puede resolver por sí solo:
 
      POST /api/contact          → reenvía la consulta a Zazŭ (Telegram al admin)
      GET  /api/connect/check    → disponibilidad de un código de referido
-     POST /api/connect/register → alta de un referidor (9naŭ Connect)
+     POST /api/connect/register → alta de un referidor (naŭ Connect)
      GET  /:code, /:code/:svc   → resuelve un enlace de referido y redirige
 
-   9naŭ Connect vive en un servicio aparte, con su propia base de datos, en
+   naŭ Connect vive en un servicio aparte, con su propia base de datos, en
    el VPS de Hetzner (ver connect-service/ y
    docs/TEMP-Instrucciones-Dev-Connect.md) — este servidor sólo le habla por
    HTTP con un secreto compartido, igual que ya hace con Zazŭ.
@@ -120,7 +120,7 @@ app.post('/api/contact', rateLimit({ windowMs: 60_000, max: 5 }), async (req, re
       email: clean(email, 160),
       service: clean(service, 120) || 'contacto',
       message: clean(message, 2000),
-      // Atribución de 9naŭ Connect, si el visitante llegó por un enlace de
+      // Atribución de naŭ Connect, si el visitante llegó por un enlace de
       // referido vigente (ver /:code más abajo y store.js en el cliente).
       ...(clean(referralCode, 40) ? { referralCode: clean(referralCode, 40) } : {}),
     });
@@ -134,7 +134,7 @@ app.post('/api/contact', rateLimit({ windowMs: 60_000, max: 5 }), async (req, re
   }
 });
 
-/* ── 9naŭ Connect ────────────────────────────────────────────────────────── */
+/* ── naŭ Connect ────────────────────────────────────────────────────────── */
 
 // Nunca disponibles como código de referido: coinciden con rutas reales del
 // sitio. Mantener en sincronía con las páginas de src/pages/ (ver
@@ -189,15 +189,15 @@ async function sendReferralEmail({ to, firstName, code, links }) {
     method: 'POST',
     headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: process.env.RESEND_FROM || '9naŭ <connect@9nau.com>',
+      from: process.env.RESEND_FROM || 'naŭ <connect@9nau.com>',
       to,
-      subject: 'Tus enlaces de referido de 9naŭ Connect',
+      subject: 'Tus enlaces de referido de naŭ Connect',
       html: `
         <p>Hola ${firstName},</p>
         <p>Tu código es <strong>${code}</strong>. Ganas comisión por cada proyecto
         que cierres a través de tus enlaces:</p>
         <ul>${linksHtml}</ul>
-        <p>Un saludo, 9naŭ</p>
+        <p>Un saludo, naŭ</p>
       `,
     }),
   });
@@ -323,7 +323,7 @@ app.use(
    desconocida — sin atribución, sin error visible. */
 
 function referralRedirectPage(code, target) {
-  return `<!doctype html><html><head><meta charset="utf-8"><title>9naŭ</title></head><body><script>
+  return `<!doctype html><html><head><meta charset="utf-8"><title>naŭ</title></head><body><script>
     try { localStorage.setItem('nau.ref', JSON.stringify({ code: ${JSON.stringify(code)}, ts: Date.now() })); } catch (e) {}
     location.replace(${JSON.stringify(target)});
   </script></body></html>`;
@@ -381,5 +381,5 @@ app.use((_req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`\n  9naŭ — http://localhost:${PORT}\n`);
+  console.log(`\n  naŭ — http://localhost:${PORT}\n`);
 });

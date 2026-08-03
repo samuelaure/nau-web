@@ -24,7 +24,7 @@ if (niche && goal) {
   setContext({ niche, goal });
 }
 
-// 3b. Código de referido (9naŭ Connect) vigente: se adjunta a partir de aquí
+// 3b. Código de referido (naŭ Connect) vigente: se adjunta a partir de aquí
 //     a todo evento de analítica — así cualquier conversión posterior queda
 //     atribuida sin tener que repetirlo en cada punto de llamada.
 const referralCode = readReferral();

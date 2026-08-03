@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   9naŭ Connect — registro + sugerencia de código + confirmación in-place
+   naŭ Connect — registro + sugerencia de código + confirmación in-place
    ───────────────────────────────────────────────────────────────────────────
    Sin cuenta ni sesión: se envía el formulario y la misma página muestra los
    enlaces de referido, sin redirección (ver

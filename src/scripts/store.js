@@ -69,7 +69,7 @@ export function clearState() {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   Código de referido — 9naŭ Connect
+   Código de referido — naŭ Connect
    ───────────────────────────────────────────────────────────────────────────
    Misma idea que el estado de arriba (funcional, no analítico, 30 días de
    TTL), pero en su propia clave: no es la misma cosa que la selección de

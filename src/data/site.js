@@ -30,7 +30,7 @@ export const STATE_TTL_DAYS = 30;
 export const LAUNCH_MINIMAL = true;
 
 export const brand = {
-  name: '9naŭ',
+  name: 'naŭ',
   legalName: 'Samuel Aure',
   domain: '9nau.com',
   url: 'https://9nau.com',
@@ -61,7 +61,7 @@ export const booking = {
 /* Título/descripción por defecto — es lo que ve home (/), que no pasa los
    suyos propios a Base porque coinciden con esto. */
 export const seo = {
-  defaultTitle: '9naŭ, sé el negocio que responde primero',
+  defaultTitle: 'naŭ, sé el negocio que responde primero',
   defaultDescription:
     'Construimos los sistemas para que tu negocio responda en minutos, cotice al instante y avise a tu equipo, antes de que el cliente llame a la competencia.',
 };
@@ -623,23 +623,23 @@ export const contact = {
 export const about = {
   hero: {
     eyebrow: 'Quiénes somos',
-    headline: 'Somos 9naŭ, tu socio de crecimiento tecnológico',
+    headline: 'Somos naŭ, tu socio de crecimiento tecnológico',
     subhead:
       'Ayudamos a negocios a dejar de perder ventas por falta de sistema, y a dejar de pagar por tecnología que nunca usan. Sin humo, sin promesas vacías: solo diagnóstico, ejecución y acompañamiento real.',
     cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
   },
   story: {
-    title: 'La historia detrás de 9naŭ',
+    title: 'La historia detrás de naŭ',
     paragraphs: [
-      '9naŭ nació de una frustración, la de ver, una y otra vez, el mismo patrón: negocios que compran una automatización, un sitio web o una integración, y terminan sin usarla. No porque la herramienta fuera mala, sino porque nadie se detuvo a entender el negocio antes de venderle algo.',
+      'naŭ nació de una frustración, la de ver, una y otra vez, el mismo patrón: negocios que compran una automatización, un sitio web o una integración, y terminan sin usarla. No porque la herramienta fuera mala, sino porque nadie se detuvo a entender el negocio antes de venderle algo.',
       'Después de ver demasiados negocios pagar por soluciones que nunca resolvieron nada, decidimos construir algo distinto.',
-      'Hoy, 9naŭ es un equipo enfocado en tecnología y crecimiento que trata cada proyecto como si fuera propio. Diagnosticamos antes de proponer, y no consideramos terminado un trabajo hasta que el sistema está realmente en uso, no solo entregado.',
+      'Hoy, naŭ es un equipo enfocado en tecnología y crecimiento que trata cada proyecto como si fuera propio. Diagnosticamos antes de proponer, y no consideramos terminado un trabajo hasta que el sistema está realmente en uso, no solo entregado.',
       'Porque tu resultado es, literalmente, el nuestro.',
     ],
   },
   founder: {
     quote:
-      'Creo que todo negocio merece tecnología que realmente funcione para él, que no le quede grande ni que le sobre. Fundé 9naŭ después de más de 10 años moviéndome entre tecnología, negocios, ventas y comunicación, viendo el mismo error repetirse una y otra vez: implementar antes de entender. Mi misión es simple: que ningún cliente vuelva a pagar por algo que no usa.',
+      'Creo que todo negocio merece tecnología que realmente funcione para él, que no le quede grande ni que le sobre. Fundé naŭ después de más de 10 años moviéndome entre tecnología, negocios, ventas y comunicación, viendo el mismo error repetirse una y otra vez: implementar antes de entender. Mi misión es simple: que ningún cliente vuelva a pagar por algo que no usa.',
     name: 'Samuel',
     role: 'Fundador',
   },
@@ -678,7 +678,7 @@ export const about = {
    quien quiera más detalle. */
 export const aboutBlock = {
   title: 'Quiénes somos',
-  body: '9naŭ es la consultora de tecnología detrás de este y cada servicio del sitio. Liderada por Samuel, con más de 10 años entre tecnología, negocios y comunicación, diagnosticamos antes de proponer: no vendemos herramientas, resolvemos el problema real, y no lo damos por terminado hasta que el sistema funciona en tu día a día.',
+  body: 'naŭ es la consultora de tecnología detrás de este y cada servicio del sitio. Liderada por Samuel, con más de 10 años entre tecnología, negocios y comunicación, diagnosticamos antes de proponer: no vendemos herramientas, resolvemos el problema real, y no lo damos por terminado hasta que el sistema funciona en tu día a día.',
   linkLabel: 'Conoce más sobre nosotros',
   href: '/about',
 };
@@ -689,18 +689,18 @@ export const aboutBlock = {
 export const connectDisclaimer = {
   title: 'Descargo de responsabilidad sobre ingresos',
   paragraphs: [
-    'La comisión que puedes ganar en el programa 9naŭ Connect varía según el servicio referido y las condiciones acordadas para cada caso: no existe un porcentaje único ni garantizado para todos los referidos. Las cifras o ejemplos que puedan mencionarse en este sitio son ilustrativos, no una promesa de ingreso.',
+    'La comisión que puedes ganar en el programa naŭ Connect varía según el servicio referido y las condiciones acordadas para cada caso: no existe un porcentaje único ni garantizado para todos los referidos. Las cifras o ejemplos que puedan mencionarse en este sitio son ilustrativos, no una promesa de ingreso.',
     'No garantizamos un monto mínimo de ganancias, una cantidad de referidos, ni un tiempo determinado para generar tu primera comisión. Los resultados dependen enteramente de tu propio esfuerzo, tu red de contactos y factores fuera de nuestro control. El desempeño de otros referidores no es indicativo de lo que tú puedas obtener.',
     'Participar en el programa es gratuito y no requiere ninguna compra ni inversión inicial.',
   ],
 };
 
-/* ─────────────────────────── 9naŭ Connect — /connect ────────────────────
+/* ─────────────────────────── naŭ Connect — /connect ────────────────────
    Programa de referidos: registro + código propio + enlaces listos para
    compartir, todo en la misma página, sin cuenta ni sesión (MVP, ver
    docs/TEMP-Instrucciones-Dev-Connect.md). */
 export const connect = {
-  eyebrow: '9naŭ Connect',
+  eyebrow: 'naŭ Connect',
   title: 'Gana refiriendo lo que ya funciona',
   subhead:
     'Si conoces gente que necesita esto, te pagamos por conectarlos con nosotros. Sin vender tú, sin dar la cara técnica: solo conectar.',
