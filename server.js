@@ -142,7 +142,7 @@ app.post('/api/contact', rateLimit({ windowMs: 60_000, max: 5 }), async (req, re
 const RESERVED_CODES = new Set([
   'legal', 'contacto', 'connect', 'consulta', 'web', 'automatizacion',
   'seo-local', 'migracion-de-plataforma', 'redes', 'mantenimiento',
-  'consultas', 'whitelabel', 'profesional',
+  'consultas', 'whitelabel', 'profesional', 'local',
 ]);
 
 // Slugs de servicio válidos como segundo nivel de un enlace de referido

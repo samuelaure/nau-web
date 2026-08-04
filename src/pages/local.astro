@@ -1,0 +1,26 @@
+---
+/* /local — página de industria "Comercios y negocios locales" (categoría
+   organizativa "Industrias": todavía no tiene landing ni menú propios,
+   sólo agrupa conceptualmente esta página y las que vengan después).
+
+   Es el contenido que antes vivía en home (/): Hero + Manifiesto, pero SIN
+   el cuestionario de nicho/objetivo — en vez de calificar al visitante con
+   dos preguntas, el calendario de reserva (BookingInline) aparece directo,
+   visible desde que carga la página (ver encargo del 2 de agosto de 2026,
+   punto 5).
+
+   heroHome/manifestoHome es contenido provisional: llega contenido nuevo
+   específico para home más adelante (ver src/pages/index.astro), y esta
+   página probablemente reciba el suyo propio después. */
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Manifesto from '../components/Manifesto.astro';
+import BookingInline from '../components/BookingInline.astro';
+import { heroHome, manifestoHome } from '../data/site.js';
+---
+
+<Base>
+  <Hero hero={heroHome} />
+  <Manifesto manifesto={manifestoHome} />
+  <BookingInline />
+</Base>

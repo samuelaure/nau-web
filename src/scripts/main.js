@@ -3,7 +3,7 @@
 import { initAnalytics, setContext } from './analytics.js';
 import { initConsent } from './consent.js';
 import { initQualifier } from './qualifier.js';
-import { initBooking } from './booking.js';
+import { initBooking, mountInlineBooking } from './booking.js';
 import { initUI } from './ui.js';
 import { initContactForm } from './contact.js';
 import { initConnect } from './connect.js';
@@ -36,3 +36,12 @@ initBooking(referralCode);
 initUI();
 initContactForm();
 initConnect();
+
+// 4b. Páginas que muestran el calendario directo, sin cuestionario de por
+//     medio (ver BookingInline.astro): si el bloque no arrancó oculto, se
+//     monta ya — a diferencia del flujo de /consulta y home clásico, donde
+//     qualifier.js decide cuándo llamarlo.
+const directInlineBooking = document.querySelector('[data-booking-inline]');
+if (directInlineBooking && !directInlineBooking.closest('[hidden]')) {
+  mountInlineBooking(document, referralCode);
+}
