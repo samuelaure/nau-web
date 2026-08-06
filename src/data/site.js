@@ -54,7 +54,7 @@ export const brand = {
 export const booking = {
   filloutId: '6m6sZW5pa4us',
   link: 'https://nau9.fillout.com/hablemos',
-  label: 'Reserva el diagnóstico',
+  label: 'Reserva la auditoría',
   fallback: 'Abrir el formulario en una pestaña nueva',
 };
 
@@ -85,7 +85,7 @@ export const heroHome = {
   subhead:
     'Construimos los sistemas para que tu negocio responda en minutos, cotice al instante y avise a tu equipo, antes de que el cliente llame a la competencia.',
   cta: {
-    label: 'Obtén un diagnóstico',
+    label: 'Obtén una auditoría',
     href: booking.link,
     booking: true,
   },
@@ -118,7 +118,7 @@ export const manifestoHome = {
       index: '03',
       title: 'Te llevas una visión actual de tu negocio con nuevas perspectivas.',
       paragraphs: [
-        'Un diagnóstico no es una lista de tareas, es ver tu negocio con ojos nuevos: qué está funcionando, qué se quedó atrás, y qué deberías estar haciendo ya.',
+        'Una auditoría no es una lista de tareas, es ver tu negocio con ojos nuevos: qué está funcionando, qué se quedó atrás, y qué deberías estar haciendo ya.',
         'Esa claridad es tuya, la ejecutes con nosotros o no.',
       ],
     },
@@ -128,7 +128,7 @@ export const manifestoHome = {
     body: 'Si ya tienes gente escribiéndote, llamando o entrando a cotizar, y aun así el mes no cierra como debería, el problema no es de tráfico. Es de lo que pasa después del primer contacto.',
   },
   cta: {
-    label: 'Empieza por un diagnóstico',
+    label: 'Empieza por una auditoría',
     href: booking.link,
     booking: true,
   },
@@ -141,7 +141,7 @@ export const heroConsulta = {
   subhead:
     'Deja de comprar herramientas sueltas. Te ayudamos a decidir qué implementar, qué ignorar y cómo hacer que tu equipo realmente lo utilice.',
   cta: {
-    label: 'Obtén un diagnóstico',
+    label: 'Obtén una auditoría',
     href: booking.link,
     booking: true,
   },
@@ -178,11 +178,11 @@ export const manifestoConsulta = {
     },
   ],
   prompt: {
-    title: '¿Cuándo tiene sentido pedir un diagnóstico?',
+    title: '¿Cuándo tiene sentido pedir una auditoría?',
     body: 'Cuando sabes que tu negocio puede funcionar mejor, pero no tienes la claridad ni la certeza de cómo lograrlo. Sólo sabes que debes seguir buscando hasta encontrar una nueva perspectiva.',
   },
   cta: {
-    label: 'Obtén el diagnóstico',
+    label: 'Obtén la auditoría',
     href: booking.link,
     booking: true,
   },
@@ -199,7 +199,7 @@ export const heroAutomatizacion = {
   headline: 'Deja de hacer a mano lo que un sistema puede hacer por ti',
   subhead:
     'Confirmaciones, seguimientos, tareas repetitivas: automatizamos lo que te quita tiempo cada semana, con n8n, Make o desarrollo a medida.',
-  cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
+  cta: { label: 'Obtén una auditoría', href: booking.link, booking: true },
 };
 
 export const manifestoAutomatizacion = {
@@ -227,7 +227,7 @@ export const manifestoAutomatizacion = {
     title: '¿Repites la misma tarea cada semana sin darte cuenta de cuánto te cuesta?',
     body: 'Identifica el proceso, y probablemente ya sabemos cómo automatizarlo.',
   },
-  cta: { label: 'Empieza por un diagnóstico', href: booking.link, booking: true },
+  cta: { label: 'Empieza por una auditoría', href: booking.link, booking: true },
 };
 
 export const heroWeb = {
@@ -235,7 +235,7 @@ export const heroWeb = {
   headline: 'Una web que trabaja, no que decora',
   subhead:
     'Rápida, clara y pensada para que el visitante haga algo concreto: escribir, llamar o reservar.',
-  cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
+  cta: { label: 'Obtén una auditoría', href: booking.link, booking: true },
 };
 
 export const manifestoWeb = {
@@ -263,7 +263,7 @@ export const manifestoWeb = {
     title: '¿Tu web de hoy convierte, o solo existe?',
     body: 'Si no sabes responder rápido, esa es la respuesta.',
   },
-  cta: { label: 'Empieza por un diagnóstico', href: booking.link, booking: true },
+  cta: { label: 'Empieza por una auditoría', href: booking.link, booking: true },
 };
 
 export const heroSeoLocal = {
@@ -271,7 +271,7 @@ export const heroSeoLocal = {
   headline: 'Aparece cuando te buscan cerca',
   subhead:
     'Ficha de Google trabajada de verdad, reseñas gestionadas, y presencia constante en el mapa, no una ficha rellenada una vez y olvidada.',
-  cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
+  cta: { label: 'Obtén una auditoría', href: booking.link, booking: true },
 };
 
 export const manifestoSeoLocal = {
@@ -297,9 +297,9 @@ export const manifestoSeoLocal = {
   ],
   prompt: {
     title: '¿Sabes cómo apareces hoy frente a tu competencia más cercana?',
-    body: 'Te lo decimos gratis en la llamada de diagnóstico.',
+    body: 'Te lo decimos gratis en la llamada de auditoría.',
   },
-  cta: { label: 'Empieza por un diagnóstico', href: booking.link, booking: true },
+  cta: { label: 'Empieza por una auditoría', href: booking.link, booking: true },
 };
 
 export const heroMigracion = {
@@ -307,7 +307,7 @@ export const heroMigracion = {
   headline: 'Deja de pagar cada mes por algo que puedes tener',
   subhead:
     'Migramos tu negocio de plataformas caras tipo Kajabi a infraestructura propia. Caso real: de 250 €/mes a menos de 40 €/mes.',
-  cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
+  cta: { label: 'Obtén una auditoría', href: booking.link, booking: true },
 };
 
 export const manifestoMigracion = {
@@ -335,7 +335,7 @@ export const manifestoMigracion = {
     title: '¿Cuánto pagas hoy por algo que podrías tener?',
     body: 'Te calculamos el ahorro real, gratis, antes de que decidas nada.',
   },
-  cta: { label: 'Empieza por un diagnóstico', href: booking.link, booking: true },
+  cta: { label: 'Empieza por una auditoría', href: booking.link, booking: true },
 };
 
 export const heroRedes = {
@@ -343,7 +343,7 @@ export const heroRedes = {
   headline: 'Presencia constante, sin que tú la lleves',
   subhead:
     'Calendario de contenido, producción y publicación mensual, para que tu negocio no desaparezca entre publicación y publicación.',
-  cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
+  cta: { label: 'Obtén una auditoría', href: booking.link, booking: true },
 };
 
 export const manifestoRedes = {
@@ -371,7 +371,7 @@ export const manifestoRedes = {
     title: '¿Cuándo fue la última vez que publicaste?',
     body: 'Si tienes que pensarlo, ya tienes la respuesta.',
   },
-  cta: { label: 'Empieza por un diagnóstico', href: booking.link, booking: true },
+  cta: { label: 'Empieza por una auditoría', href: booking.link, booking: true },
 };
 
 export const heroMantenimiento = {
@@ -379,7 +379,7 @@ export const heroMantenimiento = {
   headline: 'Lo que se implementa y no se acompaña, se abandona',
   subhead:
     'Revisión, actualización y soporte continuo de lo que ya tienes en marcha, para que no dependas de un presupuesto nuevo cada vez que algo falla.',
-  cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
+  cta: { label: 'Obtén una auditoría', href: booking.link, booking: true },
 };
 
 export const manifestoMantenimiento = {
@@ -407,7 +407,7 @@ export const manifestoMantenimiento = {
     title: '¿Sabes en qué estado está lo que ya tienes montado?',
     body: 'Si la respuesta es "no estoy seguro", ese es el primer síntoma.',
   },
-  cta: { label: 'Empieza por un diagnóstico', href: booking.link, booking: true },
+  cta: { label: 'Empieza por una auditoría', href: booking.link, booking: true },
 };
 
 /* Contenido revisado — ángulo de libertad/estilo de vida en vez de sólo
@@ -418,7 +418,7 @@ export const heroConsultas = {
   headline: 'Vive de lo que sabes, sin depender de un consultorio',
   subhead:
     'Llevas tiempo pensando en pasar tus consultas a internet, pero no sabes por dónde empezar. Montamos el sistema completo (agenda, pagos y videoconsulta en un solo flujo) para que puedas ejercer desde tu casa, o desde cualquier parte del mundo, bajo tus propios términos.',
-  cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
+  cta: { label: 'Obtén una auditoría', href: booking.link, booking: true },
 };
 
 /* Cita de refuerzo, justo debajo del Hero. */
@@ -459,7 +459,7 @@ export const manifestoConsultas = {
     title: '¿Ya intentaste armar esto solo y usando herramientas gratuitas?',
     body: 'Sabemos cómo termina esa historia. Hagámoslo bien desde el principio.',
   },
-  cta: { label: 'Empieza por un diagnóstico', href: booking.link, booking: true },
+  cta: { label: 'Empieza por una auditoría', href: booking.link, booking: true },
 };
 
 /* /whitelabel — audiencia distinta: no un negocio final, sino alguien que
@@ -565,7 +565,7 @@ export const qualifier = {
    docs/TEMP-Instrucciones-Dev-Servicios-y-Connect.md); ninguno abre el
    calendario directamente desde aquí. */
 export const services = [
-  { id: 'consultoria-ia', label: 'Consultoría IA', blurb: 'Diagnóstico y acompañamiento estratégico', icon: 'compass', href: '/consulta' },
+  { id: 'consultoria-ia', label: 'Consultoría IA', blurb: 'Auditoría y acompañamiento estratégico', icon: 'compass', href: '/consulta' },
   { id: 'automatizacion', label: 'Automatización', blurb: 'Automatiza tareas repetitivas con n8n o Make', icon: 'flow', href: '/automatizacion' },
   { id: 'sitio-web', label: 'Sitio web', blurb: 'Una web rápida que convierte, no que decora', icon: 'window', href: '/web' },
   { id: 'seo-local', label: 'SEO local', blurb: 'Aparece cuando te buscan cerca', icon: 'pin', href: '/seo-local' },
@@ -625,8 +625,8 @@ export const about = {
     eyebrow: 'Quiénes somos',
     headline: 'Somos naŭ, tu socio de crecimiento tecnológico',
     subhead:
-      'Ayudamos a negocios a dejar de perder ventas por falta de sistema, y a dejar de pagar por tecnología que nunca usan. Sin humo, sin promesas vacías: solo diagnóstico, ejecución y acompañamiento real.',
-    cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
+      'Ayudamos a negocios a dejar de perder ventas por falta de sistema, y a dejar de pagar por tecnología que nunca usan. Sin humo, sin promesas vacías: solo auditoría, ejecución y acompañamiento real.',
+    cta: { label: 'Obtén una auditoría', href: booking.link, booking: true },
   },
   story: {
     title: 'La historia detrás de naŭ',
@@ -647,7 +647,7 @@ export const about = {
     title: 'Nuestros valores',
     items: [
       {
-        title: 'Diagnóstico primero',
+        title: 'Auditoría primero',
         body: 'No proponemos nada sin entender el negocio primero. Ninguna herramienta corrige un proceso mal diseñado.',
       },
       {
@@ -666,8 +666,8 @@ export const about = {
   },
   closing: {
     title: '¿Listo para trabajar con un equipo al que sí le importa?',
-    body: 'Empieza con un diagnóstico y hablemos de cómo podemos ayudar a tu negocio a crecer.',
-    cta: { label: 'Obtén un diagnóstico', href: booking.link, booking: true },
+    body: 'Empieza con una auditoría y hablemos de cómo podemos ayudar a tu negocio a crecer.',
+    cta: { label: 'Obtén una auditoría', href: booking.link, booking: true },
   },
 };
 
@@ -882,7 +882,7 @@ export const footer = {
   blurb:
     'Construimos los sistemas para que tu negocio responda en minutos, cotice al instante y avise a tu equipo, antes de que el cliente llame a la competencia.',
   cta: {
-    label: 'Obtén un diagnóstico',
+    label: 'Obtén una auditoría',
     href: booking.link,
     booking: true,
   },

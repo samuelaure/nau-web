@@ -32,8 +32,8 @@ export const niches = [
       },
       {
         id: 'diagnostico',
-        label: 'No lo tengo claro, quiero un diagnóstico',
-        short: 'Quiero un diagnóstico',
+        label: 'No lo tengo claro, quiero una auditoría',
+        short: 'Quiero una auditoría',
       },
     ],
   },
@@ -56,8 +56,8 @@ export const niches = [
       },
       {
         id: 'diagnostico',
-        label: 'No lo tengo claro, quiero un diagnóstico',
-        short: 'Quiero un diagnóstico',
+        label: 'No lo tengo claro, quiero una auditoría',
+        short: 'Quiero una auditoría',
       },
     ],
   },
@@ -80,8 +80,8 @@ export const niches = [
       },
       {
         id: 'diagnostico',
-        label: 'No lo tengo claro, quiero un diagnóstico',
-        short: 'Quiero un diagnóstico',
+        label: 'No lo tengo claro, quiero una auditoría',
+        short: 'Quiero una auditoría',
       },
     ],
   },
