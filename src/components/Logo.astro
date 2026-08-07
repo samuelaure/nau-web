@@ -7,14 +7,12 @@
    cualquier titular del sitio — no compite por ser "otro H1" más.
 
    El nombre de la agencia es "naŭ" (el dominio 9nau.com conserva el 9,
-   pero la marca no). El acento de color que antes llevaba el "9" pasa a
-   la "ŭ", la letra distintiva del nombre. */
+   pero la marca no). Sin acento de color: todo el wordmark va en el
+   mismo tono, sin distinguir la "ŭ" del resto. */
 const { href = '/', size = 'md' } = Astro.props;
 ---
 
-<a class={`logo logo--${size}`} href={href} aria-label="naŭ: inicio">
-  <span class="logo__word">na</span><span class="logo__mark">ŭ</span>
-</a>
+<a class={`logo logo--${size}`} href={href} aria-label="naŭ: inicio">naŭ</a>
 
 <style>
   .logo {
@@ -27,21 +25,11 @@ const { href = '/', size = 'md' } = Astro.props;
     font-family: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
     font-weight: 700;
     letter-spacing: -0.02em;
-  }
-
-  .logo__mark {
-    color: var(--ochre);
-    transition: color var(--dur-fast) var(--ease-out);
-  }
-
-  .logo__word {
     transition: color var(--dur-fast) var(--ease-out);
   }
 
   .logo--md { font-size: 1.05rem; }
   .logo--lg { font-size: 1.3rem; }
-
-  .logo:hover .logo__mark { color: var(--ochre-soft); }
 
   /* Sobre fondo oscuro */
   :global(.on-deep) .logo { color: var(--ink-on-deep); }
