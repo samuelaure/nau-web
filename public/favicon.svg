@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="13" fill="#16161a"/>
-  <text x="32" y="45.5" font-family="Iowan Old Style, Georgia, serif" font-size="42"
-        fill="#c08843" text-anchor="middle">ŭ</text>
+  <rect width="64" height="64" rx="13" fill="#ffffff"/>
+  <text x="32" y="45" font-family="'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-weight="700" font-size="38"
+        fill="#16161a" text-anchor="middle">ŭ</text>
 </svg>
