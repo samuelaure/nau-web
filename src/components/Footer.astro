@@ -76,9 +76,13 @@ const linkAttrs = (l) =>
 
   .ft__cta { margin-top: var(--s-6); }
 
+  /* Tres columnas fijas (Servicios, Industrias, Agencia): con auto-fit y un
+     mínimo de 160px, la columna angosta de "Industrias" (un solo enlace)
+     hacía que "Agencia" no cupiera en la misma fila y se fuera a una nueva,
+     dejando un hueco vacío debajo de "Industrias". */
   .ft__nav {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--s-6);
   }
 
@@ -104,5 +108,9 @@ const linkAttrs = (l) =>
 
   @media (max-width: 780px) {
     .ft__inner { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 560px) {
+    .ft__nav { grid-template-columns: 1fr; }
   }
 </style>

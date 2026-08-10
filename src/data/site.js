@@ -896,6 +896,13 @@ export const footer = {
         .map((s) => ({ label: s.label, href: s.href, booking: s.booking })),
     },
     {
+      // Por ahora sólo tiene un enlace (/local): categoría organizativa
+      // para cuando existan más páginas de industria (ver encargo del 2
+      // de agosto de 2026, punto 2).
+      title: 'Industrias',
+      links: [{ label: 'Negocios locales', href: '/local' }],
+    },
+    {
       title: 'Agencia',
       links: [
         { label: 'Quiénes somos', href: '/about' },
