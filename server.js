@@ -76,19 +76,24 @@ setInterval(() => {
 
 /* ── Reenvío a Zazŭ ──────────────────────────────────────────────────────── */
 
-async function forwardToZazu(payload) {
+async function forwardToZazu({ message, meta }) {
   const zazuUrl = process.env.ZAZU_URL;
-  const secret = process.env.NAU_WEB_WEBHOOK_SECRET;
+  const clientId = process.env.ZAZU_CLIENT_ID;
+  const clientSecret = process.env.ZAZU_CLIENT_SECRET;
 
-  if (!zazuUrl || !secret) {
-    console.warn('[zazu] ZAZU_URL o NAU_WEB_WEBHOOK_SECRET sin configurar; no se reenvía.');
+  if (!zazuUrl || !clientId || !clientSecret) {
+    console.warn('[zazu] ZAZU_URL, ZAZU_CLIENT_ID o ZAZU_CLIENT_SECRET sin configurar; no se reenvía.');
     return { ok: false, skipped: true };
   }
 
-  const res = await fetch(`${zazuUrl}/api/public/nau-web/contact`, {
+  const res = await fetch(`${zazuUrl}/api/public/notify`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'x-nau-web-secret': secret },
-    body: JSON.stringify(payload),
+    headers: {
+      'Content-Type': 'application/json',
+      'x-client-id': clientId,
+      'x-client-secret': clientSecret,
+    },
+    body: JSON.stringify({ message, meta }),
   });
 
   if (!res.ok) {
@@ -116,13 +121,15 @@ app.post('/api/contact', rateLimit({ windowMs: 60_000, max: 5 }), async (req, re
 
   try {
     const result = await forwardToZazu({
-      name: clean(name, 120),
-      email: clean(email, 160),
-      service: clean(service, 120) || 'contacto',
       message: clean(message, 2000),
-      // Atribución de naŭ Connect, si el visitante llegó por un enlace de
-      // referido vigente (ver /:code más abajo y store.js en el cliente).
-      ...(clean(referralCode, 40) ? { referralCode: clean(referralCode, 40) } : {}),
+      meta: {
+        Nombre: clean(name, 120),
+        Email: clean(email, 160),
+        Servicio: clean(service, 120) || 'contacto',
+        // Atribución de naŭ Connect, si el visitante llegó por un enlace de
+        // referido vigente (ver /:code más abajo y store.js en el cliente).
+        ...(clean(referralCode, 40) ? { Referido: clean(referralCode, 40) } : {}),
+      },
     });
     if (!result.ok && !result.skipped) {
       return res.status(502).json({ error: 'No pudimos entregar el mensaje.' });
