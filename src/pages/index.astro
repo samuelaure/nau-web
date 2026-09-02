@@ -1,11 +1,22 @@
 ---
-/* / (home) — pendiente de contenido nuevo (ver encargo del 2 de agosto de
-   2026). El contenido que vivía aquí (Hero + Manifiesto + cuestionario) se
-   movió a /local. Se deja esta página deliberadamente vacía hasta que
-   llegue el contenido definitivo — sigue siendo un documento válido porque
-   dist/index.html es también el fallback de 404 de todo el sitio (ver
-   server.js). */
+/* / (home) — contenido provisional mientras llega el definitivo (ver encargo
+   del 2 de agosto de 2026). Reproduce lo que hay en /local: Hero + Manifiesto
+   + calendario de reserva directo (BookingInline visible desde la carga, sin
+   cuestionario previo). heroHome/manifestoHome es contenido provisional.
+
+   Sigue siendo un documento válido porque dist/index.html es también el
+   fallback de 404 de todo el sitio (ver server.js). */
 import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Manifesto from '../components/Manifesto.astro';
+import BookingInline from '../components/BookingInline.astro';
+import CatalogData from '../components/CatalogData.astro';
+import { heroHome, manifestoHome } from '../data/site.js';
 ---
 
-<Base></Base>
+<Base>
+  <Hero hero={heroHome} />
+  <Manifesto manifesto={manifestoHome} />
+  <BookingInline />
+  <CatalogData />
+</Base>
